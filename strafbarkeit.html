@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!-- Entscheidungen:
+  Einsatztyp: Lernmaterial EWR/Recht · Zielgruppe: Schüler:innen · Gerät: gemischt · Sprache: Deutsch (CH, kein ß)
+  Umfang: vorsätzliches Begehungsdelikt (Tatbestand – Rechtswidrigkeit – Schuld – weitere Voraussetzungen)
+          + Fahrlässigkeit im subjektiven Tatbestand (Stufe 1b) integriert; Erweiterung Versuch
+          Rechtswidrigkeit vertieft: Notwehr (Art. 15/16, Putativnotwehr) und Notstand (Art. 17/18) mit Prüfpunkten, Beispielen, Vergleichstabelle
+          Fälle: 1 Diebstahl, 2 Notwehr, 3 Notstand, 4 fahrlässige Körperverletzung
+  Überarbeitung 24.11.2026: Vorprüfung «Handlung» und Erweiterung «Unterlassung» entfernt
+  Überarbeitung 03.12.2026: farbiger (dunkler Kopf, getönte Stufen-Inhalte, farbige Fall-Tabs und Schritt-Labels, getönter Fall-Prüfer/Fusszeile);
+          Korrekturen Art. 18, rechtmässige Festnahme, Vertrauensgrundsatz (Art. 26 SVG), Hinweis Sorgfaltspflicht, Alter zur Tatzeit;
+          kürzere Tab-Namen, Pfeiltasten nicht auf Tabs, Kontrast Weiter-Knopf
+  Funktionen: Stufen aufklappbar mit Gesetzesartikeln; vier Beispielfälle Schritt für Schritt (Vor/Zurück, Pfeiltasten),
+              Status je Stufe im Schema; keine Datenhaltung; kein Export
+  Design: Nord-Farbschema, Open Sans; gewählt: Variante B «Lebendig» – runde Karten, jede Stufe mit eigener
+          Aurora-Farbe und Icon, grössere Titel (Variante A «Sachlich» und Umschalter am 24.11.2026 entfernt)
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strafbarkeit prüfen (StGB)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: freundlich-klar für Schüler:innen, juristisch korrekt
+   IDEA: die Prüfungstreppe – jede Stufe muss genommen werden, sonst endet die Prüfung
+   PICTURE: Treppe mit fünf Stufen bis «strafbar», die beim Fall live ✓/✗ zeigt
+   COLOUR and TYPE: Nord (Snow Storm Grund, Frost Akzent, Aurora pro Stufe in Variante B); Open Sans
+   LAYOUT: Kopf mit Treppe; darunter Schema (links) und Fall-Prüfer (rechts, sticky); Erweiterungen */
+:root{
+  --nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;--nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;
+  --nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;--nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+  color-scheme:light dark;
+  --bg:light-dark(var(--nord6),var(--nord0));--surface:light-dark(var(--nord5),var(--nord1));
+  --line:light-dark(var(--nord4),var(--nord2));--text:light-dark(var(--nord0),var(--nord6));
+  --muted:light-dark(var(--nord3),var(--nord4));--accent:light-dark(var(--nord10),var(--nord8));
+  --ok:var(--nord14);--no:var(--nord11);--warn:var(--nord13);--special:var(--nord15);
+  --font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:6px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:underline}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3vw,30px);font-weight:700;margin-bottom:12px}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 10px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:62ch;color:var(--muted);margin-top:12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+/* Treppe */
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;margin-top:32px;min-height:300px}
+.st{--h:calc(110px + var(--i)*34px);height:var(--h);border:1px solid var(--line);background:var(--surface);border-radius:var(--r) var(--r) 0 0;
+  padding:12px 10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;position:relative;transition:transform .2s}
+.st:hover{transform:translateY(-3px)}
+.st .n{font-size:14px;font-weight:600;color:var(--muted)}
+.st .t{font-weight:700;font-size:16px;line-height:1.2;hyphens:auto}
+.st .q{font-size:13px;color:var(--muted);line-height:1.35}
+.st .mark{position:absolute;top:-14px;right:8px;width:28px;height:28px;border-radius:50%;display:none;place-items:center;font-weight:700;font-size:15px;color:var(--nord0)}
+.st[data-s=ok] .mark{display:grid;background:var(--ok)}.st[data-s=no] .mark{display:grid;background:var(--no)}
+.st[data-s=skip]{opacity:.45}
+.st.cur{outline:3px solid var(--accent);outline-offset:2px}
+.st.goal{background:var(--text);color:var(--bg);border-color:var(--text)}.st.goal .q,.st.goal .n{color:inherit;opacity:.8}
+.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:none}
+/* Hauptbereich */
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
+.stage{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);border-radius:var(--r);margin-bottom:12px}
+.stage>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;min-height:56px}
+.stage>summary::-webkit-details-marker{display:none}
+.stage>summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400;color:var(--muted)}
+.stage[open]>summary::after{content:"–"}
+.stage .num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--bg);font-weight:700;font-size:15px}
+.stage .sub{display:block;font-size:14px;color:var(--muted);font-weight:400}
+.stage .chip{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;color:var(--nord0);display:none;white-space:nowrap}
+.stage[data-s=ok] .chip{display:inline-block;background:var(--ok)}.stage[data-s=no] .chip{display:inline-block;background:var(--no)}
+.stage[data-s=skip] .chip{display:inline-block;background:var(--line);color:var(--text)}
+.stage.cur{box-shadow:0 0 0 3px var(--accent)}
+.body{padding:0 16px 16px 60px}
+.body ul{margin:0 0 10px;padding-left:20px}.body li{margin-bottom:4px}
+.law{margin:12px 0;padding:10px 14px;border:2px solid var(--nord10);border-radius:var(--r);background:var(--bg);font-size:16px}
+.law p{margin:0}.law cite{display:block;font-style:normal;font-weight:600;font-size:14px;margin-top:6px;color:var(--muted)}
+.merke{margin:12px 0 0;padding:10px 14px;border-radius:var(--r);background:color-mix(in srgb,var(--special) 22%,transparent);font-size:16px}
+.merke b{font-weight:700}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.split>div{border-top:2px solid var(--line);padding-top:8px}
+h4{font-size:17px;font-weight:600;margin:14px 0 6px}
+h4.rg{font-size:20px;font-weight:700;margin:26px 0 8px;padding-top:14px;border-top:2px solid var(--line)}
+.body>h4.rg:first-of-type{margin-top:16px}
+.pp{padding-left:22px;margin:0 0 10px}.pp>li{margin-bottom:8px}.pp ul{margin:4px 0 0;padding-left:18px}
+.ex{margin:12px 0;padding:10px 14px;border-radius:var(--r);background:color-mix(in srgb,var(--nord8) 22%,transparent);font-size:16px}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 12px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+.cmp th{font-weight:600}.cmp.stack td:first-child{font-weight:600}
+/* Fall-Prüfer */
+.case{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);padding:8px 10px;min-height:44px;cursor:pointer;font-size:15px}
+.tabs button[aria-selected=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.sv{font-size:16px;background:var(--bg);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.sv b{display:block;font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.dots li{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots li.ok{background:var(--ok)}.dots li.no{background:var(--no)}.dots li.on{outline:2px solid var(--accent);outline-offset:1px}
+.step .lbl{font-size:14px;font-weight:600;color:var(--muted)}
+.step h3{margin:2px 0 8px}
+.step .res{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-weight:600;font-size:15px;color:var(--nord0)}
+.res.ok{background:var(--ok)}.res.no{background:var(--no)}
+.end{border-radius:var(--r);padding:14px;margin-top:4px;color:var(--nord0)}
+.end.ok{background:color-mix(in srgb,var(--no) 35%,var(--nord6))}.end.no{background:color-mix(in srgb,var(--ok) 45%,var(--nord6))}
+.end h3{font-size:22px;margin-bottom:6px}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav button{flex:1;min-height:44px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.nav button.pri{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.nav button:disabled{opacity:.4;cursor:default}
+.hint{font-size:14px;color:var(--muted);margin-top:10px}
+/* Erweiterungen */
+.ext{display:grid;max-width:760px;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin-bottom:4px}.card .art{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.card ul{padding-left:20px;margin:0 0 8px}.card li{margin-bottom:4px;font-size:16px}
+.card .chg{font-size:15px;border-left:3px solid var(--warn);padding-left:10px;margin-top:10px}
+footer{font-size:14px;color:var(--muted)}
+/* Gestaltung «Lebendig»: Aurora-Farbe pro Stufe */
+body{--r:18px}
+h1{font-size:clamp(36px,6vw,54px)}
+.st,.stage,.card{border:0}
+.st{background:var(--c);color:var(--nord0);border-radius:18px 18px 6px 6px;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 60%,var(--nord0))}
+.st .n,.st .q{color:var(--nord0);opacity:.85}
+.st.goal{background:var(--text);color:var(--bg);box-shadow:none}.st.goal .q,.st.goal .n{color:var(--bg)}
+.ico{display:block}
+.stage{border-left:0;overflow:hidden}
+.stage>summary{background:var(--c);color:var(--nord0)}
+.stage>summary::after,.stage .sub{color:var(--nord0)}
+.stage .num{background:var(--nord0);color:var(--nord6)}
+.stage .body{padding-top:14px}
+.case{border:0;box-shadow:0 0 0 3px var(--accent)}
+.card{border-top:8px solid var(--c)}
+.card h3{font-size:22px}
+.c0{--c:var(--nord9)}.c1{--c:var(--nord12)}.c2{--c:var(--nord13)}.c3{--c:var(--nord15)}.c4{--c:var(--nord14)}.c5{--c:var(--nord8)}.c6{--c:var(--nord7)}
+/* Mehr Farbe (03.12.2026) */
+header.band{background:var(--nord0);color:var(--nord6)}
+header.band .lead{color:var(--nord4)}
+header.band .st.goal{background:var(--nord6);color:var(--nord0)}header.band .st.goal .q,header.band .st.goal .n{color:var(--nord0)}
+.stage .body{background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.stage.c5 .body{background:color-mix(in srgb,var(--nord8) 18%,var(--surface))}
+#h-schema::before,#h-case::before,#h-ext::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:middle;background:var(--nord12)}
+#h-case::before{background:var(--nord8)}#h-ext::before{background:var(--nord15)}
+.case{background:color-mix(in srgb,var(--nord8) 16%,var(--surface))}
+.tabs button{background:color-mix(in srgb,var(--c) 28%,var(--bg));border:0;color:var(--text)}
+.tabs button[aria-selected=true]{background:var(--c);color:var(--nord0);box-shadow:0 0 0 2px var(--text)}
+.sv{border-left:6px solid var(--nord10)}
+.step .lbl{display:inline-block;background:var(--c);color:var(--nord0);padding:2px 12px;border-radius:999px;margin-bottom:4px}
+.nav button.pri{background:light-dark(var(--nord3),var(--nord8));color:light-dark(var(--nord6),var(--nord0));border-color:transparent}
+.card.c1{background:color-mix(in srgb,var(--nord12) 14%,var(--surface))}
+.hinweis{margin:12px 0 0;padding:10px 14px;border-radius:var(--r);background:color-mix(in srgb,var(--nord13) 30%,transparent);font-size:16px}
+footer.band{background:color-mix(in srgb,var(--nord9) 18%,var(--bg));padding-top:24px!important}
+@media(max-width:900px){.main{grid-template-columns:1fr}.case{position:static}.ext{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:empty{display:none}.stack td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600}
+  .stairs{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;gap:10px}
+  .st{--h:auto;min-height:96px;border-radius:var(--r)}
+  .body{padding-left:16px}.split{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.st{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i1" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol>
+  <symbol id="i2" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16M4 7l-3 7a3 3 0 0 0 6 0zM20 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i3" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i4" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></symbol>
+  <symbol id="i5" viewBox="0 0 24 24"><path d="M14 4l6 6M11 7l6 6M12.5 5.5l-6 6 4 4 6-6M8.5 13.5L3 19l2 2 5.5-5.5M13 21h8"/></symbol>
+</svg>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Ist das strafbar? Das Prüfschema im StGB</h1>
+        <p class="lead">Strafbar ist nur, wer alle Stufen nimmt: Fällt eine weg, endet die Prüfung. Klicke auf eine Stufe für Details oder prüfe unten einen Fall Schritt für Schritt.</p>
+      </div>
+    </div>
+    <div class="stairs" id="stairs">
+      <button class="st c1" style="--i:0" data-go="tb"><span class="mark"></span><svg class="ico"><use href="#i1"/></svg><span class="n">Stufe 1</span><span class="t">Tatbestand</span><span class="q">Alle Merkmale eines Delikts erfüllt?</span></button>
+      <button class="st c2" style="--i:1" data-go="rw"><span class="mark"></span><svg class="ico"><use href="#i2"/></svg><span class="n">Stufe 2</span><span class="t">Rechtswidrigkeit</span><span class="q">Kein Rechtfertigungsgrund?</span></button>
+      <button class="st c3" style="--i:2" data-go="sch"><span class="mark"></span><svg class="ico"><use href="#i3"/></svg><span class="n">Stufe 3</span><span class="t">Schuld</span><span class="q">Persönlich vorwerfbar?</span></button>
+      <button class="st c4" style="--i:3" data-go="wv"><span class="mark"></span><svg class="ico"><use href="#i4"/></svg><span class="n">Stufe 4</span><span class="t">Weitere Voraus­setzungen</span><span class="q">Strafantrag, Verjährung?</span></button>
+      <button class="st goal" style="--i:4" data-go="erg"><span class="mark"></span><svg class="ico"><use href="#i5"/></svg><span class="n">Ergebnis</span><span class="t">Strafbar</span><span class="q">Strafe nach Art. 47 StGB</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap main">
+    <section aria-labelledby="h-schema">
+      <h2 id="h-schema">Das Schema im Detail</h2>
+
+      <details class="stage c1" id="st-tb">
+        <summary><span class="num">1</span><span><h3>Tatbestandsmässigkeit</h3><span class="sub">Objektiver und subjektiver Tatbestand</span></span><span class="chip"></span></summary>
+        <div class="body">
+          <blockquote class="law"><p>Eine Strafe oder Massnahme darf nur wegen einer Tat verhängt werden, die das Gesetz ausdrücklich unter Strafe stellt.</p><cite>Art. 1 StGB</cite></blockquote>
+
+          <h4 class="rg">a) Objektiver Tatbestand</h4>
+          <p>Was ist äusserlich passiert?</p>
+          <ul><li>Täter, Tathandlung, Tatobjekt (z. B. «fremde bewegliche Sache»)</li><li>bei Erfolgsdelikten: Taterfolg (z. B. Verletzung)</li><li><b>natürliche Kausalität:</b> Denkt man die Handlung weg, entfällt der Erfolg?</li><li><b>adäquate Kausalität:</b> Ist der Erfolg nach allgemeiner Lebenserfahrung eine typische Folge?</li></ul>
+
+          <h4 class="rg">b) Subjektiver Tatbestand</h4>
+          <p>Was wusste und wollte der Täter? Hier entscheidet sich, ob ein <b>Vorsatz-</b> oder ein <b>Fahrlässigkeitsdelikt</b> vorliegt.</p>
+          <blockquote class="law"><p>Bestimmt es das Gesetz nicht ausdrücklich anders, so ist nur strafbar, wer ein Verbrechen oder Vergehen vorsätzlich begeht.</p><cite>Art. 12 Abs. 1 StGB</cite></blockquote>
+
+          <h4>Vorsatz</h4>
+          <ul><li><b>direkter Vorsatz:</b> Wissen und Willen</li><li><b>Eventualvorsatz:</b> Erfolg für möglich halten und in Kauf nehmen</li><li>besondere Absichten, wo das Delikt sie verlangt (z. B. Bereicherungsabsicht beim Diebstahl)</li></ul>
+          <blockquote class="law"><p>Vorsätzlich begeht ein Verbrechen oder Vergehen, wer die Tat mit Wissen und Willen ausführt. Vorsätzlich handelt bereits, wer die Verwirklichung der Tat für möglich hält und in Kauf nimmt.</p><cite>Art. 12 Abs. 2 StGB</cite></blockquote>
+
+          <h4>Fahrlässigkeit</h4>
+          <p>Fehlt der Vorsatz, kommt Fahrlässigkeit in Frage – aber nur, wenn das Gesetz die fahrlässige Begehung ausdrücklich bestraft, z. B. fahrlässige Tötung (Art. 117), fahrlässige Körperverletzung (Art. 125), fahrlässige Brandstiftung (Art. 222). Fahrlässiger Diebstahl ist nicht strafbar.</p>
+          <blockquote class="law"><p>Fahrlässig begeht ein Verbrechen oder Vergehen, wer die Folge seines Verhaltens aus pflichtwidriger Unvorsichtigkeit nicht bedenkt oder darauf nicht Rücksicht nimmt. Pflichtwidrig ist die Unvorsichtigkeit, wenn der Täter die Vorsicht nicht beachtet, zu der er nach den Umständen und nach seinen persönlichen Verhältnissen verpflichtet ist.</p><cite>Art. 12 Abs. 3 StGB</cite></blockquote>
+          <ol class="pp">
+            <li><b>Sorgfaltspflichtverletzung:</b> Welche Vorsicht war geboten? Massstab sind Gesetze und Verordnungen (z. B. Strassenverkehrsrecht), anerkannte Regeln (Sicherheitsvorschriften, Pistenregeln) und der allgemeine Gefahrensatz: Wer eine Gefahr schafft, muss das Zumutbare tun, damit niemand zu Schaden kommt. Dazu kommen die persönlichen Verhältnisse (Ausbildung, Erfahrung).</li>
+            <li><b>Voraussehbarkeit:</b> War der Erfolg nach dem gewöhnlichen Lauf der Dinge vorhersehbar?</li>
+            <li><b>Vermeidbarkeit:</b> Wäre der Erfolg bei sorgfältigem Verhalten mit hoher Wahrscheinlichkeit ausgeblieben?</li>
+          </ol>
+          <p class="hinweis"><b>Hinweis:</b> Viele Lehrbücher prüfen die Sorgfaltspflichtverletzung schon im objektiven Tatbestand. Hier steht sie zur Vereinfachung beim subjektiven Tatbestand.</p>
+          <div class="split">
+            <div><h4>Unbewusste Fahrlässigkeit</h4><p>Die Person denkt gar nicht an die Gefahr («bedenkt die Folge nicht»).</p></div>
+            <div><h4>Bewusste Fahrlässigkeit</h4><p>Sie sieht die Gefahr, vertraut aber darauf, dass nichts passiert («nimmt keine Rücksicht»).</p></div>
+          </div>
+          <h4>Abgrenzung: Eventualvorsatz oder bewusste Fahrlässigkeit?</h4>
+          <p>Beide Male hält die Person den Erfolg für möglich. Entscheidend ist der Wille:</p>
+          <div class="scroll"><table class="cmp">
+            <thead><tr><th>Eventualvorsatz</th><th>Bewusste Fahrlässigkeit</th></tr></thead>
+            <tbody><tr><td>«Wenn es passiert, dann passiert es eben.»</td><td>«Es wird schon gut gehen.»</td></tr>
+            <tr><td>nimmt den Erfolg in Kauf</td><td>vertraut darauf, dass er ausbleibt</td></tr></tbody>
+          </table></div>
+          <p class="ex"><b>Vertrauensgrundsatz</b> (Strassenverkehr, vom Bundesgericht aus Art. 26 SVG abgeleitet)<b>:</b> Wer sich selbst korrekt verhält, darf darauf vertrauen, dass sich auch andere korrekt verhalten – ausser es gibt konkrete Anzeichen dagegen (z. B. spielende Kinder am Strassenrand). Siehe Fall 4.</p>
+          <p class="merke"><b>Merke:</b> Wer sich über den Sachverhalt irrt, wird nach seiner Vorstellung beurteilt (Sachverhaltsirrtum, Art. 13): Der Vorsatz entfällt, übrig bleibt höchstens Fahrlässigkeit.</p>
+        </div>
+      </details>
+
+      <details class="stage c2" id="st-rw">
+        <summary><span class="num">2</span><span><h3>Rechtswidrigkeit</h3><span class="sub">Greift ein Rechtfertigungsgrund?</span></span><span class="chip"></span></summary>
+        <div class="body">
+          <p>Wer einen Tatbestand erfüllt, handelt in der Regel rechtswidrig. Man prüft deshalb nur, ob ausnahmsweise ein <b>Rechtfertigungsgrund</b> vorliegt. Die beiden wichtigsten sind Notwehr und Notstand.</p>
+
+          <h4 class="rg">Rechtfertigende Notwehr</h4>
+          <blockquote class="law"><p>Wird jemand ohne Recht angegriffen oder unmittelbar mit einem Angriff bedroht, so ist der Angegriffene und jeder andere berechtigt, den Angriff in einer den Umständen angemessenen Weise abzuwehren.</p><cite>Art. 15 StGB</cite></blockquote>
+          <ol class="pp">
+            <li><b>Notwehrlage</b>
+              <ul><li><b>Angriff:</b> Ein Mensch verletzt oder gefährdet ein Rechtsgut (Leib, Leben, Freiheit, Eigentum, Ehre …).</li>
+                <li><b>ohne Recht:</b> Der Angreifer darf das nicht. Gegen eine rechtmässige Festnahme durch die Polizei gibt es keine Notwehr.</li>
+                <li><b>gegenwärtig oder unmittelbar drohend:</b> Der Angriff läuft schon oder steht direkt bevor. Ist er vorbei, ist Abwehr nur noch Rache.</li></ul></li>
+            <li><b>Notwehrhandlung</b>
+              <ul><li>Die Abwehr richtet sich <b>gegen den Angreifer</b>, nicht gegen Unbeteiligte.</li>
+                <li><b>Angemessenheit:</b> Gesamtbild aus Schwere des Angriffs, bedrohtem Rechtsgut, gewähltem Abwehrmittel und dessen Einsatz. Von mehreren wirksamen Mitteln ist das mildeste zu wählen; gefährliche Mittel (Messer, Schusswaffe) nur, wenn der Angriff so schwer ist.</li>
+                <li><b>Abwehrwille:</b> Die Person will sich verteidigen, nicht bloss zuschlagen.</li></ul></li>
+          </ol>
+          <p><b>Notwehrhilfe:</b> «Jeder andere» darf ebenfalls abwehren – wer einer angegriffenen Person beisteht, ist genauso gerechtfertigt.</p>
+          <div class="split">
+            <div><h4>Notwehrexzess (Art. 16)</h4><p>Wer die Grenzen überschreitet, handelt rechtswidrig. Das Gericht mildert die Strafe (Abs. 1). Geschah die Überschreitung aus entschuldbarer Aufregung oder Bestürzung über den Angriff, entfällt die Schuld (Abs. 2).</p></div>
+            <div><h4>Putativnotwehr</h4><p>Wer irrtümlich glaubt, angegriffen zu werden, ist nicht gerechtfertigt. Er wird aber nach seiner Vorstellung beurteilt (Sachverhaltsirrtum, Art. 13): kein Vorsatz, höchstens Fahrlässigkeit.</p></div>
+          </div>
+          <p class="ex"><b>Beispiel:</b> Jemand will einer Frau die Tasche entreissen; ein Passant packt den Täter und reisst ihn zu Boden. Notwehrhilfe, gerechtfertigt. Schlägt der Passant weiter, als der Täter schon am Boden liegt und aufgibt, ist der Angriff vorbei: keine Notwehr mehr.</p>
+
+          <h4 class="rg">Rechtfertigender Notstand</h4>
+          <blockquote class="law"><p>Wer eine mit Strafe bedrohte Tat begeht, um ein eigenes oder das Rechtsgut einer anderen Person aus einer unmittelbaren, nicht anders abwendbaren Gefahr zu retten, handelt rechtmässig, wenn er dadurch höherwertige Interessen wahrt.</p><cite>Art. 17 StGB</cite></blockquote>
+          <ol class="pp">
+            <li><b>Notstandslage</b>
+              <ul><li><b>Gefahr</b> für ein eigenes oder fremdes Rechtsgut – egal woher: Feuer, Tier, Unfall, Wetter oder Menschen.</li>
+                <li><b>unmittelbar:</b> Der Schaden droht sofort, wenn nicht gehandelt wird.</li></ul></li>
+            <li><b>Notstandshandlung</b>
+              <ul><li><b>nicht anders abwendbar:</b> Es gibt keinen harmloseren Weg (Polizei, Feuerwehr, Eigentümer erreichen …).</li>
+                <li><b>höherwertige Interessen:</b> Das gerettete Gut wiegt deutlich schwerer als das verletzte (Leben &gt; Gesundheit &gt; Sachwerte).</li>
+                <li><b>Rettungswille:</b> Die Person handelt, um die Gefahr abzuwenden.</li></ul></li>
+          </ol>
+          <p><b>Entschuldbarer Notstand (Art. 18):</b> Wird kein höherwertiges Interesse gerettet – etwa Leben gegen Leben –, ist die Tat nicht gerechtfertigt. Bei einer Gefahr für Leib, Leben, Freiheit, Ehre, Vermögen oder andere hochwertige Güter kommt aber der entschuldbare Notstand in Frage: War es zumutbar, das gefährdete Gut preiszugeben, wird die Strafe gemildert; war es nicht zumutbar, entfällt die Schuld. Das wird erst auf Stufe 3 geprüft.</p>
+          <p class="ex"><b>Beispiel:</b> An einem heissen Tag sitzt ein Kleinkind allein im verschlossenen Auto. Wer die Scheibe einschlägt, begeht eine Sachbeschädigung – gerechtfertigt, weil Leben und Gesundheit des Kindes viel mehr wiegen als eine Scheibe. Siehe Fall 3.</p>
+
+          <h4 class="rg">Notwehr und Notstand im Vergleich</h4>
+          <div class="scroll"><table class="cmp stack">
+            <thead><tr><th></th><th>Notwehr (Art. 15)</th><th>Notstand (Art. 17)</th></tr></thead>
+            <tbody>
+              <tr><td>Auslöser</td><td>rechtswidriger Angriff eines Menschen</td><td>jede Gefahr, auch Natur, Tiere, Unfälle</td></tr>
+              <tr><td>Eingriff in Güter von</td><td>nur dem Angreifer</td><td>oft Unbeteiligten</td></tr>
+              <tr><td>Massstab</td><td>angemessene Abwehr</td><td>nicht anders abwendbar und höherwertige Interessen</td></tr>
+              <tr><td>Bei Überschreitung</td><td>Notwehrexzess, Art. 16</td><td>allenfalls entschuldbarer Notstand, Art. 18</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4 class="rg">Weitere Rechtfertigungsgründe</h4>
+          <ul><li><b>gesetzlich erlaubte Handlung</b> (Art. 14), z. B. Festnahme durch die Polizei</li><li><b>Einwilligung</b> der verletzten Person (nicht im Gesetz geregelt, nur bei Rechtsgütern, über die man selbst verfügen darf, z. B. Tätowierung)</li></ul>
+          <p class="merke"><b>Merke:</b> Liegt ein Rechtfertigungsgrund vor, ist die Tat erlaubt – die Prüfung endet hier.</p>
+        </div>
+      </details>
+
+      <details class="stage c3" id="st-sch">
+        <summary><span class="num">3</span><span><h3>Schuld</h3><span class="sub">Kann man es der Person persönlich vorwerfen?</span></span><span class="chip"></span></summary>
+        <div class="body">
+          <ul><li><b>Alter</b> (massgebend ist das Alter zur Tatzeit)<b>:</b> Das StGB gilt ab 18. Für 10- bis 17-Jährige gilt das Jugendstrafgesetz (JStG); Kinder unter 10 werden nicht bestraft.</li>
+            <li><b>Schuldfähigkeit</b> (Art. 19): Wer das Unrecht nicht einsehen oder nicht danach handeln kann, ist nicht strafbar; bei verminderter Fähigkeit wird die Strafe gemildert.</li>
+            <li><b>Unrechtsbewusstsein</b> (Art. 21): Ein unvermeidbarer Verbotsirrtum schliesst die Schuld aus, ein vermeidbarer mildert die Strafe.</li>
+            <li><b>Entschuldigungsgründe:</b> entschuldbare Notwehr (Art. 16, Überschreitung aus Aufregung oder Bestürzung) und entschuldbarer Notstand (Art. 18).</li></ul>
+          <p class="merke"><b>Merke:</b> Die Tat bleibt Unrecht – aber die Person wird nicht oder milder bestraft.</p>
+        </div>
+      </details>
+
+      <details class="stage c4" id="st-wv">
+        <summary><span class="num">4</span><span><h3>Weitere Voraussetzungen</h3><span class="sub">Verfolgbarkeit und Strafbefreiung</span></span><span class="chip"></span></summary>
+        <div class="body">
+          <ul><li><b>Strafantrag</b> bei Antragsdelikten (Art. 30 f.): Die verletzte Person muss innert drei Monaten Antrag stellen, sonst wird nicht verfolgt (z. B. einfache Körperverletzung, Sachbeschädigung). Offizialdelikte werden von Amtes wegen verfolgt.</li>
+            <li><b>Verjährung</b> (Art. 97 ff.): Nach Ablauf der Frist wird nicht mehr verfolgt.</li>
+            <li><b>Strafbefreiung</b> (Art. 52–54): z. B. bei geringer Schuld oder Wiedergutmachung.</li></ul>
+        </div>
+      </details>
+
+      <details class="stage c5" id="st-erg">
+        <summary><span class="num">✓</span><span><h3>Ergebnis: strafbar</h3><span class="sub">Rechtsfolge</span></span><span class="chip"></span></summary>
+        <div class="body">
+          <p>Sind alle Stufen erfüllt, hat sich die Person strafbar gemacht. Das Gericht bemisst die Strafe nach dem Verschulden (Art. 47).</p>
+          <p class="merke"><b>Merke:</b> Art. 10 StGB unterscheidet Verbrechen (Freiheitsstrafe über drei Jahre möglich) und Vergehen (bis drei Jahre oder Geldstrafe); Übertretungen werden mit Busse bestraft (Art. 103).</p>
+        </div>
+      </details>
+    </section>
+
+    <aside class="case" aria-labelledby="h-case">
+      <h2 id="h-case">Fall durchprüfen</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="c1" data-case="tim" aria-selected="true">1 · Kopfhörer</button>
+        <button type="button" role="tab" class="c2" data-case="lena" aria-selected="false">2 · Handy</button>
+        <button type="button" role="tab" class="c3" data-case="ayla" aria-selected="false">3 · Auto</button>
+        <button type="button" role="tab" class="c4" data-case="nico" aria-selected="false">4 · Velo</button>
+      </div>
+      <div class="sv" id="sv"></div>
+      <ol class="dots" id="dots" aria-hidden="true"></ol>
+      <div id="stepbox" aria-live="polite"></div>
+      <div class="nav">
+        <button type="button" id="prev">← Zurück</button>
+        <button type="button" id="next" class="pri">Weiter →</button>
+      </div>
+      <p class="hint">Tipp: Pfeiltasten ← → funktionieren auch.</p>
+    </aside>
+  </div>
+</main>
+
+<section class="band" style="padding-top:0" aria-labelledby="h-ext">
+  <div class="wrap">
+    <h2 id="h-ext">Erweiterung: Versuch</h2>
+    <p class="lead" style="margin-top:0">Das Grundschema gilt für das vollendete Delikt. Beim Versuch ändern sich Vorprüfung und Tatbestand.</p>
+    <div class="ext">
+      <article class="card c1">
+        <h3>Versuch</h3><p class="art">Art. 22 und 23 StGB</p>
+        <ul><li><b>Vorprüfung:</b> Tat nicht vollendet; Versuch ist strafbar (bei Übertretungen nur, wenn das Gesetz es bestimmt, Art. 105 Abs. 2).</li>
+          <li><b>Tatentschluss:</b> Vorsatz für die ganze Tat – wird zuerst geprüft.</li>
+          <li><b>Beginn der Ausführung:</b> der Schritt, nach dem es normalerweise kein Zurück mehr gibt.</li></ul>
+        <p class="chg">Rücktritt aus eigenem Antrieb (Art. 23): Strafe kann gemildert oder ganz erlassen werden. Wer aus grobem Unverstand untauglich handelt, bleibt straflos (Art. 22 Abs. 2). Einen fahrlässigen Versuch gibt es nicht.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Vereinfachtes Lernschema für den Unterricht; die Fälle sind erfunden. Gesetzestext: <a href="https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de">Schweizerisches Strafgesetzbuch (SR 311.0) auf fedlex.admin.ch</a>.</p>
+  </div>
+</footer>
+
+<script>
+{
+const stages=['tb','rw','sch','wv','erg'];
+const cases={
+  tim:{sv:'Tim (19) nimmt im Elektronikgeschäft Kopfhörer im Wert von 350 Fr. aus dem Regal, steckt sie in seine Jackentasche und will den Laden verlassen, ohne zu bezahlen. Er will die Kopfhörer behalten.',
+    steps:[
+      {s:'tb',l:'Stufe 1a',t:'Objektiver Tatbestand (Art. 139 Abs. 1)',q:'Nimmt Tim eine fremde bewegliche Sache weg?',a:'Die Kopfhörer sind beweglich und gehören dem Geschäft, also fremd. Mit dem Einstecken bricht Tim den Gewahrsam des Geschäfts und begründet eigenen Gewahrsam: Wegnahme.',ok:1,r:'✓ erfüllt'},
+      {s:'tb',l:'Stufe 1b',t:'Subjektiver Tatbestand',q:'Handelt Tim mit Vorsatz, Aneignungs- und Bereicherungsabsicht?',a:'Er weiss, dass die Kopfhörer nicht ihm gehören, und will sie als eigene behalten. Er will sich den Kaufpreis sparen und sich so unrechtmässig bereichern.',ok:1,r:'✓ erfüllt'},
+      {s:'rw',l:'Stufe 2',t:'Rechtswidrigkeit',q:'Gibt es einen Rechtfertigungsgrund?',a:'Weder Notwehr noch Notstand noch eine Einwilligung des Geschäfts. Die Tat ist rechtswidrig.',ok:1,r:'✓ rechtswidrig'},
+      {s:'sch',l:'Stufe 3',t:'Schuld',q:'Ist Tim schuldfähig und kennt er das Unrecht?',a:'Tim ist 19, also gilt das StGB. Nichts deutet auf eine Störung hin, und dass Stehlen verboten ist, weiss er.',ok:1,r:'✓ schuldhaft'},
+      {s:'wv',l:'Stufe 4',t:'Weitere Voraussetzungen',q:'Braucht es einen Strafantrag? Ist die Tat verjährt?',a:'Diebstahl ist ein Offizialdelikt. Der Wert liegt über 300 Fr., deshalb gilt nicht die Sonderregel für geringfügige Vermögensdelikte (Art. 172ter). Die Tat ist nicht verjährt.',ok:1,r:'✓ erfüllt'}],
+    end:{ok:1,h:'Ergebnis: strafbar',p:'Tim hat sich des Diebstahls nach Art. 139 Abs. 1 StGB strafbar gemacht. Die Strafe wird nach seinem Verschulden bemessen (Art. 47 StGB).'}},
+  lena:{sv:'Lena (24) wartet abends an der Bushaltestelle. Marco packt sie am Arm und versucht, ihr das Handy zu entreissen. Lena stösst ihn kräftig weg. Marco stürzt und bricht sich das Handgelenk.',
+    steps:[
+      {s:'tb',l:'Stufe 1a',t:'Objektiver Tatbestand (Art. 123 Ziff. 1)',q:'Schädigt Lena Marco an Körper oder Gesundheit?',a:'Der Bruch ist eine Körperverletzung. Ohne den Stoss wäre Marco nicht gestürzt (natürliche Kausalität), und ein Bruch ist eine typische Folge eines kräftigen Stosses (adäquate Kausalität).',ok:1,r:'✓ erfüllt'},
+      {s:'tb',l:'Stufe 1b',t:'Subjektiver Tatbestand',q:'Handelt Lena vorsätzlich?',a:'Lena will Marco loswerden. Wir nehmen an: Dass er stürzen und sich verletzen könnte, hält sie für möglich und nimmt es in Kauf – Eventualvorsatz (Art. 12 Abs. 2).',ok:1,r:'✓ erfüllt'},
+      {s:'rw',l:'Stufe 2',t:'Rechtswidrigkeit',q:'Ist Lena durch Notwehr gerechtfertigt (Art. 15)?',a:'Marco greift Lena ohne Recht an, und der Angriff läuft gerade. Ein Wegstossen ist ein mildes, den Umständen angemessenes Abwehrmittel. Es liegt rechtfertigende Notwehr vor.',ok:0,r:'✗ gerechtfertigt, nicht rechtswidrig'}],
+    end:{ok:0,h:'Ergebnis: nicht strafbar',p:'Lena handelt in rechtfertigender Notwehr. Ihr Stoss ist erlaubt. Schuld und weitere Voraussetzungen werden nicht mehr geprüft.'}},
+  ayla:{sv:'Ayla (30) sieht an einem heissen Sommertag ein Kleinkind allein in einem verschlossenen Auto. Es wirkt apathisch. Vom Halter ist niemand zu sehen; die Polizei ist alarmiert, würde aber zu spät kommen. Ayla schlägt mit einem Stein die Seitenscheibe ein und holt das Kind heraus.',
+    steps:[
+      {s:'tb',l:'Stufe 1a',t:'Objektiver Tatbestand (Art. 144 Abs. 1)',q:'Beschädigt Ayla eine fremde Sache?',a:'Das Auto gehört nicht ihr. Die eingeschlagene Scheibe ist beschädigt.',ok:1,r:'✓ erfüllt'},
+      {s:'tb',l:'Stufe 1b',t:'Subjektiver Tatbestand',q:'Handelt Ayla vorsätzlich?',a:'Sie schlägt die Scheibe absichtlich ein, mit Wissen und Willen – direkter Vorsatz.',ok:1,r:'✓ erfüllt'},
+      {s:'rw',l:'Stufe 2',t:'Rechtswidrigkeit: Notstandslage (Art. 17)',q:'Droht einem Rechtsgut eine unmittelbare Gefahr?',a:'Dem Kind droht im überhitzten Auto ein ernsthafter Schaden an Gesundheit oder Leben – jetzt, nicht irgendwann. Notwehr scheidet aus, denn es gibt keinen menschlichen Angriff.',ok:1,r:'✓ Notstandslage liegt vor'},
+      {s:'rw',l:'Stufe 2',t:'Rechtswidrigkeit: Notstandshandlung',q:'War die Gefahr nicht anders abwendbar, und wahrt Ayla höherwertige Interessen?',a:'Der Halter ist nicht da, die Polizei käme zu spät – es gibt keinen milderen Weg. Leben und Gesundheit eines Kindes wiegen viel schwerer als eine Autoscheibe. Ayla handelt in rechtfertigendem Notstand.',ok:0,r:'✗ gerechtfertigt, nicht rechtswidrig'}],
+    end:{ok:0,h:'Ergebnis: nicht strafbar',p:'Ayla handelt rechtmässig (Art. 17 StGB). Schuld und Strafantrag werden nicht mehr geprüft.'}},
+  nico:{sv:'Nico (20) fährt in einer Tempo-30-Zone mit rund 50 km/h und schaut kurz auf sein Handy. Dabei übersieht er Sara, die vortrittsberechtigt mit dem Velo aus einer Seitenstrasse kommt. Sara stürzt und bricht sich das Bein. Sie stellt Strafantrag.',
+    steps:[
+      {s:'tb',l:'Stufe 1a',t:'Objektiver Tatbestand (Art. 125 Abs. 1)',q:'Ist Sara an Körper oder Gesundheit geschädigt, und hat Nico das verursacht?',a:'Der Beinbruch ist eine Körperverletzung. Ohne die Kollision wäre Sara nicht gestürzt, und ein solcher Unfall ist eine typische Folge zu schnellen Fahrens.',ok:1,r:'✓ erfüllt'},
+      {s:'tb',l:'Stufe 1b',t:'Subjektiver Tatbestand: Vorsatz oder Fahrlässigkeit?',q:'Wollte Nico Sara verletzen – und wenn nicht: Ist Fahrlässigkeit strafbar?',a:'Nico wollte Sara nicht verletzen und hat es auch nicht in Kauf genommen: kein Vorsatz. Die fahrlässige Körperverletzung ist aber ausdrücklich strafbar (Art. 125). Wir prüfen Fahrlässigkeit.',ok:1,r:'✓ Fahrlässigkeit prüfen'},
+      {s:'tb',l:'Stufe 1b',t:'Fahrlässigkeit: Sorgfaltspflichtverletzung',q:'Hat Nico die gebotene Vorsicht missachtet?',a:'Das Strassenverkehrsrecht verlangt, die Höchstgeschwindigkeit einzuhalten, das Fahrzeug ständig zu beherrschen und den Vortritt zu beachten. Nico fährt 20 km/h zu schnell und lenkt sich mit dem Handy ab.',ok:1,r:'✓ pflichtwidrig unvorsichtig'},
+      {s:'tb',l:'Stufe 1b',t:'Fahrlässigkeit: Voraussehbarkeit und Vermeidbarkeit',q:'War der Unfall voraussehbar und vermeidbar?',a:'Dass man zu schnell und abgelenkt jemanden anfährt, ist voraussehbar. Bei Tempo 30 und Blick auf die Strasse hätte Nico mit hoher Wahrscheinlichkeit rechtzeitig bremsen können.',ok:1,r:'✓ erfüllt'},
+      {s:'rw',l:'Stufe 2',t:'Rechtswidrigkeit',q:'Gibt es einen Rechtfertigungsgrund?',a:'Nein. Es gab weder einen Angriff noch eine Gefahr, die Nico abwenden musste.',ok:1,r:'✓ rechtswidrig'},
+      {s:'sch',l:'Stufe 3',t:'Schuld',q:'Ist Nico schuldfähig?',a:'Nico ist 20 und hat einen Führerausweis; er kannte die Regeln.',ok:1,r:'✓ schuldhaft'},
+      {s:'wv',l:'Stufe 4',t:'Weitere Voraussetzungen',q:'Liegt der nötige Strafantrag vor?',a:'Ein Beinbruch gilt in der Regel als einfache Körperverletzung; die fahrlässige Begehung ist dann ein Antragsdelikt (Art. 125 Abs. 1). Sara hat Strafantrag gestellt.',ok:1,r:'✓ erfüllt'}],
+    end:{ok:1,h:'Ergebnis: strafbar',p:'Nico hat sich der fahrlässigen Körperverletzung nach Art. 125 Abs. 1 StGB strafbar gemacht. Dazu kommen Verstösse gegen das Strassenverkehrsgesetz.'}}
+};
+let cur='tim',i=0;
+const col={tb:'var(--nord12)',rw:'var(--nord13)',sch:'var(--nord15)',wv:'var(--nord14)'};
+const $=id=>document.getElementById(id);
+function render(){
+  const c=cases[cur],n=c.steps.length,atEnd=i===n;
+  $('sv').innerHTML='<b>Sachverhalt</b>'+c.sv;
+  $('dots').innerHTML=c.steps.map((s,k)=>`<li class="${k<i||(k===i&&!atEnd)?(s.ok?'ok':'no'):''}${k===i?' on':''}"></li>`).join('')+`<li class="${atEnd?(c.end.ok?'ok':'no')+' on':''}"></li>`;
+  if(atEnd){$('stepbox').innerHTML=`<div class="end ${c.end.ok?'ok':'no'}"><h3>${c.end.h}</h3><p>${c.end.p}</p></div>`}
+  else{const s=c.steps[i];$('stepbox').innerHTML=`<div class="step"><span class="lbl" style="--c:${col[s.s]}">Schritt ${i+1} von ${n} · ${s.l}</span><h3>${s.t}</h3><p><b>Frage:</b> ${s.q}</p><p>${s.a}</p><span class="res ${s.ok?'ok':'no'}">${s.r}</span></div>`}
+  $('prev').disabled=i===0;$('next').disabled=atEnd;$('next').textContent=i===n-1?'Ergebnis →':'Weiter →';
+  // Status je Stufe
+  const st={},shown=c.steps.slice(0,atEnd?n:i+1);
+  shown.forEach(s=>{if(st[s.s]!=='no')st[s.s]=s.ok?'ok':'no'});
+  const stop=shown.some(s=>!s.ok);
+  if(atEnd){if(c.end.ok)st.erg='ok';else stages.forEach(k=>{if(!st[k])st[k]='skip'})}
+  else if(stop)stages.forEach(k=>{if(!st[k])st[k]='skip'});
+  const curS=atEnd?(c.end.ok?'erg':null):c.steps[i].s;
+  stages.forEach(k=>{
+    const v=st[k]||'',btn=document.querySelector(`.st[data-go="${k}"]`),d=$('st-'+k);
+    btn.dataset.s=v;d.dataset.s=v;btn.querySelector('.mark').textContent=v==='ok'?'✓':v==='no'?'✗':'';
+    d.querySelector('.chip').textContent=v==='ok'?'✓ erfüllt':v==='no'?'✗ entfällt':v==='skip'?'nicht geprüft':'';
+    btn.classList.toggle('cur',k===curS);d.classList.toggle('cur',k===curS);
+  });
+}
+$('prev').addEventListener('click',()=>{if(i>0){i--;render()}});
+$('next').addEventListener('click',()=>{if(i<cases[cur].steps.length){i++;render()}});
+document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>{
+  cur=b.dataset.case;i=0;document.querySelectorAll('[data-case]').forEach(x=>x.setAttribute('aria-selected',x===b));render()}));
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.closest('[role=tablist]'))return;
+  if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+document.querySelectorAll('.st').forEach(b=>b.addEventListener('click',()=>{
+  const d=$('st-'+b.dataset.go);d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,k)=>c.dataset.l=h[k]))});
+render();
+}
+</script>
+</body>
+</html>
