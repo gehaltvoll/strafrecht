@@ -4,7 +4,8 @@ Einsatztyp: Lernmaterial EWR/Recht, Selbststudium Schüler:innen (gemischt Deskt
 Inhalt: Strafarten (Art. 34, 40, 106 StGB), Deliktskategorien (Art. 10, 103), Vollzug unbedingt/bedingt/teilbedingt (Art. 42–46, 105).
 Funktionen: Zwei-Schritte-Grafik (1 Gesetz → Kategorie, 2 Urteil → Vollzug, Matrix Strafe × Vollzugsform) mit Diebstahl-Beispiel – ersetzt die frühere gemeinsame Skala, die Kategorie und Vollzug fälschlich verknüpft zeigte; Vollzugs-Rechner, Übung «Strafdrohung zuordnen» und Quiz, beide mit sofortiger Rückmeldung und Begründung.
 Datenhaltung: keine (nur gewählte Variante in localStorage). Export: keiner.
-Farbiger (Wunsch 3.12.): getönte Abschnitte, farbige Karten und Schritte; Standard jetzt B. Design-Varianten (umschaltbar): A «Sachlich» = Frost-Töne, schlicht, eckig; B «Lebendig» = Aurora-Farben je Kategorie, runder, grössere Titel.
+Farbig: getönte Abschnitte, farbige Karten und Schritte (Wunsch 3.12.).
+Design: Variante A «Sachlich» gewählt (Frost-Töne für Kategorien, eckige Formen); Variante B «Lebendig» und Umschalter entfernt.
 -->
 <html lang="de-CH">
 <head>
@@ -25,7 +26,6 @@ Farbiger (Wunsch 3.12.): getönte Abschnitte, farbige Karten und Schritte; Stand
 --ok:var(--nord14);--bad:var(--nord11);--hint:var(--nord13);--font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 --c-ue:var(--nord7);--c-ve:var(--nord9);--c-vb:var(--nord10);--v-bed:var(--nord8);--v-teil:var(--nord15);--v-unb:var(--nord3);--r:4px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-v=b]{--c-ue:var(--nord14);--c-ve:var(--nord12);--c-vb:var(--nord11);--r:16px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
@@ -37,12 +37,7 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 16px;font-weight:7
 h3{font-size:19px;margin:0 0 6px;font-weight:600}
 p{max-width:70ch;margin:0 0 12px}
 .lead{color:var(--muted);font-size:18px}
-:root[data-v=b] h1{font-size:clamp(36px,6vw,56px)}
-:root[data-v=b] h2{font-size:clamp(28px,3.6vw,38px)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
-.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
-.seg button[aria-pressed=true]{background:var(--accent);color:light-dark(var(--nord6),var(--nord0));font-weight:600}
 .nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
 /* Zwei Schritte */
 .note{font-size:14px;color:var(--muted)}
@@ -72,7 +67,6 @@ p{max-width:70ch;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .card .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;color:var(--nord0);margin-bottom:8px}
-:root[data-v=b] .card{border:0;border-top:6px solid var(--cc,var(--accent));box-shadow:0 2px 0 var(--line)}
 .card ul{margin:6px 0 0;padding-left:20px}.card li{margin:3px 0}
 .big{font-size:22px;font-weight:700;margin:2px 0 6px}
 .law{border:1px solid var(--line);border-left:5px solid var(--nord10);background:var(--surface);border-radius:var(--r);padding:12px 16px;margin:14px 0;max-width:80ch}
@@ -133,7 +127,6 @@ header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb
 <header class="band tint"><div class="wrap">
 <div class="top">
  <nav class="nav" aria-label="Abschnitte"><a href="#strafarten">Strafarten</a><a href="#kategorien">Kategorien</a><a href="#vollzug">Vollzug</a><a href="#rechner">Rechner</a><a href="#uebungen">Übungen</a></nav>
- <div class="seg" role="group" aria-label="Design-Variante"><button data-set="a">Sachlich</button><button data-set="b">Lebendig</button></div>
 </div>
 <h1>Strafen im Schweizer StGB</h1>
 <p class="lead">Wie schwer ein Delikt ist, zeigt die Strafdrohung im Gesetz. Ob jemand die ausgesprochene Strafe tatsächlich verbüssen muss, entscheidet das Gericht beim Vollzug.</p>
@@ -257,10 +250,6 @@ header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb
 <script>
 {
 const root=document.documentElement;
-const setV=v=>{root.dataset.v=v;document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v));try{localStorage.setItem('strafen-v',v)}catch(e){}};
-let v0='b';try{v0=localStorage.getItem('strafen-v')||'b'}catch(e){}
-setV(v0);
-document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>setV(b.dataset.set)));
 
 const hd=[...document.querySelectorAll('.mx thead th')].map(t=>t.textContent);
 document.querySelectorAll('.mx tbody tr').forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=hd[i]));
