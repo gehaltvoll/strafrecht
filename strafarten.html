@@ -4,7 +4,7 @@ Einsatztyp: Lernmaterial EWR/Recht, Selbststudium Schüler:innen (gemischt Deskt
 Inhalt: Strafarten (Art. 34, 40, 106 StGB), Deliktskategorien (Art. 10, 103), Vollzug unbedingt/bedingt/teilbedingt (Art. 42–46, 105).
 Funktionen: Zwei-Schritte-Grafik (1 Gesetz → Kategorie, 2 Urteil → Vollzug, Matrix Strafe × Vollzugsform) mit Diebstahl-Beispiel – ersetzt die frühere gemeinsame Skala, die Kategorie und Vollzug fälschlich verknüpft zeigte; Vollzugs-Rechner, Übung «Strafdrohung zuordnen» und Quiz, beide mit sofortiger Rückmeldung und Begründung.
 Datenhaltung: keine (nur gewählte Variante in localStorage). Export: keiner.
-Strafzumessung ergänzt (3.12.): Strafrahmen-Grafik, Strafschärfung Art. 49, Strafmilderung Art. 48/48a, Straferhöhung und Strafminderung Art. 47, 4 Quizfragen.
+Strafzumessung ergänzt (3.12.), Farben: Schärfung nord12, Erhöhung nord13, Milderung nord14, Minderung nord8: Strafrahmen-Grafik, Strafschärfung Art. 49, Strafmilderung Art. 48/48a, Straferhöhung und Strafminderung Art. 47, 4 Quizfragen.
 Farbig: getönte Abschnitte, farbige Karten und Schritte (Wunsch 3.12.).
 Design: Variante A «Sachlich» gewählt (Frost-Töne für Kategorien, eckige Formen); Variante B «Lebendig» und Umschalter entfernt.
 -->
@@ -112,9 +112,9 @@ footer{font-size:14px;color:var(--muted)}
 .rz b{font-size:17px}.rz span{font-size:15px}.rz small{font-size:13px;color:var(--muted);margin-top:auto}
 .rz-l{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--nord14) 40%,var(--bg)) 0 10px,color-mix(in srgb,var(--nord14) 25%,var(--bg)) 10px 20px)}
 .rz-m{background:color-mix(in srgb,var(--nord9) 35%,var(--bg));border-inline:3px solid var(--nord10)}
-.rz-r{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--nord11) 35%,var(--bg)) 0 10px,color-mix(in srgb,var(--nord11) 20%,var(--bg)) 10px 20px)}
+.rz-r{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--nord12) 50%,var(--bg)) 0 10px,color-mix(in srgb,var(--nord12) 32%,var(--bg)) 10px 20px)}
 .rz-in{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px;font-weight:600}
-.rz-in i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--nord8),var(--nord12))}
+.rz-in i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--nord8),var(--nord13))}
 @media(max-width:640px){.rz{grid-template-columns:1fr}.rz-m{border-inline:0;border-block:3px solid var(--nord10)}}
 /* Farbige Flächen */
 .tint{--t:var(--nord8);background:color-mix(in srgb,var(--t) 22%,var(--bg))}
@@ -212,7 +212,7 @@ header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb
 </ul>
 </div></section>
 
-<section class="band tint" id="zumessung" style="--t:var(--nord12)"><div class="wrap">
+<section class="band tint" id="zumessung" style="--t:var(--nord10)"><div class="wrap">
 <h2>Strafzumessung: Vom Strafrahmen zur konkreten Strafe</h2>
 <p>Das Gericht arbeitet in zwei Ebenen. Zuerst klärt es den <strong>Strafrahmen</strong>: Normalerweise ist das die Strafdrohung des Tatbestands. Dieser Rahmen kann nach unten (Strafmilderung) oder nach oben (Strafschärfung) erweitert werden. Danach legt es <strong>innerhalb</strong> des Rahmens die Strafe fest. Dabei wirken Straferhöhungs- und Strafminderungsgründe.</p>
 <div class="rz" aria-label="Strafrahmen mit Erweiterungen">
@@ -225,7 +225,7 @@ header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb
 <div class="merke"><strong>Merke</strong>Schärfung und Milderung verschieben die <em>Grenzen</em> des Strafrahmens. Erhöhung und Minderung verschieben die Strafe <em>innerhalb</em> der Grenzen.</div>
 <div class="law"><cite>Art. 47 Abs. 1 StGB · Grundsatz</cite><p>Das Gericht misst die Strafe nach dem Verschulden des Täters zu. Es berücksichtigt das Vorleben, die persönlichen Verhältnisse sowie die Wirkung der Strafe auf das Leben des Täters.</p></div>
 <div class="grid g2">
- <div class="card" style="--cc:var(--nord11)"><span class="tag" style="background:var(--nord11)">Art. 49 Abs. 1</span><h3>Strafschärfung</h3>
+ <div class="card" style="--cc:var(--nord12)"><span class="tag" style="background:var(--nord12)">Art. 49 Abs. 1</span><h3>Strafschärfung</h3>
  <p>Grund: Jemand hat <strong>mehrere Straftaten</strong> begangen (Konkurrenz).</p>
  <ul><li>Ausgangspunkt ist die Strafe für die schwerste Tat.</li><li>Diese wird angemessen erhöht (Asperation), nicht einfach zusammengezählt.</li><li>Das Höchstmass darf um höchstens die Hälfte steigen, die Obergrenze der Strafart (20 Jahre) gilt weiter.</li></ul>
  <p class="note">Beispiel: Diebstahl (bis 5 Jahre) und Sachbeschädigung → Rahmen bis 7½ Jahre.</p></div>
@@ -233,7 +233,7 @@ header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb
  <p>Das Gericht ist nicht mehr an die Mindeststrafe gebunden und darf eine mildere Strafart wählen. Das Höchstmass der Strafart bleibt.</p>
  <ul><li>achtenswerte Beweggründe, schwere Bedrängnis, schwere Drohung</li><li>durch das Opfer ernsthaft in Versuchung geführt</li><li>heftige Gemütsbewegung, grosse seelische Belastung</li><li>aufrichtige Reue, z. B. den Schaden ersetzt</li><li>lange Zeit seit der Tat verstrichen und seither Wohlverhalten</li></ul>
  <p class="note">Weitere Fälle im Gesetz: verminderte Schuldfähigkeit (Art. 19 Abs. 2), Versuch (Art. 22), Gehilfenschaft (Art. 25), Notwehrexzess (Art. 16 Abs. 1).</p></div>
- <div class="card" style="--cc:var(--nord12)"><span class="tag" style="background:var(--nord12)">Art. 47</span><h3>Straferhöhung (Strafmasserhöhung)</h3>
+ <div class="card" style="--cc:var(--nord13)"><span class="tag" style="background:var(--nord13)">Art. 47</span><h3>Straferhöhung (Strafmasserhöhung)</h3>
  <p>Gründe, die die Strafe <strong>innerhalb</strong> des Rahmens nach oben schieben:</p>
  <ul><li>Vorstrafen, besonders einschlägige</li><li>Tat während einer laufenden Probezeit</li><li>besonders rücksichtsloses oder brutales Vorgehen</li><li>grosser Schaden, viele Opfer</li><li>rein egoistische Beweggründe</li></ul>
  <p class="note">Der Rückfall ist seit 2007 kein eigener Schärfungsgrund mehr. Vorstrafen erhöhen die Strafe nur innerhalb des Rahmens.</p></div>
