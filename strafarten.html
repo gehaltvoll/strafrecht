@@ -4,6 +4,7 @@ Einsatztyp: Lernmaterial EWR/Recht, Selbststudium Schüler:innen (gemischt Deskt
 Inhalt: Strafarten (Art. 34, 40, 106 StGB), Deliktskategorien (Art. 10, 103), Vollzug unbedingt/bedingt/teilbedingt (Art. 42–46, 105).
 Funktionen: Zwei-Schritte-Grafik (1 Gesetz → Kategorie, 2 Urteil → Vollzug, Matrix Strafe × Vollzugsform) mit Diebstahl-Beispiel – ersetzt die frühere gemeinsame Skala, die Kategorie und Vollzug fälschlich verknüpft zeigte; Vollzugs-Rechner, Übung «Strafdrohung zuordnen» und Quiz, beide mit sofortiger Rückmeldung und Begründung.
 Datenhaltung: keine (nur gewählte Variante in localStorage). Export: keiner.
+Strafzumessung ergänzt (3.12.): Strafrahmen-Grafik, Strafschärfung Art. 49, Strafmilderung Art. 48/48a, Straferhöhung und Strafminderung Art. 47, 4 Quizfragen.
 Farbig: getönte Abschnitte, farbige Karten und Schritte (Wunsch 3.12.).
 Design: Variante A «Sachlich» gewählt (Frost-Töne für Kategorien, eckige Formen); Variante B «Lebendig» und Umschalter entfernt.
 -->
@@ -104,6 +105,17 @@ select{padding:8px;border:1px solid var(--line);border-radius:var(--r);backgroun
 .btn{min-height:44px;padding:8px 18px;border:1px solid var(--accent);background:none;border-radius:var(--r);cursor:pointer;color:var(--accent);font-weight:600}
 :focus-visible{outline:3px solid var(--nord13);outline-offset:2px}
 footer{font-size:14px;color:var(--muted)}
+/* Strafrahmen */
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.rz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);margin:20px 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.rz>div{padding:14px;display:flex;flex-direction:column;gap:4px}
+.rz b{font-size:17px}.rz span{font-size:15px}.rz small{font-size:13px;color:var(--muted);margin-top:auto}
+.rz-l{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--nord14) 40%,var(--bg)) 0 10px,color-mix(in srgb,var(--nord14) 25%,var(--bg)) 10px 20px)}
+.rz-m{background:color-mix(in srgb,var(--nord9) 35%,var(--bg));border-inline:3px solid var(--nord10)}
+.rz-r{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--nord11) 35%,var(--bg)) 0 10px,color-mix(in srgb,var(--nord11) 20%,var(--bg)) 10px 20px)}
+.rz-in{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px;font-weight:600}
+.rz-in i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--nord8),var(--nord12))}
+@media(max-width:640px){.rz{grid-template-columns:1fr}.rz-m{border-inline:0;border-block:3px solid var(--nord10)}}
 /* Farbige Flächen */
 .tint{--t:var(--nord8);background:color-mix(in srgb,var(--t) 22%,var(--bg))}
 header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb,var(--nord8) 40%,var(--bg)),color-mix(in srgb,var(--nord15) 30%,var(--bg)))}
@@ -126,7 +138,7 @@ header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb
 <body>
 <header class="band tint"><div class="wrap">
 <div class="top">
- <nav class="nav" aria-label="Abschnitte"><a href="#strafarten">Strafarten</a><a href="#kategorien">Kategorien</a><a href="#vollzug">Vollzug</a><a href="#rechner">Rechner</a><a href="#uebungen">Übungen</a></nav>
+ <nav class="nav" aria-label="Abschnitte"><a href="#strafarten">Strafarten</a><a href="#kategorien">Kategorien</a><a href="#zumessung">Strafzumessung</a><a href="#vollzug">Vollzug</a><a href="#rechner">Rechner</a><a href="#uebungen">Übungen</a></nav>
 </div>
 <h1>Strafen im Schweizer StGB</h1>
 <p class="lead">Wie schwer ein Delikt ist, zeigt die Strafdrohung im Gesetz. Ob jemand die ausgesprochene Strafe tatsächlich verbüssen muss, entscheidet das Gericht beim Vollzug.</p>
@@ -140,7 +152,7 @@ header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb
   </div>
   <div class="dir"><span>leichter</span><i></i><span>schwerer</span></div>
  </div>
- <div class="link">Das Gericht legt die <strong>konkrete Strafe</strong> fest. Die Kategorie entscheidet nicht über den Vollzug.</div>
+ <div class="link">Das Gericht legt die <strong>konkrete Strafe</strong> fest (<a href="#zumessung">Strafzumessung</a>). Die Kategorie entscheidet nicht über den Vollzug.</div>
  <div class="step s2">
   <div class="sh"><span class="num">2</span><div><h3>Urteil: Wie wird vollzogen?</h3><p class="note">Massgebend sind die <strong>ausgesprochene Strafe</strong> und die Prognose. Gilt für Vergehen und Verbrechen gleich.</p></div></div>
   <table class="mx">
@@ -198,6 +210,38 @@ header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb
 <li>Bei Übertretungen gibt es keinen bedingten oder teilbedingten Vollzug (Art. 105 Abs. 1).</li>
 <li>Übertretungen verjähren schneller, in der Regel nach 3 Jahren (Art. 109).</li>
 </ul>
+</div></section>
+
+<section class="band tint" id="zumessung" style="--t:var(--nord12)"><div class="wrap">
+<h2>Strafzumessung: Vom Strafrahmen zur konkreten Strafe</h2>
+<p>Das Gericht arbeitet in zwei Ebenen. Zuerst klärt es den <strong>Strafrahmen</strong>: Normalerweise ist das die Strafdrohung des Tatbestands. Dieser Rahmen kann nach unten (Strafmilderung) oder nach oben (Strafschärfung) erweitert werden. Danach legt es <strong>innerhalb</strong> des Rahmens die Strafe fest. Dabei wirken Straferhöhungs- und Strafminderungsgründe.</p>
+<div class="rz" aria-label="Strafrahmen mit Erweiterungen">
+ <div class="rz-l"><b>Strafmilderung</b><span>Rahmen nach unten offen</span><small>Art. 48, 48a</small></div>
+ <div class="rz-m"><b>Ordentlicher Strafrahmen</b><span>Beispiel Diebstahl: 3 Tagessätze bis 5 Jahre</span>
+  <div class="rz-in"><span>← Strafminderung</span><i aria-hidden="true"></i><span>Straferhöhung →</span></div>
+  <small>innerhalb: Art. 47 (Verschulden)</small></div>
+ <div class="rz-r"><b>Strafschärfung</b><span>Rahmen nach oben erweitert, z. B. bis 7½ Jahre</span><small>Art. 49</small></div>
+</div>
+<div class="merke"><strong>Merke</strong>Schärfung und Milderung verschieben die <em>Grenzen</em> des Strafrahmens. Erhöhung und Minderung verschieben die Strafe <em>innerhalb</em> der Grenzen.</div>
+<div class="law"><cite>Art. 47 Abs. 1 StGB · Grundsatz</cite><p>Das Gericht misst die Strafe nach dem Verschulden des Täters zu. Es berücksichtigt das Vorleben, die persönlichen Verhältnisse sowie die Wirkung der Strafe auf das Leben des Täters.</p></div>
+<div class="grid g2">
+ <div class="card" style="--cc:var(--nord11)"><span class="tag" style="background:var(--nord11)">Art. 49 Abs. 1</span><h3>Strafschärfung</h3>
+ <p>Grund: Jemand hat <strong>mehrere Straftaten</strong> begangen (Konkurrenz).</p>
+ <ul><li>Ausgangspunkt ist die Strafe für die schwerste Tat.</li><li>Diese wird angemessen erhöht (Asperation), nicht einfach zusammengezählt.</li><li>Das Höchstmass darf um höchstens die Hälfte steigen, die Obergrenze der Strafart (20 Jahre) gilt weiter.</li></ul>
+ <p class="note">Beispiel: Diebstahl (bis 5 Jahre) und Sachbeschädigung → Rahmen bis 7½ Jahre.</p></div>
+ <div class="card" style="--cc:var(--nord14)"><span class="tag" style="background:var(--nord14)">Art. 48, 48a</span><h3>Strafmilderung</h3>
+ <p>Das Gericht ist nicht mehr an die Mindeststrafe gebunden und darf eine mildere Strafart wählen. Das Höchstmass der Strafart bleibt.</p>
+ <ul><li>achtenswerte Beweggründe, schwere Bedrängnis, schwere Drohung</li><li>durch das Opfer ernsthaft in Versuchung geführt</li><li>heftige Gemütsbewegung, grosse seelische Belastung</li><li>aufrichtige Reue, z. B. den Schaden ersetzt</li><li>lange Zeit seit der Tat verstrichen und seither Wohlverhalten</li></ul>
+ <p class="note">Weitere Fälle im Gesetz: verminderte Schuldfähigkeit (Art. 19 Abs. 2), Versuch (Art. 22), Gehilfenschaft (Art. 25), Notwehrexzess (Art. 16 Abs. 1).</p></div>
+ <div class="card" style="--cc:var(--nord12)"><span class="tag" style="background:var(--nord12)">Art. 47</span><h3>Straferhöhung (Strafmasserhöhung)</h3>
+ <p>Gründe, die die Strafe <strong>innerhalb</strong> des Rahmens nach oben schieben:</p>
+ <ul><li>Vorstrafen, besonders einschlägige</li><li>Tat während einer laufenden Probezeit</li><li>besonders rücksichtsloses oder brutales Vorgehen</li><li>grosser Schaden, viele Opfer</li><li>rein egoistische Beweggründe</li></ul>
+ <p class="note">Der Rückfall ist seit 2007 kein eigener Schärfungsgrund mehr. Vorstrafen erhöhen die Strafe nur innerhalb des Rahmens.</p></div>
+ <div class="card" style="--cc:var(--nord8)"><span class="tag" style="background:var(--nord8)">Art. 47</span><h3>Strafminderung</h3>
+ <p>Gründe, die die Strafe <strong>innerhalb</strong> des Rahmens nach unten schieben:</p>
+ <ul><li>Geständnis und Kooperation im Verfahren</li><li>Einsicht und Reue (wenn nicht schon Art. 48)</li><li>besondere Strafempfindlichkeit, z. B. schwere Krankheit</li><li>übermässig lange Verfahrensdauer</li></ul>
+ <p class="note">Keine Vorstrafen zu haben, gilt als normal und wirkt neutral, nicht mindernd (BGE 136 IV 1).</p></div>
+</div>
 </div></section>
 
 <section class="band tint" id="vollzug" style="--t:var(--nord15)"><div class="wrap">
@@ -302,6 +346,10 @@ const ex2=[
  ['F. stiehlt zum ersten Mal und erhält 60 Tagessätze Geldstrafe, die Prognose ist gut. Muss die Strafe unbedingt sein, weil Diebstahl ein Verbrechen ist?',['Ja, Verbrechen werden immer unbedingt bestraft','Nein, bedingt ist hier die Regel'],1,'Die Kategorie (Verbrechen) hängt von der Strafdrohung ab. Über den Vollzug entscheiden die ausgesprochene Strafe und die Prognose: Eine Geldstrafe wird bei guter Prognose in der Regel bedingt ausgesprochen (Art. 42).'],
  ['D. erhält eine Busse von Fr. 500. Kann sie bedingt ausgesprochen werden?',['Ja, bei guter Prognose','Nein'],1,'Bei Übertretungen gibt es keinen bedingten Vollzug (Art. 105 Abs. 1).'],
  ['E. wird wegen Diebstahls zu 60 Tagessätzen Geldstrafe verurteilt. War die Tat ein Vergehen?',['Ja, weil nur Geldstrafe','Nein, ein Verbrechen'],1,'Massgebend ist die Strafdrohung (bis 5 Jahre), nicht die ausgesprochene Strafe.'],
+ ['T. begeht einen Diebstahl (bis 5 Jahre) und eine Sachbeschädigung (bis 3 Jahre). Bis zu welcher Strafe reicht der Strafrahmen?',['5 Jahre','7½ Jahre','8 Jahre'],1,'Strafschärfung (Art. 49 Abs. 1): Höchstmass der schwersten Tat plus höchstens die Hälfte, also 5 + 2½ Jahre. Die Strafen werden nicht addiert.'],
+ ['G. gesteht die Tat sofort und hilft bei der Aufklärung. Was berücksichtigt das Gericht?',['Strafminderung innerhalb des Rahmens','Strafmilderung unter die Mindeststrafe','Strafschärfung'],0,'Geständnis und Kooperation sind Strafminderungsgründe nach Art. 47. Sie verschieben die Strafe innerhalb des Rahmens, öffnen ihn aber nicht.'],
+ ['H. ersetzt aus aufrichtiger Reue den ganzen Schaden. Darf das Gericht die Mindeststrafe unterschreiten?',['Ja, Strafmilderung nach Art. 48','Nein, nur Strafminderung'],0,'Aufrichtige Reue mit Schadenersatz ist ein Milderungsgrund (Art. 48). Das Gericht ist dann nicht an die Mindeststrafe gebunden (Art. 48a).'],
+ ['K. hat drei einschlägige Vorstrafen. Wie wirkt sich das aus?',['Strafschärfung: Rahmen wird erweitert','Straferhöhung innerhalb des Rahmens','Gar nicht'],1,'Vorstrafen gehören zum Vorleben (Art. 47) und erhöhen die Strafe innerhalb des Rahmens. Einen Rückfall als Schärfungsgrund gibt es seit 2007 nicht mehr.'],
  ['Wie lange dauert die Probezeit bei einer bedingten Strafe?',['1 bis 3 Jahre','2 bis 5 Jahre','immer 5 Jahre'],1,'Das Gericht setzt 2 bis 5 Jahre fest (Art. 44 Abs. 1).'],
  ['Kann eine Geldstrafe teilbedingt ausgesprochen werden?',['Ja','Nein'],1,'Seit 2018 gibt es teilbedingt nur noch bei Freiheitsstrafen von 1 bis 3 Jahren.']
 ];
