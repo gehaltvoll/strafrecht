@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<!-- Entscheidungen:
+Einsatztyp: Lernmaterial EWR/Recht · Zielgruppe: Schüler:innen · Gerät: gemischt (Desktop + Handy) · Sie-Form, Deutsch (CH)
+Inhalt: Schweizer StGB (SR 311.0) – Bücher → Titel → ausgewählte, unterrichtsrelevante Artikel; vereinfachte Erklärungen + Beispiele
+Funktionen: Äste auf-/zuklappen, Suche mit Treffermarkierung, Detailansicht mit Fedlex-Link, Übersichtsleiste Art. 1–392 (klickbar)
+Datenhaltung: localStorage nur für die gewählte Variante (Komfort)
+Varianten: A «Gliederung» (ruhig, feine Linien) · B «Karten» (farbige Flächen, rund, Artikel als Kartenraster)
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StGB als Baum</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: freundlich, klar, für Schüler:innen
+   IDEA: das Gesetzbuch als Stammbaum – vom ganzen Band bis zum einzelnen Artikel
+   PICTURE: farbige Leiste Art. 1–392 nach Titeln, darunter der aufklappbare Baum
+   COLOUR and TYPE: Nord-Palette, Open Sans
+   LAYOUT: Kopf, Leiste, Werkzeuge; Baum links, Detail rechts (mobil: Blatt von unten) */
+:root{--nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;--nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;--nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;--nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+color-scheme:light dark;
+--bg:light-dark(var(--nord6),var(--nord0));--sf:light-dark(var(--nord5),var(--nord1));--ln:light-dark(var(--nord4),var(--nord2));
+--tx:light-dark(var(--nord0),var(--nord6));--mu:light-dark(var(--nord3),var(--nord4));--ac:light-dark(var(--nord10),var(--nord8));
+--font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 var(--font);overflow-x:clip}
+button,input{font:inherit;color:inherit}
+a{color:var(--ac);text-decoration:underline}
+.wrap{max-width:1240px;margin:auto;padding:0 max(5vw,16px)}
+header{padding-top:clamp(24px,4vw,48px)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 10px;font-weight:700;text-wrap:balance}
+.lead{max-width:68ch;margin:0}
+.strip{margin:26px 0 6px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-bottom:4px}
+.bar{position:relative;height:58px;border-radius:14px;background:var(--sf);overflow:hidden;border:1px solid var(--ln)}
+.seg{position:absolute;top:0;bottom:0;border:0;padding:0;background:var(--c);cursor:pointer;min-width:3px;box-shadow:inset -1px 0 0 var(--bg)}
+.seg:hover,.seg:focus-visible,.seg.on{outline:3px solid var(--tx);outline-offset:-3px;z-index:2}
+.books{position:relative;height:40px;margin-top:6px}
+.books span{position:absolute;top:0;font-size:13px;font-weight:600;border-top:4px solid var(--c);padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}
+.search{flex:1 1 260px}
+.search input{width:100%;height:46px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);padding:0 14px;font-size:16px}
+.search input:focus{outline:none;border-color:var(--ac)}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--ln);background:var(--sf);cursor:pointer;font-weight:600;font-size:15px}
+.vctl{display:inline-flex;border:2px solid var(--ln);border-radius:12px;overflow:hidden}
+.vctl button{min-height:42px;border:0;background:var(--sf);padding:0 12px;cursor:pointer;font-weight:600;font-size:14px}
+.vctl button[aria-pressed=true]{background:var(--nord8);color:var(--nord0)}
+.btn:focus-visible,.vctl button:focus-visible,.nd:focus-visible,.jump button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hits{font-size:14px;color:var(--mu);min-height:24px;margin:0 0 10px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding-bottom:72px}
+/* Baum – Variante A */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree li{position:relative}
+.tree li[hidden]{display:none!important}
+.tree ul{margin-left:16px;padding-left:20px;border-left:2px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.tree ul>li::before{content:"";position:absolute;left:-20px;top:22px;width:16px;border-top:2px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.tree li:not(.open)>ul{display:none}
+.nd{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;background:none;border:0;border-radius:10px;padding:6px 10px;cursor:pointer}
+.nd:hover{background:var(--sf)}
+.nd.sel{background:var(--sf);box-shadow:inset 0 0 0 2px var(--c)}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.lv3 .dot{width:10px;height:10px;border-radius:3px}
+.lbl{flex:1;hyphens:auto}
+.num{font-weight:600;white-space:nowrap}
+.lv1{font-size:20px;margin-top:6px}.lv1 .num{font-weight:700}
+.lv2 .lbl{font-weight:600}
+.rng{flex:none;font-size:13px;color:var(--mu);white-space:nowrap}
+.chev{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;margin:0 6px 0 2px;opacity:.7}
+li.open>.nd .chev{transform:rotate(45deg)}
+mark{background:var(--nord13);color:var(--nord0);border-radius:3px;padding:0 2px}
+/* Variante B – Karten */
+.vB .tree ul{border-left-width:4px;margin-left:22px;padding-left:24px}
+.vB .tree ul>li::before{border-top-width:4px;left:-24px;width:20px;top:26px}
+.vB .lv1{background:var(--c);color:var(--nord0);border-radius:20px;padding:14px 18px;font-size:22px;margin-top:14px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 55%,var(--nord0))}
+.vB .lv1:hover,.vB .lv1.sel{background:var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 55%,var(--nord0)),inset 0 0 0 3px var(--nord0)}
+.vB .lv1 .dot{display:none}.vB .lv1 .rng{color:var(--nord0)}
+.vB .lv2{background:color-mix(in srgb,var(--c) 28%,var(--bg));border:2px solid var(--c);border-radius:999px;margin:8px 0;padding:8px 18px}
+.vB .lv2:hover,.vB .lv2.sel{background:color-mix(in srgb,var(--c) 45%,var(--bg))}
+.vB .lv2 .dot{width:18px;height:18px}
+.vB ul.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding-block:6px 12px}
+.vB li:not(.open)>ul.arts{display:none}
+.vB ul.arts>li::before{display:none}
+.vB .lv3{flex-direction:column;align-items:flex-start;gap:4px;height:100%;background:var(--sf);border:2px solid color-mix(in srgb,var(--c) 75%,transparent);border-radius:16px;padding:12px 14px}
+.vB .lv3 .dot{display:none}
+.vB .lv3 .num{background:var(--c);color:var(--nord0);border-radius:999px;padding:0 10px;font-size:13px}
+.vB .lv3 .lbl{font-weight:600}
+/* Detail */
+.det{position:sticky;top:16px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px;max-height:calc(100vh - 32px);overflow:auto}
+.vB .det{border-radius:24px;border:2px solid var(--ln)}
+.crumb{font-size:13px;color:var(--mu);margin:0}
+.det h2{font-size:26px;line-height:1.15;margin:4px 0 14px;font-weight:700}
+.law{border:2px solid var(--nord10);border-radius:12px;padding:12px 16px;background:var(--bg)}
+.law .src{font-size:14px;font-weight:700;color:var(--ac)}
+.law p{margin:4px 0 0}
+.ex{margin-top:14px;border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--nord13) 22%,var(--bg));border:2px solid var(--nord13)}
+.ex b{display:block;font-size:14px}
+.tag{margin-top:12px;font-size:15px}
+.tag b{display:inline-block;background:var(--nord15);color:var(--nord0);border-radius:999px;padding:0 10px;font-size:13px;margin-right:6px}
+.jump{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.jump button{width:100%;text-align:left;min-height:40px;border:1px solid var(--ln);background:var(--bg);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:15px}
+.jump button span{font-weight:600}
+.det h3{font-size:15px;margin:18px 0 0}
+.note{font-size:13px;color:var(--mu);margin:16px 0 0}
+.x{display:none}
+.empty p{margin:0 0 10px}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .det{position:fixed;left:8px;right:8px;bottom:8px;top:auto;max-height:62vh;z-index:10;box-shadow:0 10px 40px rgb(46 52 64/.4);transform:translateY(calc(100% + 20px));transition:transform .25s;visibility:hidden}
+ .det.show{transform:none;visibility:visible}
+ .x{display:inline-flex;align-items:center;float:right;margin:-6px -6px 6px 10px}
+}
+@media(max-width:600px){.rng{display:none}.lv1{font-size:18px}.vB .lv1{font-size:19px}.tree ul{margin-left:8px;padding-left:16px}.tree ul>li::before{left:-16px;width:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p style="margin:0 0 6px;font-size:15px;font-weight:600"><a href="index.html">← Strafrecht: Übersicht</a></p>
+<h1>Das Strafgesetzbuch als Baum</h1>
+<p class="lead">Das Schweizer StGB hat drei Bücher. Jedes Buch ist in Titel gegliedert, jeder Titel enthält Artikel. Klappen Sie die Äste auf, suchen Sie nach einem Stichwort oder klicken Sie auf einen Abschnitt der Leiste.</p>
+</header>
+<section class="strip" aria-label="Übersicht Art. 1 bis 392">
+<div class="ticks"><span>Art. 1</span><span>Art. 111</span><span>Art. 333</span><span>Art. 392</span></div>
+<div class="bar" id="bar"></div>
+<div class="books" id="books"></div>
+</section>
+<div class="tools">
+<label class="search"><span class="sr" style="position:absolute;left:-9999px">Suche</span><input id="q" type="search" placeholder="Suchen: z. B. Diebstahl, 146, Notwehr, Daten …" autocomplete="off"></label>
+<button class="btn" id="openAll">Alle öffnen</button>
+<button class="btn" id="closeAll">Alle schliessen</button>
+<div class="vctl" role="group" aria-label="Darstellung"><button data-v="A" aria-pressed="true">A · Gliederung</button><button data-v="B" aria-pressed="false">B · Karten</button></div>
+</div>
+<p class="hits" id="hits" aria-live="polite"></p>
+<main>
+<ul class="tree" id="tree"></ul>
+<aside class="det" id="det" aria-live="polite">
+<div class="empty"><p class="crumb">So funktioniert's</p><h2>Wählen Sie einen Ast</h2><p><b>Buch</b> → <b>Titel</b> → <b>Artikel</b>. Ein Klick auf ein Buch oder einen Titel klappt ihn auf und zeigt hier eine Übersicht. Ein Klick auf einen Artikel zeigt eine einfache Erklärung mit Beispiel.</p><p>Die Titel im Zweiten Buch sind nach dem <b>geschützten Rechtsgut</b> geordnet: zuerst Leib und Leben, dann Vermögen, Ehre, Freiheit …</p><p class="note">Für Jugendliche unter 18 gilt das Jugendstrafgesetz (JStG). Welche Taten strafbar sind, steht aber auch für sie im StGB.</p></div>
+</aside>
+</main>
+</div>
+<script>
+{
+const D=[
+{id:'b1',no:'Erstes Buch',n:'Allgemeine Bestimmungen',r:'Art. 1–110',s:1,e:110,c:10,cs:[8,9,7,10],d:'Regeln, die für alle Straftaten gelten: wann und wo das Gesetz gilt, wann jemand strafbar ist und welche Strafen es gibt.',t:[
+{no:'1. Titel',n:'Geltungsbereich',r:'Art. 1–9',s:1,e:9,d:'Wann und wo das Schweizer Strafrecht anwendbar ist.',k:[
+['1','Keine Sanktion ohne Gesetz','Bestraft werden darf nur, wer eine Tat begeht, die ein Gesetz ausdrücklich unter Strafe stellt (Legalitätsprinzip).','Etwas ist unanständig, aber in keinem Gesetz verboten – dann gibt es auch keine Strafe.',''],
+['2','Zeitlicher Geltungsbereich','Massgebend ist das Gesetz, das zur Tatzeit galt. Ist das neue Recht milder, wird dieses angewendet.','',''],
+['3','Räumlicher Geltungsbereich','Wer in der Schweiz eine Tat begeht, untersteht dem Schweizer Strafrecht – egal welche Staatsangehörigkeit die Person hat (Territorialitätsprinzip).','Eine Touristin stiehlt in Zürich ein Velo: Sie wird nach Schweizer Recht beurteilt.','']]},
+{no:'2. Titel',n:'Strafbarkeit',r:'Art. 10–33',s:10,e:33,d:'Unter welchen Voraussetzungen jemand für eine Tat bestraft werden kann.',k:[
+['10','Verbrechen und Vergehen','Verbrechen sind Taten, für die eine Freiheitsstrafe von mehr als drei Jahren droht. Vergehen sind Taten mit Freiheitsstrafe bis drei Jahre oder Geldstrafe.','',''],
+['11','Begehen durch Unterlassen','Auch wer nichts tut, kann strafbar sein – wenn er wegen einer besonderen Pflicht (Garantenstellung) hätte handeln müssen.','Eine Mutter lässt ihr Kleinkind absichtlich verhungern.',''],
+['12','Vorsatz und Fahrlässigkeit','Vorsatz heisst: mit Wissen und Willen handeln (oder den Erfolg in Kauf nehmen). Fahrlässig handelt, wer pflichtwidrig unvorsichtig ist. Fahrlässigkeit ist nur strafbar, wenn das Gesetz es ausdrücklich sagt.','',''],
+['15','Rechtfertigende Notwehr','Wer ohne Recht angegriffen wird, darf sich angemessen wehren. Die Abwehr ist dann nicht strafbar.','Jemand wird geschlagen und stösst den Angreifer weg.',''],
+['17','Rechtfertigender Notstand','Wer eine Tat begeht, um ein höherwertiges Interesse aus einer unmittelbaren Gefahr zu retten, handelt rechtmässig.','Eine Scheibe einschlagen, um ein Kind aus einem überhitzten Auto zu befreien.',''],
+['19','Schuldunfähigkeit','Wer zur Tatzeit nicht fähig war, das Unrecht einzusehen oder danach zu handeln, ist nicht strafbar. Massnahmen sind trotzdem möglich.','',''],
+['22','Versuch','Auch wer eine Tat beginnt, aber nicht vollendet, ist strafbar. Die Strafe kann gemildert werden.','Der Einbrecher wird beim Aufbrechen der Tür überrascht.',''],
+['24','Anstiftung','Wer jemanden vorsätzlich zu einer Tat bestimmt, wird wie die Täterin oder der Täter bestraft.','',''],
+['25','Gehilfenschaft','Wer vorsätzlich bei einer Tat hilft, wird milder bestraft.','Schmiere stehen bei einem Einbruch.','']]},
+{no:'3. Titel',n:'Strafen und Massnahmen',r:'Art. 34–73',s:34,e:73,d:'Welche Sanktionen das Gericht verhängen kann und wie es die Strafe bemisst.',k:[
+['34','Geldstrafe','Die Geldstrafe wird in Tagessätzen bemessen (höchstens 180). Die Höhe eines Tagessatzes richtet sich nach den persönlichen und wirtschaftlichen Verhältnissen.','',''],
+['40','Freiheitsstrafe','Die Freiheitsstrafe dauert in der Regel mindestens drei Tage und höchstens 20 Jahre; wo das Gesetz es vorsieht, lebenslänglich.','',''],
+['42','Bedingte Strafen','Das Gericht kann eine Strafe aufschieben, wenn keine weiteren Taten zu erwarten sind. Wer sich in der Probezeit bewährt, muss sie nicht verbüssen.','',''],
+['47','Strafzumessung','Das Gericht bemisst die Strafe nach dem Verschulden. Es berücksichtigt auch Vorleben und persönliche Verhältnisse.','',''],
+['64','Verwahrung','Zum Schutz der Öffentlichkeit kann eine sehr gefährliche Person nach schweren Taten verwahrt werden.','',''],
+['66a','Landesverweisung','Ausländer:innen, die bestimmte schwere Taten begehen, werden grundsätzlich für 5–15 Jahre des Landes verwiesen.','','']]},
+{no:'4. Titel',n:'Vollzug von Freiheitsstrafen und Massnahmen',r:'Art. 74–92',s:74,e:92,d:'Wie Freiheitsstrafen und freiheitsentziehende Massnahmen durchgeführt werden.',k:[
+['75','Grundsätze des Strafvollzugs','Der Vollzug soll das soziale Verhalten fördern, damit die Person künftig straffrei leben kann.','',''],
+['86','Bedingte Entlassung','Wer zwei Drittel der Strafe verbüsst hat (mindestens drei Monate) und sich gut verhält, kann bedingt entlassen werden.','','']]},
+{no:'5. Titel',n:'Bewährungshilfe, Weisungen, soziale Betreuung',r:'Art. 93–96',s:93,e:96,d:'Unterstützung und Auflagen, damit Verurteilte nicht rückfällig werden.',k:[
+['93','Bewährungshilfe','Fachpersonen begleiten Verurteilte, um neue Straftaten zu verhindern und die Eingliederung zu fördern.','','']]},
+{no:'6. Titel',n:'Verjährung',r:'Art. 97–101',s:97,e:101,d:'Nach Ablauf einer bestimmten Zeit kann eine Tat nicht mehr verfolgt werden.',k:[
+['97','Verfolgungsverjährung','Die Frist hängt von der Höchststrafe ab: 30 Jahre bei lebenslänglich, 15 Jahre bei über drei Jahren, 10 Jahre bei drei Jahren, sonst 7 Jahre.','',''],
+['101','Unverjährbarkeit','Einige Taten verjähren nie, z. B. Völkermord, Kriegsverbrechen und bestimmte Sexualdelikte an Kindern unter 12 Jahren.','','']]},
+{no:'7. Titel',n:'Verantwortlichkeit des Unternehmens',r:'Art. 102',s:102,e:102,d:'Auch Unternehmen können bestraft werden.',k:[
+['102','Strafbarkeit des Unternehmens','Kann eine Tat wegen schlechter Organisation keiner Person zugeordnet werden, wird das Unternehmen bestraft – mit einer Busse bis 5 Mio. Franken.','','']]},
+{no:'Zweiter Teil',n:'Übertretungen',r:'Art. 103–109',s:103,e:109,d:'Besondere Regeln für die leichtesten Straftaten.',k:[
+['103','Begriff der Übertretung','Übertretungen sind Taten, für die nur eine Busse angedroht ist.','','Übertretung'],
+['106','Busse','Die Busse beträgt höchstens 10\'000 Franken, wenn das Gesetz nichts anderes bestimmt.','',''],
+['109','Verjährung bei Übertretungen','Übertretungen verjähren schon nach drei Jahren.','','']]},
+{no:'Dritter Teil',n:'Begriffe',r:'Art. 110',s:110,e:110,d:'Begriffserklärungen, die im ganzen Gesetz gelten.',k:[
+['110','Begriffe','Erklärt Wörter wie «Angehörige», «Urkunde», «Beamte» oder «Sache», damit sie überall gleich verstanden werden.','','']]}
+]},
+{id:'b2',no:'Zweites Buch',n:'Besondere Bestimmungen',r:'Art. 111–332',s:111,e:332,c:12,cs:[11,12,13,14],d:'Die einzelnen Straftatbestände – also was genau verboten ist und welche Strafe droht. Geordnet nach dem geschützten Rechtsgut.',t:[
+{no:'1. Titel',n:'Strafbare Handlungen gegen Leib und Leben',r:'Art. 111–136',s:111,e:136,d:'Schützt das Leben und die körperliche Unversehrtheit.',k:[
+['111','Vorsätzliche Tötung','Wer vorsätzlich einen Menschen tötet, ohne dass die Merkmale von Mord oder Totschlag erfüllt sind. Strafe: mindestens 5 Jahre Freiheitsstrafe.','',''],
+['112','Mord','Tötung mit besonderer Skrupellosigkeit, z. B. wegen eines besonders verwerflichen Beweggrunds oder einer grausamen Ausführung. Strafe: lebenslänglich oder mindestens 10 Jahre.','',''],
+['113','Totschlag','Tötung in einer entschuldbaren heftigen Gemütsbewegung oder grossen seelischen Belastung. Strafe: 1 bis 10 Jahre.','',''],
+['114','Tötung auf Verlangen','Wer jemanden auf dessen ernsthaftes Verlangen aus achtenswerten Gründen tötet.','',''],
+['115','Verleitung und Beihilfe zum Suizid','Strafbar ist die Beihilfe nur, wenn sie aus selbstsüchtigen Beweggründen geschieht.','',''],
+['117','Fahrlässige Tötung','Wer durch Unvorsichtigkeit den Tod eines Menschen verursacht.','Ein Autofahrer schaut aufs Handy und überfährt eine Fussgängerin tödlich.',''],
+['122','Schwere Körperverletzung','Eine lebensgefährliche Verletzung oder eine schwere, bleibende Schädigung von Körper oder Gesundheit.','',''],
+['123','Einfache Körperverletzung','Wer jemanden am Körper oder an der Gesundheit schädigt, ohne dass die Verletzung schwer ist.','Bei einer Schlägerei bricht jemand einem anderen die Nase.','Antragsdelikt'],
+['125','Fahrlässige Körperverletzung','Wer durch Unvorsichtigkeit jemanden verletzt.','',''],
+['126','Tätlichkeiten','Ein körperlicher Angriff ohne Verletzung.','Eine Ohrfeige oder ein heftiger Stoss.','Übertretung,Antragsdelikt'],
+['128','Unterlassung der Nothilfe','Wer einem Menschen in unmittelbarer Lebensgefahr nicht hilft, obwohl es zumutbar wäre.','Nach einem Unfall weiterfahren, obwohl jemand schwer verletzt am Boden liegt.',''],
+['129','Gefährdung des Lebens','Wer jemanden skrupellos in unmittelbare Lebensgefahr bringt.','',''],
+['133','Raufhandel','Wer bei einer Schlägerei mitmacht, bei der jemand stirbt oder verletzt wird.','',''],
+['134','Angriff','Wer sich an einem Angriff mehrerer auf eine Person beteiligt, der zu Tod oder Verletzung führt.','','']]},
+{no:'2. Titel',n:'Strafbare Handlungen gegen das Vermögen',r:'Art. 137–172ter',s:137,e:172,d:'Schützt Eigentum und Vermögen – vom Diebstahl bis zum Computerbetrug.',k:[
+['137','Unrechtmässige Aneignung','Wer sich eine fremde bewegliche Sache aneignet, um sich zu bereichern (Grundtatbestand).','Ein gefundenes Portemonnaie behalten.',''],
+['138','Veruntreuung','Wer eine ihm anvertraute Sache oder anvertrautes Geld für sich verwendet.','Der Klassenkassier gibt das Reisegeld für sich selbst aus.',''],
+['139','Diebstahl','Wer eine fremde bewegliche Sache wegnimmt, um sie sich anzueignen und sich zu bereichern. Strafe: bis 5 Jahre oder Geldstrafe.','Ein Handy im Café vom Nachbartisch einstecken.',''],
+['140','Raub','Diebstahl mit Gewalt oder mit Drohung gegen Leib und Leben.','Jemanden zu Boden stossen und die Tasche entreissen.',''],
+['143','Unbefugte Datenbeschaffung','Wer sich gesicherte Daten beschafft, die nicht für ihn bestimmt sind, um sich zu bereichern.','',''],
+['143bis','Unbefugtes Eindringen in ein Datenverarbeitungssystem','«Hacking»: ohne Berechtigung in ein gesichertes Computersystem eindringen.','Mit einem erratenen Passwort in den Account einer Mitschülerin einloggen.','Antragsdelikt'],
+['144','Sachbeschädigung','Wer eine fremde Sache beschädigt, zerstört oder unbrauchbar macht.','Eine Hauswand versprayen.','Antragsdelikt'],
+['144bis','Datenbeschädigung','Wer fremde Daten verändert, löscht oder unbrauchbar macht. Auch das Verbreiten von Schadsoftware ist strafbar.','',''],
+['146','Betrug','Wer jemanden arglistig täuscht und ihn so dazu bringt, sich selbst am Vermögen zu schädigen.','Ein Fake-Onlineshop kassiert Geld, liefert aber nie.',''],
+['147','Betrügerischer Missbrauch einer Datenverarbeitungsanlage','Computerbetrug: Wer durch unbefugte Verwendung von Daten einen Vermögensschaden verursacht.','Mit fremden Kreditkartendaten online einkaufen.',''],
+['156','Erpressung','Wer jemanden mit Gewalt oder der Drohung mit ernstlichen Nachteilen zu einer Zahlung bringt.','Drohen, private Fotos zu veröffentlichen, wenn nicht bezahlt wird.',''],
+['158','Ungetreue Geschäftsbesorgung','Wer fremdes Vermögen verwalten muss und es pflichtwidrig schädigt.','',''],
+['160','Hehlerei','Wer eine gestohlene Sache kauft, annimmt oder verkaufen hilft.','Ein «sehr günstiges» Velo kaufen, obwohl man weiss, dass es gestohlen ist.',''],
+['172ter','Geringfügige Vermögensdelikte','Geht es nur um einen geringen Wert (nach Rechtsprechung unter 300 Franken), wird die Tat nur als Übertretung bestraft.','Ein Schokoriegel wird im Laden gestohlen.','Übertretung,Antragsdelikt']]},
+{no:'3. Titel',n:'Strafbare Handlungen gegen die Ehre und den Geheim- oder Privatbereich',r:'Art. 173–179decies',s:173,e:179,d:'Schützt den guten Ruf und die Privatsphäre – heute oft im Netz relevant.',k:[
+['173','Üble Nachrede','Wer jemanden bei anderen eines unehrenhaften Verhaltens beschuldigt oder verdächtigt.','In einem Gruppenchat behaupten, ein Mitschüler habe gestohlen.','Antragsdelikt'],
+['174','Verleumdung','Wie üble Nachrede – aber wider besseres Wissen: Die Person weiss, dass die Behauptung falsch ist.','','Antragsdelikt'],
+['177','Beschimpfung','Wer jemanden durch Worte, Schrift, Bild oder Gesten in seiner Ehre angreift.','Eine Beleidigung in einem Kommentar unter einem Post.','Antragsdelikt'],
+['179quater','Verletzung des Geheim- oder Privatbereichs durch Aufnahmegeräte','Wer ohne Einwilligung Vorgänge aus dem privaten Bereich einer Person filmt oder fotografiert.','Heimlich jemanden in der Garderobe fotografieren.','Antragsdelikt'],
+['179decies','Identitätsmissbrauch','Wer die Identität einer anderen Person ohne Einwilligung verwendet, um ihr zu schaden oder sich einen Vorteil zu verschaffen (seit 2023).','Ein Fake-Profil mit Namen und Fotos einer Lehrperson erstellen.','Antragsdelikt']]},
+{no:'4. Titel',n:'Verbrechen und Vergehen gegen die Freiheit',r:'Art. 180–186',s:180,e:186,d:'Schützt die freie Willensbildung und Bewegungsfreiheit.',k:[
+['180','Drohung','Wer jemanden durch eine schwere Drohung in Angst und Schrecken versetzt.','','Antragsdelikt'],
+['181','Nötigung','Wer jemanden durch Gewalt, die Androhung ernstlicher Nachteile oder ähnlich zwingt, etwas zu tun, zu unterlassen oder zu dulden.','Jemanden am Weggehen hindern, bis er sein Handy entsperrt.',''],
+['181a','Zwangsheirat','Wer jemanden zu einer Ehe oder eingetragenen Partnerschaft zwingt.','',''],
+['183','Freiheitsberaubung und Entführung','Wer jemanden unrechtmässig festhält oder entführt.','',''],
+['186','Hausfriedensbruch','Wer gegen den Willen der berechtigten Person in eine Wohnung, ein Haus oder einen abgeschlossenen Platz eindringt oder trotz Aufforderung nicht geht.','','Antragsdelikt']]},
+{no:'5. Titel',n:'Strafbare Handlungen gegen die sexuelle Integrität',r:'Art. 187–200',s:187,e:200,d:'Schützt die sexuelle Selbstbestimmung und Kinder und Jugendliche. Seit Juli 2024 revidiert.',k:[
+['187','Sexuelle Handlungen mit Kindern','Schützt Kinder und Jugendliche unter 16 Jahren (Schutzalter). Bei geringem Altersunterschied (höchstens drei Jahre) bleibt die Handlung straflos.','',''],
+['189','Sexueller Übergriff und sexuelle Nötigung','Wer gegen den Willen einer Person sexuelle Handlungen vornimmt oder sie dazu zwingt.','',''],
+['190','Vergewaltigung','Seit 2024 gilt «Nein heisst Nein»: Strafbar ist auch, wer sich über ein Nein oder einen Schockzustand («Freezing») hinwegsetzt.','',''],
+['197','Pornografie','Unter anderem verboten: Pornografie an Personen unter 16 zeigen oder schicken. Jugendliche, die einvernehmlich Bilder voneinander austauschen, bleiben unter bestimmten Bedingungen straflos – das Weiterleiten an Dritte nicht.','',''],
+['197a','Unbefugtes Weiterleiten nicht öffentlicher sexueller Inhalte','Wer intime Bilder oder Videos einer Person ohne deren Zustimmung weiterleitet («Revenge Porn»; seit 2024).','',''],
+['198','Sexuelle Belästigungen','Wer jemanden durch sexuelle Berührungen oder grobe sexuelle Worte belästigt.','','Übertretung,Antragsdelikt']]},
+{no:'6. Titel',n:'Verbrechen und Vergehen gegen die Familie',r:'Art. 213–220',s:213,e:220,d:'Schützt familiäre Pflichten. (Art. 201–212 sind aufgehoben.)',k:[
+['217','Vernachlässigung von Unterhaltspflichten','Wer seine Unterhaltspflicht (z. B. Alimente) nicht erfüllt, obwohl er könnte.','',''],
+['219','Verletzung der Fürsorge- oder Erziehungspflicht','Wer seine Pflicht gegenüber einer minderjährigen Person verletzt und deren Entwicklung gefährdet.','','']]},
+{no:'7. Titel',n:'Gemeingefährliche Verbrechen und Vergehen',r:'Art. 221–230',s:221,e:230,d:'Taten, die viele Menschen oder grosse Werte gefährden.',k:[
+['221','Brandstiftung','Wer vorsätzlich eine Feuersbrunst verursacht und damit andere schädigt oder gefährdet.','',''],
+['222','Fahrlässige Verursachung einer Feuersbrunst','Ein grosser Brand aus Unvorsichtigkeit.','Eine Zigarette wird im Wald achtlos weggeworfen.','']]},
+{no:'8. Titel',n:'Verbrechen und Vergehen gegen die öffentliche Gesundheit',r:'Art. 230bis–236',s:230,e:236,d:'Schützt die Gesundheit der Bevölkerung.',k:[
+['231','Verbreiten menschlicher Krankheiten','Wer vorsätzlich eine gefährliche übertragbare Krankheit verbreitet.','',''],
+['234','Verunreinigung von Trinkwasser','Wer Trinkwasser gesundheitsschädlich verunreinigt.','','']]},
+{no:'9. Titel',n:'Verbrechen und Vergehen gegen den öffentlichen Verkehr',r:'Art. 237–239',s:237,e:239,d:'Schützt die Sicherheit des Verkehrs. Die meisten Verkehrsdelikte stehen aber im Strassenverkehrsgesetz (SVG).',k:[
+['237','Störung des öffentlichen Verkehrs','Wer den öffentlichen Verkehr hindert, stört oder gefährdet und so Menschen in Gefahr bringt.','Steine auf Bahngeleise legen.','']]},
+{no:'10. Titel',n:'Fälschung von Geld, Wertzeichen, Mass und Gewicht',r:'Art. 240–250',s:240,e:250,d:'Schützt das Vertrauen in Geld und amtliche Zeichen.',k:[
+['240','Geldfälschung','Wer Falschgeld herstellt, um es als echt zu verwenden.','',''],
+['242','In Umlaufsetzen falschen Geldes','Wer Falschgeld als echt weitergibt.','','']]},
+{no:'11. Titel',n:'Urkundenfälschung',r:'Art. 251–257',s:251,e:257,d:'Schützt das Vertrauen in Urkunden und Ausweise.',k:[
+['251','Urkundenfälschung','Wer eine Urkunde fälscht oder verfälscht, um jemanden zu täuschen oder sich einen Vorteil zu verschaffen.','Ein Arbeitszeugnis fälschen, um eine Stelle zu bekommen.',''],
+['252','Fälschung von Ausweisen','Wer Ausweise fälscht oder fremde Ausweise missbraucht, um besser voranzukommen.','Mit einer gefälschten ID in einen Club kommen.','']]},
+{no:'12. Titel',n:'Verbrechen und Vergehen gegen den öffentlichen Frieden',r:'Art. 258–263',s:258,e:263,d:'Schützt das friedliche Zusammenleben.',k:[
+['258','Schreckung der Bevölkerung','Wer die Bevölkerung durch Androhung oder Vortäuschen einer Gefahr in Schrecken versetzt.','Eine falsche Bombendrohung gegen eine Schule.',''],
+['260','Landfriedensbruch','Wer an einer öffentlichen Zusammenrottung teilnimmt, bei der Gewalt gegen Menschen oder Sachen verübt wird.','',''],
+['261','Störung der Glaubens- und Kultusfreiheit','Wer den Glauben anderer öffentlich verspottet oder Gottesdienste stört.','',''],
+['261bis','Diskriminierung und Aufruf zu Hass','Wer öffentlich wegen Rasse, Ethnie, Religion oder sexueller Orientierung zu Hass aufruft oder Menschen herabsetzt.','','']]},
+{no:'12bis. Titel',n:'Völkermord und Verbrechen gegen die Menschlichkeit',r:'Art. 264–264a',s:264,e:264,d:'Schwerste Verbrechen gegen ganze Gruppen und die Zivilbevölkerung.',k:[
+['264','Völkermord','Taten, mit denen eine nationale, ethnische, religiöse oder ähnliche Gruppe ganz oder teilweise vernichtet werden soll.','',''],
+['264a','Verbrechen gegen die Menschlichkeit','Schwere Taten im Rahmen eines ausgedehnten oder systematischen Angriffs gegen die Zivilbevölkerung.','','']]},
+{no:'12ter. Titel',n:'Kriegsverbrechen',r:'Art. 264b–264j',s:264,e:264,d:'Schwere Verstösse gegen das Völkerrecht in bewaffneten Konflikten.',k:[
+['264c','Schwere Verletzungen der Genfer Konventionen','Z. B. Tötung oder Folter geschützter Personen in einem bewaffneten Konflikt.','','']]},
+{no:'12quater. Titel',n:'Gemeinsame Bestimmungen für Titel 12bis und 12ter',r:'Art. 264k–264n',s:264,e:264,d:'Regeln, die für Völkermord, Verbrechen gegen die Menschlichkeit und Kriegsverbrechen gemeinsam gelten.',k:[
+['264k','Strafbarkeit des Vorgesetzten','Auch Vorgesetzte sind strafbar, wenn sie Taten ihrer Untergebenen nicht verhindern.','','']]},
+{no:'13. Titel',n:'Verbrechen und Vergehen gegen den Staat und die Landesverteidigung',r:'Art. 265–278',s:265,e:278,d:'Schützt die verfassungsmässige Ordnung und die Sicherheit der Schweiz.',k:[
+['265','Hochverrat','Wer mit Gewalt die Verfassung ändern oder Behörden absetzen will.','',''],
+['272','Politischer Nachrichtendienst','Spionage zugunsten eines fremden Staates.','','']]},
+{no:'14. Titel',n:'Vergehen gegen den Volkswillen',r:'Art. 279–284',s:279,e:284,d:'Schützt Wahlen und Abstimmungen.',k:[
+['281','Wahlbestechung','Wer Stimmberechtigten Geschenke anbietet, damit sie in einem bestimmten Sinn stimmen.','',''],
+['282','Wahlfälschung','Wer Stimmregister oder Wahlresultate fälscht.','',''],
+['282bis','Stimmenfang','Wer Wahl- oder Stimmzettel systematisch einsammelt, ausfüllt oder verändert.','','']]},
+{no:'15. Titel',n:'Strafbare Handlungen gegen die öffentliche Gewalt',r:'Art. 285–295',s:285,e:295,d:'Schützt die Arbeit von Behörden und Polizei.',k:[
+['285','Gewalt und Drohung gegen Behörden und Beamte','Wer eine Beamtin oder Polizisten mit Gewalt oder Drohung an einer Amtshandlung hindert oder angreift.','',''],
+['286','Hinderung einer Amtshandlung','Wer eine Behörde bei einer Amtshandlung behindert.','',''],
+['292','Ungehorsam gegen amtliche Verfügungen','Wer eine amtliche Anordnung missachtet, die auf diese Strafe hinweist.','','Übertretung']]},
+{no:'16. Titel',n:'Störung der Beziehungen zum Ausland',r:'Art. 296–302',s:296,e:302,d:'Schützt die Beziehungen der Schweiz zu anderen Staaten.',k:[
+['296','Beleidigung eines fremden Staates','Wer einen fremden Staat in seinem Oberhaupt oder seiner Regierung öffentlich beleidigt.','','']]},
+{no:'17. Titel',n:'Verbrechen und Vergehen gegen die Rechtspflege',r:'Art. 303–311',s:303,e:311,d:'Schützt die Arbeit von Polizei, Staatsanwaltschaft und Gerichten.',k:[
+['303','Falsche Anschuldigung','Wer eine Person wider besseres Wissen bei der Behörde einer Straftat beschuldigt.','',''],
+['304','Irreführung der Rechtspflege','Wer eine Straftat anzeigt, die gar nie geschehen ist.','Einen Diebstahl erfinden, um Versicherungsgeld zu erhalten.',''],
+['305','Begünstigung','Wer jemanden vor der Strafverfolgung schützt.','Einem gesuchten Freund ein Versteck bieten.',''],
+['305bis','Geldwäscherei','Wer die Herkunft von Geld aus Verbrechen verschleiert.','',''],
+['307','Falsches Zeugnis','Wer als Zeugin oder Zeuge vor Gericht oder Behörde falsch aussagt.','','']]},
+{no:'18. Titel',n:'Strafbare Handlungen gegen die Amts- und Berufspflicht',r:'Art. 312–322bis',s:312,e:322,d:'Schützt das Vertrauen in Behörden und Berufe mit Schweigepflicht.',k:[
+['312','Amtsmissbrauch','Wer als Beamter seine Macht missbraucht, um jemandem zu schaden oder sich einen Vorteil zu verschaffen.','',''],
+['320','Verletzung des Amtsgeheimnisses','Wer als Beamtin ein Geheimnis verrät, das ihr im Amt anvertraut wurde.','',''],
+['321','Verletzung des Berufsgeheimnisses','Wenn z. B. Ärztinnen, Anwälte oder Psychologinnen Geheimnisse ihrer Klient:innen verraten.','','Antragsdelikt']]},
+{no:'19. Titel',n:'Bestechung',r:'Art. 322ter–322decies',s:322,e:322,d:'Schützt die Unbestechlichkeit von Amtsträgern und den fairen Wettbewerb.',k:[
+['322ter','Bestechen','Wer einer Amtsperson einen Vorteil anbietet, damit sie pflichtwidrig handelt.','',''],
+['322quater','Sich bestechen lassen','Wer als Amtsperson einen solchen Vorteil annimmt.','',''],
+['322septies','Bestechung fremder Amtsträger','Bestechung von Amtspersonen im Ausland.','',''],
+['322octies','Bestechen Privater','Bestechung in der Privatwirtschaft, z. B. bei einer Auftragsvergabe.','','']]},
+{no:'20. Titel',n:'Übertretungen bundesrechtlicher Bestimmungen',r:'Art. 323–332',s:323,e:332,d:'Leichtere Verstösse gegen verschiedene Bundesvorschriften.',k:[
+['323','Ungehorsam des Schuldners im Betreibungsverfahren','Wer z. B. einer Pfändung ohne Entschuldigung fernbleibt.','','Übertretung'],
+['332','Nichtanzeigen eines Fundes','Wer etwas Gefundenes nicht meldet oder zurückgibt.','','Übertretung']]}
+]},
+{id:'b3',no:'Drittes Buch',n:'Einführung und Anwendung des Gesetzes',r:'Art. 333–392',s:333,e:392,c:15,cs:[15],d:'Regelt das Verhältnis zu anderen Gesetzen und die Aufgaben von Bund und Kantonen.',t:[
+{no:'Bund und Kantone',n:'Anwendung und Zuständigkeiten',r:'Art. 333–392',s:333,e:392,d:'Wie das StGB mit anderen Gesetzen zusammenspielt und wer es umsetzt.',k:[
+['333','Anwendung auf andere Bundesgesetze','Der Allgemeine Teil des StGB gilt auch für Straftaten in anderen Bundesgesetzen, z. B. im Strassenverkehrsgesetz.','',''],
+['335','Gesetze der Kantone','Die Kantone dürfen eigene Übertretungen regeln, soweit der Bund nichts geregelt hat.','',''],
+['372','Pflicht zum Strafvollzug','Die Kantone vollziehen die Urteile ihrer Strafgerichte.','','']]}
+]}];
+const TAGS={'Antragsdelikt':'Wird nur verfolgt, wenn die verletzte Person einen Strafantrag stellt.','Übertretung':'Leichteste Kategorie von Straftaten: Es droht nur eine Busse.'};
+const FED='https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const col=n=>`var(--nord${n})`;
+const anchor=nr=>{const m=String(nr).match(/^(\d+)([a-z]*)$/);return '#art_'+m[1]+(m[2]?'_'+m[2]:'')};
+const IX={};
+const tree=document.getElementById('tree'),det=document.getElementById('det'),bar=document.getElementById('bar'),booksEl=document.getElementById('books');
+const node=(id,cls,no,lbl,rng,branch)=>`<button class="nd ${cls}" data-id="${id}"${branch?' aria-expanded="false"':''}><span class="dot"></span>${no?`<span class="num" data-t="${esc(no)}">${esc(no)}</span>`:''}<span class="lbl" data-t="${esc(lbl)}">${esc(lbl)}</span>${rng?`<span class="rng">${esc(rng)}</span>`:''}${branch?'<span class="chev"></span>':''}</button>`;
+let html='',segs='',bks='';
+D.forEach(b=>{
+ IX[b.id]={k:'b',o:b};
+ html+=`<li class="open" data-id="${b.id}" style="--c:${col(b.c)}">${node(b.id,'lv1',b.no,b.n,b.r,1)}<ul>`;
+ bks+=`<span style="left:${(b.s-1)/392*100}%;width:${(b.e-b.s+1)/392*100}%;--c:${col(b.c)}" title="${esc(b.no+': '+b.n)}">${esc(b.no)}</span>`;
+ b.t.forEach((t,i)=>{
+  const tid=b.id+'t'+i,c=col(b.cs[i%b.cs.length]);
+  IX[tid]={k:'t',o:t,b};
+  html+=`<li data-id="${tid}" style="--c:${c}">${node(tid,'lv2',t.no,t.n,t.r,1)}<ul class="arts">`;
+  segs+=`<button class="seg" data-id="${tid}" style="left:${(t.s-1)/392*100}%;width:${(t.e-t.s+1)/392*100}%;--c:${c}" title="${esc(t.no+': '+t.n+' ('+t.r+')')}" aria-label="${esc(t.no+': '+t.n)}"></button>`;
+  t.k.forEach(a=>{const aid='a'+a[0];IX[aid]={k:'a',o:a,t,b};html+=`<li data-id="${aid}">${node(aid,'lv3','Art. '+a[0],a[1],'',0)}</li>`});
+  html+='</ul></li>';
+ });
+ html+='</ul></li>';
+});
+tree.innerHTML=html;bar.innerHTML=segs;booksEl.innerHTML=bks;
+const li=id=>tree.querySelector(`li[data-id="${id}"]`);
+const setOpen=(l,o)=>{l.classList.toggle('open',o);const b=l.querySelector(':scope>.nd');if(b.hasAttribute('aria-expanded'))b.setAttribute('aria-expanded',o)};
+tree.querySelectorAll('li').forEach(l=>{if(l.querySelector(':scope>.nd[aria-expanded]'))setOpen(l,l.classList.contains('open'))});
+const close='<button class="btn x" id="xb" aria-label="Detail schliessen">✕</button>';
+function show(id){
+ const x=IX[id];if(!x)return;
+ tree.querySelectorAll('.nd.sel').forEach(e=>e.classList.remove('sel'));
+ bar.querySelectorAll('.seg.on').forEach(e=>e.classList.remove('on'));
+ const btn=tree.querySelector(`.nd[data-id="${id}"]`);if(btn)btn.classList.add('sel');
+ const sid=x.k==='t'?id:x.k==='a'?Object.keys(IX).find(k=>IX[k].o===x.t):null;
+ if(sid){const s=bar.querySelector(`.seg[data-id="${sid}"]`);if(s)s.classList.add('on')}
+ let h=close;
+ if(x.k==='a'){const a=x.o;
+  h+=`<p class="crumb">${esc(x.b.no)} › ${esc(x.t.no)}: ${esc(x.t.n)}</p><h2>${esc(a[1])}</h2><div class="law"><div class="src">Art. ${esc(a[0])} StGB</div><p>${esc(a[2])}</p></div>`;
+  if(a[3])h+=`<div class="ex"><b>Beispiel</b>${esc(a[3])}</div>`;
+  if(a[4])a[4].split(',').forEach(g=>h+=`<p class="tag"><b>${esc(g)}</b>${esc(TAGS[g]||'')}</p>`);
+  h+=`<p style="margin-top:16px"><a href="${FED+anchor(a[0])}" target="_blank" rel="noopener">Originaltext von Art. ${esc(a[0])} auf Fedlex</a></p><p class="note">Vereinfacht erklärt. Massgebend ist der Gesetzestext.</p>`;
+ }else if(x.k==='t'){const t=x.o,tid=id;
+  h+=`<p class="crumb">${esc(x.b.no)}: ${esc(x.b.n)}</p><h2>${esc(t.n)}</h2><div class="law"><div class="src">${esc(t.no)} · ${esc(t.r)}</div><p>${esc(t.d)}</p></div><h3>Ausgewählte Artikel</h3><ul class="jump">${t.k.map(a=>`<li><button data-go="a${esc(a[0])}"><span>Art. ${esc(a[0])}</span> · ${esc(a[1])}</button></li>`).join('')}</ul><p class="note">Hier sind nur unterrichtsrelevante Artikel aufgeführt, nicht alle.</p>`;
+ }else{const b=x.o;
+  h+=`<p class="crumb">Schweizerisches Strafgesetzbuch (SR 311.0)</p><h2>${esc(b.no)}: ${esc(b.n)}</h2><div class="law"><div class="src">${esc(b.r)}</div><p>${esc(b.d)}</p></div><h3>Gliederung</h3><ul class="jump">${b.t.map((t,i)=>`<li><button data-go="${b.id}t${i}"><span>${esc(t.no)}</span> · ${esc(t.n)}</button></li>`).join('')}</ul><p style="margin-top:16px"><a href="${FED}" target="_blank" rel="noopener">Ganzes StGB auf Fedlex</a></p>`;
+ }
+ det.innerHTML=h;det.classList.add('show');det.scrollTop=0;
+}
+function reveal(id){
+ const l=li(id);if(!l)return;let p=l.parentElement.closest('li');
+ while(p){setOpen(p,true);p=p.parentElement.closest('li')}
+ if(l.querySelector(':scope>ul'))setOpen(l,true);
+ show(id);l.querySelector(':scope>.nd').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+tree.addEventListener('click',e=>{
+ const b=e.target.closest('.nd');if(!b)return;const l=b.parentElement;
+ if(b.hasAttribute('aria-expanded'))setOpen(l,!l.classList.contains('open'));
+ show(b.dataset.id);
+});
+bar.addEventListener('click',e=>{const s=e.target.closest('.seg');if(s)reveal(s.dataset.id)});
+det.addEventListener('click',e=>{
+ if(e.target.closest('#xb')){det.classList.remove('show');return}
+ const g=e.target.closest('[data-go]');if(g)reveal(g.dataset.go);
+});
+document.getElementById('openAll').onclick=()=>tree.querySelectorAll('li').forEach(l=>{if(l.querySelector(':scope>ul'))setOpen(l,true)});
+document.getElementById('closeAll').onclick=()=>tree.querySelectorAll('li').forEach(l=>{if(l.querySelector(':scope>ul'))setOpen(l,false)});
+/* Suche */
+const q=document.getElementById('q'),hits=document.getElementById('hits');
+const hl=(s,t)=>{if(!t)return esc(s);const i=s.toLowerCase().indexOf(t);return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+t.length))+'</mark>'+esc(s.slice(i+t.length))};
+const paint=(l,t)=>l.querySelectorAll(':scope>.nd [data-t]').forEach(s=>s.innerHTML=hl(s.dataset.t,t));
+q.addEventListener('input',()=>{
+ const t=q.value.trim().toLowerCase();let n=0;
+ D.forEach(b=>{
+  const bl=li(b.id),bm=!!t&&(b.no+' '+b.n).toLowerCase().includes(t);let bAny=false;paint(bl,t);if(bm)n++;
+  b.t.forEach((tt,i)=>{
+   const tl=li(b.id+'t'+i),tm=!!t&&(tt.no+' '+tt.n+' '+tt.d).toLowerCase().includes(t);let aAny=false;paint(tl,t);if(tm)n++;
+   tt.k.forEach(a=>{const al=li('a'+a[0]);const am=!!t&&('art. '+a[0]+' '+a[1]+' '+a[2]+' '+a[3]).toLowerCase().includes(t);if(am){n++;aAny=true}paint(al,t);al.hidden=!!t&&!am&&!tm&&!bm});
+   const vis=!t||tm||aAny||bm;tl.hidden=!vis;if(vis)bAny=true;
+   if(t)setOpen(tl,aAny);
+  });
+  bl.hidden=!!t&&!bAny&&!bm;if(t)setOpen(bl,bAny);
+ });
+ hits.textContent=t?(n?`${n} Treffer für «${q.value.trim()}»`:`Keine Treffer für «${q.value.trim()}». Versuchen Sie ein anderes Stichwort.`):'';
+});
+/* Varianten */
+const vb=document.querySelectorAll('.vctl button');
+const setV=v=>{document.body.classList.toggle('vB',v==='B');vb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('stgb-var',v)}catch(e){}};
+vb.forEach(b=>b.onclick=()=>setV(b.dataset.v));
+try{const v=localStorage.getItem('stgb-var');if(v)setV(v)}catch(e){}
+}
+</script>
+</body>
+</html>
