@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!-- Entscheidungen:
+Einsatztyp: Lernmaterial EWR/Recht, Selbststudium Schüler:innen (gemischt Desktop/Handy), Deutsch (CH).
+Inhalt: Strafarten (Art. 34, 40, 106 StGB), Deliktskategorien (Art. 10, 103), Vollzug unbedingt/bedingt/teilbedingt (Art. 42–46, 105).
+Funktionen: Zwei-Schritte-Grafik (1 Gesetz → Kategorie, 2 Urteil → Vollzug, Matrix Strafe × Vollzugsform) mit Diebstahl-Beispiel – ersetzt die frühere gemeinsame Skala, die Kategorie und Vollzug fälschlich verknüpft zeigte; Vollzugs-Rechner, Übung «Strafdrohung zuordnen» und Quiz, beide mit sofortiger Rückmeldung und Begründung.
+Datenhaltung: keine (nur gewählte Variante in localStorage). Export: keiner.
+Design-Varianten (umschaltbar): A «Sachlich» = Frost-Töne, schlicht, eckig; B «Lebendig» = Aurora-Farben je Kategorie, runder, grössere Titel.
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strafen im StGB</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: ruhig, schulisch, klar – Lernmaterial zum Selbststudium
+   IDEA: Strafrahmen wie ein Messband – von Busse bis lebenslänglich
+   PICTURE: Strafskala mit zwei Spuren (Kategorie, Vollzug)
+   COLOUR/TYPE: Nord-Palette, Open Sans
+   LAYOUT: Skala oben, dann Strafarten, Kategorien, Vollzug, Rechner, Übungen */
+:root{color-scheme:light dark;
+--nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;--nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;--nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;--nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+--bg:light-dark(var(--nord6),var(--nord0));--surface:light-dark(var(--nord5),var(--nord1));--line:light-dark(var(--nord4),var(--nord2));
+--text:light-dark(var(--nord0),var(--nord6));--muted:light-dark(var(--nord3),var(--nord4));--accent:light-dark(var(--nord10),var(--nord8));
+--ok:var(--nord14);--bad:var(--nord11);--hint:var(--nord13);--font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--c-ue:var(--nord7);--c-ve:var(--nord9);--c-vb:var(--nord10);--v-bed:var(--nord8);--v-teil:var(--nord15);--v-unb:var(--nord3);--r:4px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-v=b]{--c-ue:var(--nord14);--c-ve:var(--nord12);--c-vb:var(--nord11);--r:16px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:underline}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 16px;font-weight:700}
+h3{font-size:19px;margin:0 0 6px;font-weight:600}
+p{max-width:70ch;margin:0 0 12px}
+.lead{color:var(--muted);font-size:18px}
+:root[data-v=b] h1{font-size:clamp(36px,6vw,56px)}
+:root[data-v=b] h2{font-size:clamp(28px,3.6vw,38px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--accent);color:light-dark(var(--nord6),var(--nord0));font-weight:600}
+.nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+/* Zwei Schritte */
+.note{font-size:14px;color:var(--muted)}
+.flow{margin-top:24px;display:grid;gap:0}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.sh{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}.sh h3{font-size:20px;margin:0}.sh p{margin:2px 0 0}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:light-dark(var(--nord6),var(--nord0));display:grid;place-items:center;font-weight:700}
+.num.s{width:26px;height:26px;font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cat{background:var(--bg);border:1px solid var(--line);border-top:8px solid var(--cc);border-radius:var(--r);padding:12px}
+.cat b{display:block;font-size:18px}.cat span{display:block;font-size:15px;margin:4px 0}.cat small{color:var(--muted);font-size:13px}
+.dir{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)}
+.dir i{flex:1;height:2px;background:linear-gradient(90deg,var(--c-ue),var(--c-ve),var(--c-vb));position:relative}
+.dir i::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left-color:var(--c-vb);border-right:0}
+.link{margin:0 auto;padding:14px 18px 14px 22px;border-left:3px dashed var(--accent);max-width:560px;font-size:15px}
+.mx{font-size:15px}.mx th{font-size:14px;white-space:nowrap}.mx td{border-bottom:1px solid var(--line)}
+.mx td.b,.mx td.t,.mx td.u{font-weight:600}
+.mx td.b{background:color-mix(in srgb,var(--v-bed) 28%,transparent)}
+.mx td.t{background:color-mix(in srgb,var(--v-teil) 28%,transparent)}
+.mx td.u{background:color-mix(in srgb,var(--v-unb) 16%,transparent)}
+.mx td.no{color:var(--muted);text-align:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.ex{margin-top:16px;border:2px solid var(--nord15);border-radius:var(--r);padding:14px 18px;background:var(--bg)}
+.exr{display:flex;gap:10px;align-items:center;margin-top:8px}
+@media(max-width:640px){.cats{grid-template-columns:1fr}.mx thead{display:none}.mx tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}.mx td{border:0;padding:6px;font-size:13px;border-radius:var(--r)}.mx td:first-child{grid-column:1/-1;font-weight:700;font-size:15px;padding:0 0 4px}.mx td:not(:first-child)::before{content:attr(data-l);display:block;font-weight:400;font-size:12px;color:var(--muted)}}
+/* Karten */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;color:var(--nord0);margin-bottom:8px}
+:root[data-v=b] .card{border:0;border-top:6px solid var(--cc,var(--accent));box-shadow:0 2px 0 var(--line)}
+.card ul{margin:6px 0 0;padding-left:20px}.card li{margin:3px 0}
+.big{font-size:22px;font-weight:700;margin:2px 0 6px}
+.law{border:1px solid var(--line);border-left:5px solid var(--nord10);background:var(--surface);border-radius:var(--r);padding:12px 16px;margin:14px 0;max-width:80ch}
+.law cite{display:block;font-style:normal;font-weight:600;font-size:14px;color:var(--accent);margin-bottom:4px}
+.law p{margin:0}
+.merke{border-left:5px solid var(--nord15);background:var(--surface);padding:12px 16px;border-radius:var(--r);margin:14px 0;max-width:80ch}
+.merke strong:first-child{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.alt{background:light-dark(#fff0,#0000)}
+/* Rechner */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}
+select,input[type=range]{width:100%;min-height:44px}
+select{padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.out{font-size:clamp(22px,3vw,30px);font-weight:700;margin:6px 0 12px}
+.res{list-style:none;padding:0;margin:0}
+.res li{padding:10px 12px;border-radius:var(--r);margin:6px 0;border:1px solid var(--line);background:var(--bg)}
+.res li.y{border-left:6px solid var(--ok)}.res li.n{border-left:6px solid var(--bad);opacity:.85}
+.res small{display:block;color:var(--muted);font-size:14px}
+/* Übungen */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.q .t{font-weight:600;margin-bottom:8px}
+.q .sub{font-size:15px;color:var(--muted);margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);cursor:pointer;text-align:left}
+.opts button:hover:not(:disabled){border-color:var(--accent)}
+.opts button.ok{border:2px solid var(--ok);font-weight:600}.opts button.no{border:2px solid var(--bad)}
+.opts button:disabled{cursor:default}
+.fb{margin-top:10px;font-size:15px;display:none}.fb.show{display:block}
+.fb b.ok{color:light-dark(#4a6b35,var(--nord14))}.fb b.no{color:light-dark(#9b3a43,var(--nord11))}
+.score{font-weight:700;font-size:18px}
+.btn{min-height:44px;padding:8px 18px;border:1px solid var(--accent);background:none;border-radius:var(--r);cursor:pointer;color:var(--accent);font-weight:600}
+:focus-visible{outline:3px solid var(--nord13);outline-offset:2px}
+footer{font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.blk{transition:background .3s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="top">
+ <nav class="nav" aria-label="Abschnitte"><a href="#strafarten">Strafarten</a><a href="#kategorien">Kategorien</a><a href="#vollzug">Vollzug</a><a href="#rechner">Rechner</a><a href="#uebungen">Übungen</a></nav>
+ <div class="seg" role="group" aria-label="Design-Variante"><button data-set="a">Sachlich</button><button data-set="b">Lebendig</button></div>
+</div>
+<h1>Strafen im Schweizer StGB</h1>
+<p class="lead">Wie schwer ein Delikt ist, zeigt die Strafdrohung im Gesetz. Ob jemand die ausgesprochene Strafe tatsächlich verbüssen muss, entscheidet das Gericht beim Vollzug.</p>
+<div class="flow">
+ <div class="step">
+  <div class="sh"><span class="num">1</span><div><h3>Gesetz: Welche Kategorie?</h3><p class="note">Massgebend ist die <strong>höchste angedrohte Strafe</strong> im Gesetzesartikel.</p></div></div>
+  <div class="cats">
+   <div class="cat" style="--cc:var(--c-ue)"><b>Übertretung</b><span>nur Busse angedroht</span><small>Art. 103</small></div>
+   <div class="cat" style="--cc:var(--c-ve)"><b>Vergehen</b><span>höchstens 3 Jahre Freiheitsstrafe oder Geldstrafe</span><small>Art. 10 Abs. 3</small></div>
+   <div class="cat" style="--cc:var(--c-vb)"><b>Verbrechen</b><span>mehr als 3 Jahre Freiheitsstrafe angedroht</span><small>Art. 10 Abs. 2</small></div>
+  </div>
+  <div class="dir"><span>leichter</span><i></i><span>schwerer</span></div>
+ </div>
+ <div class="link">Das Gericht legt die <strong>konkrete Strafe</strong> fest. Die Kategorie entscheidet nicht über den Vollzug.</div>
+ <div class="step">
+  <div class="sh"><span class="num">2</span><div><h3>Urteil: Wie wird vollzogen?</h3><p class="note">Massgebend sind die <strong>ausgesprochene Strafe</strong> und die Prognose. Gilt für Vergehen und Verbrechen gleich.</p></div></div>
+  <table class="mx">
+   <thead><tr><th>Ausgesprochene Strafe</th><th><span class="dot" style="background:var(--v-bed)"></span>bedingt</th><th><span class="dot" style="background:var(--v-teil)"></span>teilbedingt</th><th><span class="dot" style="background:var(--v-unb)"></span>unbedingt</th></tr></thead>
+   <tbody>
+    <tr><td>Busse</td><td class="no">–</td><td class="no">–</td><td class="u">✓ immer</td></tr>
+    <tr><td>Geldstrafe</td><td class="b">✓ Regel</td><td class="no">–</td><td class="u">✓ bei schlechter Prognose</td></tr>
+    <tr><td>Freiheitsstrafe unter 1 Jahr</td><td class="b">✓ Regel</td><td class="no">–</td><td class="u">✓ bei schlechter Prognose</td></tr>
+    <tr><td>Freiheitsstrafe 1 bis 2 Jahre</td><td class="b">✓ Regel</td><td class="t">✓ Ausnahme</td><td class="u">✓ bei schlechter Prognose</td></tr>
+    <tr><td>Freiheitsstrafe über 2 bis 3 Jahre</td><td class="no">–</td><td class="t">✓</td><td class="u">✓ bei schlechter Prognose</td></tr>
+    <tr><td>Freiheitsstrafe über 3 Jahre</td><td class="no">–</td><td class="no">–</td><td class="u">✓ immer</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="ex">
+  <b>Beispiel Diebstahl (Art. 139)</b>
+  <div class="exr"><span class="num s">1</span><span>Gesetz: bis 5 Jahre angedroht → <strong>Verbrechen</strong></span></div>
+  <div class="exr"><span class="num s">2</span><span>Urteil für Ersttäterin: 60 Tagessätze Geldstrafe → <strong>bedingt</strong>, Probezeit 2 Jahre</span></div>
+  <p class="note" style="margin:6px 0 0">Ein Verbrechen, und trotzdem muss niemand bezahlen, solange die Probezeit eingehalten wird.</p>
+ </div>
+</div>
+</div></header>
+
+<section class="band" id="strafarten"><div class="wrap">
+<h2>Drei Strafarten</h2>
+<div class="grid">
+ <div class="card" style="--cc:var(--c-ue)"><span class="tag" style="background:var(--c-ue)">Art. 106 StGB</span><h3>Busse</h3><p class="big">bis Fr. 10'000</p>
+ <ul><li>Strafe für Übertretungen</li><li>Wird sie nicht bezahlt: Ersatzfreiheitsstrafe von 1 Tag bis 3 Monaten</li><li>Immer unbedingt</li></ul></div>
+ <div class="card" style="--cc:var(--c-ve)"><span class="tag" style="background:var(--c-ve)">Art. 34 StGB</span><h3>Geldstrafe</h3><p class="big">3 bis 180 Tagessätze</p>
+ <ul><li>Tagessatz meist Fr. 30 bis 3000, ausnahmsweise ab Fr. 10</li><li>Höhe richtet sich nach Einkommen und Lebensumständen</li><li>Zahl der Tagessätze richtet sich nach dem Verschulden</li></ul></div>
+ <div class="card" style="--cc:var(--c-vb)"><span class="tag" style="background:var(--c-vb);color:var(--nord6)">Art. 40 StGB</span><h3>Freiheitsstrafe</h3><p class="big">3 Tage bis 20 Jahre</p>
+ <ul><li>Lebenslänglich nur, wo das Gesetz es ausdrücklich vorsieht (z. B. Mord)</li><li>Kurze Freiheitsstrafen statt Geldstrafe nur unter den Voraussetzungen von Art. 41</li></ul></div>
+</div>
+<div class="merke"><strong>Merke</strong>Gemeinnützige Arbeit ist seit 2018 keine eigene Strafe mehr, sondern eine Form, eine Strafe zu verbüssen (Vollzugsform, Art. 79a).</div>
+</div></section>
+
+<section class="band" id="kategorien" style="background:var(--surface)"><div class="wrap">
+<h2>Verbrechen, Vergehen, Übertretungen</h2>
+<div class="law"><cite>Art. 10 Abs. 2 und 3 StGB</cite><p>Verbrechen sind Taten, die mit Freiheitsstrafe von mehr als drei Jahren bedroht sind. Vergehen sind Taten, die mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bedroht sind.</p></div>
+<div class="law"><cite>Art. 103 StGB</cite><p>Übertretungen sind Taten, die mit Busse bedroht sind.</p></div>
+<div class="merke"><strong>Massgebend ist die Strafdrohung, nicht das Urteil</strong>Diebstahl bleibt ein Verbrechen (Strafdrohung bis 5 Jahre), auch wenn das Gericht im Einzelfall nur eine Geldstrafe ausspricht. Man schaut auf die <em>höchste</em> Strafe, die das Gesetz für das Delikt androht. Und umgekehrt: Dass etwas ein Verbrechen ist, heisst nicht, dass die Strafe unbedingt sein muss.</div>
+<div style="overflow-x:auto"><table class="stack">
+<thead><tr><th>Delikt</th><th>Strafdrohung</th><th>Kategorie</th></tr></thead>
+<tbody>
+<tr><td>Mord (Art. 112)</td><td>Freiheitsstrafe lebenslänglich oder nicht unter 10 Jahren</td><td>Verbrechen</td></tr>
+<tr><td>Raub (Art. 140 Ziff. 1)</td><td>Freiheitsstrafe bis 10 Jahre oder Geldstrafe</td><td>Verbrechen</td></tr>
+<tr><td>Diebstahl (Art. 139 Ziff. 1)</td><td>Freiheitsstrafe bis 5 Jahre oder Geldstrafe</td><td>Verbrechen</td></tr>
+<tr><td>Einfache Körperverletzung (Art. 123)</td><td>Freiheitsstrafe bis 3 Jahre oder Geldstrafe</td><td>Vergehen</td></tr>
+<tr><td>Beschimpfung (Art. 177)</td><td>Geldstrafe bis 90 Tagessätze</td><td>Vergehen</td></tr>
+<tr><td>Tätlichkeiten (Art. 126)</td><td>Busse</td><td>Übertretung</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:24px">Warum die Einteilung wichtig ist</h3>
+<ul style="max-width:75ch">
+<li>Bei Übertretungen sind Versuch und Gehilfenschaft nur strafbar, wenn das Gesetz es ausdrücklich sagt (Art. 105 Abs. 2).</li>
+<li>Bei Übertretungen gibt es keinen bedingten oder teilbedingten Vollzug (Art. 105 Abs. 1).</li>
+<li>Übertretungen verjähren schneller, in der Regel nach 3 Jahren (Art. 109).</li>
+</ul>
+</div></section>
+
+<section class="band" id="vollzug"><div class="wrap">
+<h2>Unbedingt, bedingt, teilbedingt</h2>
+<p>Hat das Gericht die Strafe festgelegt, entscheidet es, ob sie vollzogen wird. Entscheidend ist die <strong>Prognose</strong>: Braucht es den Vollzug, damit die Person keine weiteren Verbrechen oder Vergehen begeht?</p>
+<div class="grid">
+ <div class="card" style="--cc:var(--v-unb)"><span class="tag" style="background:var(--v-unb);color:var(--nord6)">Grundfall</span><h3>Unbedingt</h3>
+ <p>Die Strafe wird vollzogen: Busse oder Geldstrafe bezahlen, Freiheitsstrafe verbüssen.</p>
+ <ul><li>Immer bei Freiheitsstrafe über 3 Jahre</li><li>Immer bei Bussen</li><li>Bei ungünstiger Prognose</li></ul></div>
+ <div class="card" style="--cc:var(--v-bed)"><span class="tag" style="background:var(--v-bed)">Art. 42 StGB</span><h3>Bedingt</h3>
+ <p>Die ganze Strafe wird aufgeschoben. Wer sich in der Probezeit bewährt, muss sie nie verbüssen.</p>
+ <ul><li>Geldstrafe oder Freiheitsstrafe bis 2 Jahre</li><li>Regelfall, wenn die Prognose nicht ungünstig ist</li><li>Kann mit einer Busse verbunden werden (Abs. 4)</li></ul></div>
+ <div class="card" style="--cc:var(--v-teil)"><span class="tag" style="background:var(--v-teil)">Art. 43 StGB</span><h3>Teilbedingt</h3>
+ <p>Ein Teil wird vollzogen, der Rest aufgeschoben.</p>
+ <ul><li>Nur Freiheitsstrafe von 1 bis 3 Jahren</li><li>Unbedingter Teil höchstens die Hälfte</li><li>Beide Teile mindestens 6 Monate</li></ul></div>
+</div>
+<div class="law"><cite>Art. 44–46 StGB · Probezeit</cite><p>Das Gericht setzt eine Probezeit von 2 bis 5 Jahren. Bewährt sich die Person, wird die aufgeschobene Strafe nicht mehr vollzogen. Begeht sie in der Probezeit ein Verbrechen oder Vergehen und ist zu erwarten, dass sie weitere Taten begeht, widerruft das Gericht den Aufschub.</p></div>
+</div></section>
+
+<section class="band" id="rechner" style="background:var(--surface)"><div class="wrap">
+<h2>Vollzugs-Rechner</h2>
+<div class="calc">
+ <div>
+  <label for="art">Ausgesprochene Strafe</label>
+  <select id="art"><option value="fs">Freiheitsstrafe</option><option value="gs">Geldstrafe</option><option value="bu">Busse</option></select>
+  <label for="dauer" id="dl">Dauer</label>
+  <input type="range" id="dauer" min="1" max="72" value="24">
+  <p class="note">Probieren Sie 18, 30 und 48 Monate aus.</p>
+ </div>
+ <div aria-live="polite">
+  <div class="out" id="out"></div>
+  <ul class="res" id="res"></ul>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="uebungen"><div class="wrap">
+<h2>Übung 1: Strafdrohung zuordnen</h2>
+<p>Lesen Sie die Strafdrohung und ordnen Sie das Delikt einer Kategorie zu.</p>
+<div id="ex1"></div>
+<p class="score" id="s1"></p>
+<h2 style="margin-top:40px">Übung 2: Quiz zum Vollzug</h2>
+<div id="ex2"></div>
+<p class="score" id="s2"></p>
+<button class="btn" id="reset">Alles zurücksetzen</button>
+</div></section>
+
+<footer class="band"><div class="wrap">Stand: Schweizerisches Strafgesetzbuch (SR 311.0), Fassung seit der Revision des Sanktionenrechts 2018. Wortlaut der Artikel vereinfacht; den genauen Text finden Sie auf <a href="https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de">fedlex.admin.ch</a>.</div></footer>
+
+<script>
+{
+const root=document.documentElement;
+const setV=v=>{root.dataset.v=v;document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v));try{localStorage.setItem('strafen-v',v)}catch(e){}};
+let v0='a';try{v0=localStorage.getItem('strafen-v')||'a'}catch(e){}
+setV(v0);
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>setV(b.dataset.set)));
+
+const hd=[...document.querySelectorAll('.mx thead th')].map(t=>t.textContent);
+document.querySelectorAll('.mx tbody tr').forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=hd[i]));
+/* Rechner */
+const art=document.getElementById('art'),dauer=document.getElementById('dauer'),dl=document.getElementById('dl'),out=document.getElementById('out'),res=document.getElementById('res');
+const cfg={fs:{min:1,max:72,val:24,lab:'Dauer in Monaten'},gs:{min:3,max:180,val:60,lab:'Anzahl Tagessätze'},bu:{min:100,max:10000,val:500,lab:'Betrag in Franken',step:100}};
+const fmtM=m=>m>=12&&m%12===0?(m/12)+(m===12?' Jahr':' Jahre'):m+' Monat'+(m===1?'':'e');
+const li=(ok,t,s)=>`<li class="${ok?'y':'n'}"><strong>${ok?'✓':'✗'} ${t}</strong><small>${s}</small></li>`;
+function setArt(){const c=cfg[art.value];dauer.min=c.min;dauer.max=c.max;dauer.step=c.step||1;dauer.value=c.val;dl.textContent=c.lab;calc()}
+function calc(){
+ const a=art.value,n=+dauer.value;let r='';
+ if(a==='fs'){
+  out.textContent='Freiheitsstrafe von '+fmtM(n);
+  const bed=n<=24,teil=n>=12&&n<=36;
+  r+=li(true,'unbedingt','Immer möglich; zwingend, wenn die Prognose ungünstig ist'+(n>36?' oder die Strafe über 3 Jahre liegt.':'.'));
+  r+=li(bed,'bedingt',bed?'Möglich (bis 2 Jahre). Bei nicht ungünstiger Prognose ist das die Regel.':'Nicht möglich: über 2 Jahre (Art. 42).');
+  if(teil){const mx=Math.floor(n/2);r+=li(true,'teilbedingt',mx===6?'Möglich: genau 6 Monate unbedingt, 6 Monate aufgeschoben.':`Möglich: unbedingter Teil zwischen 6 und ${mx} Monaten, Rest aufgeschoben.`)}
+  else r+=li(false,'teilbedingt',n<12?'Nicht möglich: unter 1 Jahr (Art. 43).':'Nicht möglich: über 3 Jahre (Art. 43).');
+ }else if(a==='gs'){
+  out.textContent='Geldstrafe von '+n+' Tagessätzen';
+  r+=li(true,'unbedingt','Möglich, wenn die Prognose ungünstig ist.');
+  r+=li(true,'bedingt','Möglich und bei nicht ungünstiger Prognose die Regel (Art. 42).');
+  r+=li(false,'teilbedingt','Nicht möglich: teilbedingt gibt es nur bei Freiheitsstrafen (seit 2018).');
+ }else{
+  out.textContent='Busse von Fr. '+n.toLocaleString('de-CH');
+  r+=li(true,'unbedingt','Bussen werden immer vollzogen.');
+  r+=li(false,'bedingt','Nicht möglich bei Übertretungen (Art. 105 Abs. 1).');
+  r+=li(false,'teilbedingt','Nicht möglich bei Übertretungen (Art. 105 Abs. 1).');
+ }
+ res.innerHTML=r;dauer.setAttribute('aria-valuetext',out.textContent);
+}
+art.addEventListener('change',setArt);dauer.addEventListener('input',calc);setArt();
+
+/* Übungen */
+const K=['Übertretung','Vergehen','Verbrechen'];
+const ex1=[
+ ['Betrug (Art. 146 Abs. 1)','Freiheitsstrafe bis zu 5 Jahren oder Geldstrafe',2,'Höchststrafe über 3 Jahre → Verbrechen.'],
+ ['Sachbeschädigung (Art. 144 Abs. 1)','Freiheitsstrafe bis zu 3 Jahren oder Geldstrafe',1,'Genau 3 Jahre ist nicht «mehr als drei Jahre» → Vergehen.'],
+ ['Geringfügige Vermögensdelikte (Art. 172ter)','Busse',0,'Nur Busse angedroht → Übertretung (Art. 103).'],
+ ['Hausfriedensbruch (Art. 186)','Freiheitsstrafe bis zu 3 Jahren oder Geldstrafe',1,'Höchststrafe 3 Jahre → Vergehen.'],
+ ['Raub (Art. 140 Ziff. 1)','Freiheitsstrafe bis zu 10 Jahren oder Geldstrafe',2,'Höchststrafe 10 Jahre → Verbrechen, auch wenn eine Geldstrafe möglich wäre.'],
+ ['Beschimpfung (Art. 177)','Geldstrafe bis zu 90 Tagessätzen',1,'Geldstrafe angedroht → Vergehen (Art. 10 Abs. 3).'],
+ ['Tätlichkeiten (Art. 126 Abs. 1)','Busse',0,'Nur Busse → Übertretung.'],
+ ['Vorsätzliche Tötung (Art. 111)','Freiheitsstrafe nicht unter 5 Jahren',2,'Mehr als 3 Jahre → Verbrechen.']
+];
+const ex2=[
+ ['Das Gericht verurteilt A. zu einer Freiheitsstrafe von 4 Jahren. Wie wird sie vollzogen?',['bedingt','teilbedingt','unbedingt'],2,'Über 3 Jahre ist weder bedingt (max. 2 Jahre) noch teilbedingt (max. 3 Jahre) möglich.'],
+ ['B. erhält 18 Monate Freiheitsstrafe, die Prognose ist nicht ungünstig. Was ist die Regel?',['bedingt','teilbedingt','unbedingt'],0,'Bis 2 Jahre ist der vollständige Aufschub die Regel; teilbedingt ist hier die Ausnahme (BGE 134 IV 1).'],
+ ['C. erhält 30 Monate Freiheitsstrafe teilbedingt. Wie lange darf der unbedingte Teil höchstens sein?',['6 Monate','15 Monate','24 Monate'],1,'Höchstens die Hälfte der Strafe: 30 ÷ 2 = 15 Monate (Art. 43 Abs. 2).'],
+ ['F. stiehlt zum ersten Mal und erhält 60 Tagessätze Geldstrafe, die Prognose ist gut. Muss die Strafe unbedingt sein, weil Diebstahl ein Verbrechen ist?',['Ja, Verbrechen werden immer unbedingt bestraft','Nein, bedingt ist hier die Regel'],1,'Die Kategorie (Verbrechen) hängt von der Strafdrohung ab. Über den Vollzug entscheiden die ausgesprochene Strafe und die Prognose: Eine Geldstrafe wird bei guter Prognose in der Regel bedingt ausgesprochen (Art. 42).'],
+ ['D. erhält eine Busse von Fr. 500. Kann sie bedingt ausgesprochen werden?',['Ja, bei guter Prognose','Nein'],1,'Bei Übertretungen gibt es keinen bedingten Vollzug (Art. 105 Abs. 1).'],
+ ['E. wird wegen Diebstahls zu 60 Tagessätzen Geldstrafe verurteilt. War die Tat ein Vergehen?',['Ja, weil nur Geldstrafe','Nein, ein Verbrechen'],1,'Massgebend ist die Strafdrohung (bis 5 Jahre), nicht die ausgesprochene Strafe.'],
+ ['Wie lange dauert die Probezeit bei einer bedingten Strafe?',['1 bis 3 Jahre','2 bis 5 Jahre','immer 5 Jahre'],1,'Das Gericht setzt 2 bis 5 Jahre fest (Art. 44 Abs. 1).'],
+ ['Kann eine Geldstrafe teilbedingt ausgesprochen werden?',['Ja','Nein'],1,'Seit 2018 gibt es teilbedingt nur noch bei Freiheitsstrafen von 1 bis 3 Jahren.']
+];
+const st={1:{},2:{}};
+function render(id,items,isK){
+ document.getElementById('ex'+id).innerHTML=items.map((it,i)=>{
+  const opts=isK?K:it[1],q=isK?it[0]:it[0],sub=isK?`<div class="sub">Strafdrohung: ${it[1]}</div>`:'';
+  return `<div class="q"><div class="t">${i+1}. ${q}</div>${sub}<div class="opts">${opts.map((o,j)=>`<button data-x="${id}" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb${id}-${i}"></div></div>`}).join('');
+ score(id,items.length);
+}
+function score(id,n){const a=Object.values(st[id]);document.getElementById('s'+id).textContent=a.length?`${a.filter(Boolean).length} von ${a.length} richtig`+(a.length===n?' – fertig!':''):''}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-x]');if(!b)return;
+ const id=+b.dataset.x,i=+b.dataset.i,j=+b.dataset.j,items=id===1?ex1:ex2,c=items[i][2],why=items[i][3];
+ if(i in st[id])return;
+ st[id][i]=j===c;
+ b.parentElement.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===c)x.classList.add('ok');else if(k===j)x.classList.add('no')});
+ const fb=document.getElementById(`fb${id}-${i}`);
+ fb.innerHTML=(j===c?'<b class="ok">✓ Richtig.</b> ':'<b class="no">✗ Nicht ganz.</b> ')+why;fb.classList.add('show');
+ score(id,items.length);
+});
+document.getElementById('reset').addEventListener('click',()=>{st[1]={};st[2]={};render(1,ex1,true);render(2,ex2,false)});
+render(1,ex1,true);render(2,ex2,false);
+}
+</script>
+</body>
+</html>
