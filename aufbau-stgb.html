@@ -2,7 +2,7 @@
 <!-- Entscheidungen:
 Einsatztyp: Lernmaterial EWR/Recht · Zielgruppe: Schüler:innen · Gerät: gemischt (Desktop + Handy) · Sie-Form, Deutsch (CH)
 Inhalt: Schweizer StGB (SR 311.0) – Bücher → Titel → ausgewählte, unterrichtsrelevante Artikel; vereinfachte Erklärungen + Beispiele
-Funktionen: Äste auf-/zuklappen, Suche mit Treffermarkierung, Detailansicht mit Fedlex-Link, Übersichtsleiste Art. 1–392 (klickbar)
+Funktionen: Abschnitt «StGB oder StPO?» (Vergleich, Fallablauf, Merke; ergänzt 03.12.2026); Äste auf-/zuklappen, Suche mit Treffermarkierung, Detailansicht mit Fedlex-Link, Übersichtsleiste Art. 1–392 (klickbar)
 Datenhaltung: keine
 Design: Variante «Gliederung» (ruhig, feine farbige Linien); Variante «Karten» am 03.12.2026 verworfen und entfernt
 -->
@@ -45,7 +45,7 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 10px;font-weight:7
 .search input:focus{outline:none;border-color:var(--ac)}
 .btn{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--ln);background:var(--sf);cursor:pointer;font-weight:600;font-size:15px}
 .btn:focus-visible,.hits{font-size:14px;color:var(--mu);min-height:24px;margin:0 0 10px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding-bottom:72px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding-bottom:40px}
 /* Baum */
 .tree,.tree ul{list-style:none;margin:0;padding:0}
 .tree li{position:relative}
@@ -91,6 +91,26 @@ mark{background:var(--nord13);color:var(--nord0);border-radius:3px;padding:0}
  .x{display:inline-flex;align-items:center;float:right;margin:-6px -6px 6px 10px}
 }
 @media(max-width:600px){.rng{display:none}.lv1{font-size:18px}.tree ul{margin-left:8px;padding-left:16px}.tree ul>li::before{left:-16px;width:12px}}
+/* StGB vs. StPO */
+.jumpto{margin:10px 0 0;font-size:15px;font-weight:600}
+.cmp{border-top:1px solid var(--ln);padding:8px 0 72px}
+.cmp h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:32px 0 10px;font-weight:700}
+.cmp h3{font-size:20px;line-height:1.2;margin:28px 0 4px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 0}
+.lc{border:2px solid var(--c);border-radius:14px;background:var(--sf);padding:18px 20px}
+.lc h3{margin:10px 0 0}
+.lc .meta{font-size:14px;color:var(--mu);margin:0 0 10px}
+.lc .q{font-size:18px;font-weight:600;margin:0 0 8px}
+.lc ul{margin:0;padding-left:20px}
+.pill{display:inline-block;background:var(--c);color:var(--nord0);font-weight:700;font-size:13px;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.flow{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.flow li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:2px 14px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 16px}
+.flow .pill{grid-row:span 2;justify-self:start;margin-top:3px}
+.flow b{font-weight:600}
+.merke{border:2px solid var(--nord15);background:color-mix(in srgb,var(--nord15) 18%,var(--bg));border-radius:12px;padding:12px 16px;margin-top:20px}
+.merke b:first-child{display:block;font-size:14px}
+.merke p{margin:4px 0 0}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:minmax(0,1fr)}.flow .pill{grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -100,6 +120,7 @@ mark{background:var(--nord13);color:var(--nord0);border-radius:3px;padding:0}
 <p style="margin:0 0 6px;font-size:15px;font-weight:600"><a href="index.html">← Strafrecht: Übersicht</a></p>
 <h1>Das Strafgesetzbuch als Baum</h1>
 <p class="lead">Das Schweizer StGB hat drei Bücher. Jedes Buch ist in Titel gegliedert, jeder Titel enthält Artikel. Klappen Sie die Äste auf, suchen Sie nach einem Stichwort oder klicken Sie auf einen Abschnitt der Leiste.</p>
+<p class="jumpto"><a href="#stpo">Unterschied zur Strafprozessordnung (StPO) ↓</a></p>
 </header>
 <section class="strip" aria-label="Übersicht Art. 1 bis 392">
 <div class="ticks"><span>Art. 1</span><span>Art. 111</span><span>Art. 333</span><span>Art. 392</span></div>
@@ -118,6 +139,25 @@ mark{background:var(--nord13);color:var(--nord0);border-radius:3px;padding:0}
 <div class="empty"><p class="crumb">So funktioniert's</p><h2>Wählen Sie einen Ast</h2><p><b>Buch</b> → <b>Titel</b> → <b>Artikel</b>. Ein Klick auf ein Buch oder einen Titel klappt ihn auf und zeigt hier eine Übersicht. Ein Klick auf einen Artikel zeigt eine einfache Erklärung mit Beispiel.</p><p>Die Titel im Zweiten Buch sind nach dem <b>geschützten Rechtsgut</b> geordnet: zuerst Leib und Leben, dann Vermögen, Ehre, Freiheit …</p><p class="note">Für Jugendliche unter 18 gilt das Jugendstrafgesetz (JStG). Welche Taten strafbar sind, steht aber auch für sie im StGB.</p></div>
 </aside>
 </main>
+<section class="cmp" id="stpo" aria-labelledby="stpo-h">
+<h2 id="stpo-h">StGB oder StPO?</h2>
+<p class="lead">Im Strafrecht arbeiten zwei Gesetze zusammen. Das StGB beantwortet die Frage, <b>was</b> strafbar ist und welche Strafe droht. Die Strafprozessordnung (StPO) regelt, <b>wie</b> eine Straftat verfolgt, untersucht und beurteilt wird.</p>
+<div class="duo">
+<div class="lc" style="--c:var(--nord8)"><span class="pill">StGB</span><h3>Strafgesetzbuch</h3><p class="meta">SR 311.0 · materielles Strafrecht</p><p class="q">Was ist verboten, und welche Strafe folgt?</p><ul><li>Voraussetzungen der Strafbarkeit (Vorsatz, Notwehr, Schuld …)</li><li>einzelne Straftatbestände (z. B. Diebstahl, Betrug)</li><li>Strafen und Massnahmen, Strafzumessung</li></ul><p style="margin:12px 0 0"><a href="https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de" target="_blank" rel="noopener">StGB auf Fedlex</a></p></div>
+<div class="lc" style="--c:var(--nord14)"><span class="pill">StPO</span><h3>Strafprozessordnung</h3><p class="meta">SR 312.0 · formelles Strafrecht (Verfahrensrecht)</p><p class="q">Wie läuft das Strafverfahren ab?</p><ul><li>Behörden: Polizei, Staatsanwaltschaft, Gerichte</li><li>Rechte der beschuldigten Person (z. B. Aussageverweigerung, Verteidigung)</li><li>Ablauf: Vorverfahren, Strafbefehl oder Anklage, Hauptverhandlung, Rechtsmittel</li></ul><p style="margin:12px 0 0"><a href="https://www.fedlex.admin.ch/eli/cc/2010/267/de" target="_blank" rel="noopener">StPO auf Fedlex</a></p></div>
+</div>
+<h3>Ein Fall, beide Gesetze</h3>
+<p style="margin:0;max-width:68ch">Lena nimmt am Bahnhof ein fremdes, unverschlossenes Velo mit und behält es. So greifen die beiden Gesetze ineinander:</p>
+<ol class="flow">
+<li style="--c:var(--nord8)"><span class="pill">StGB</span><b>Ist das strafbar?</b><span>Wegnahme einer fremden Sache mit Aneignungs- und Bereicherungsabsicht: Diebstahl nach Art. 139.</span></li>
+<li style="--c:var(--nord14)"><span class="pill">StPO</span><b>Anzeige und Ermittlung</b><span>Der Eigentümer meldet den Diebstahl. Polizei und Staatsanwaltschaft klären den Sachverhalt ab.</span></li>
+<li style="--c:var(--nord14)"><span class="pill">StPO</span><b>Einvernahme</b><span>Lena wird befragt. Sie muss sich nicht selbst belasten und darf die Aussage verweigern. Bis zum Urteil gilt die Unschuldsvermutung.</span></li>
+<li style="--c:var(--nord14)"><span class="pill">StPO</span><b>Strafbefehl oder Anklage</b><span>Ist der Fall klar und die Strafe nicht zu hoch, erlässt die Staatsanwaltschaft einen Strafbefehl. Sonst erhebt sie Anklage beim Gericht.</span></li>
+<li style="--c:var(--nord8)"><span class="pill">StGB</span><b>Welche Strafe?</b><span>Die Strafe richtet sich nach dem Strafrahmen von Art. 139 und nach dem Verschulden (Strafzumessung, Art. 47).</span></li>
+<li style="--c:var(--nord14)"><span class="pill">StPO</span><b>Wehren gegen den Entscheid</b><span>Gegen einen Strafbefehl kann Lena Einsprache erheben, gegen ein Urteil Berufung.</span></li>
+</ol>
+<div class="merke"><b>Merke</b><p>Der Strafantrag steht im StGB (Art. 30–33), obwohl er das Verfahren auslöst. Er muss innert drei Monaten gestellt werden.</p><p>Für Jugendliche unter 18 gelten besondere Gesetze: das Jugendstrafgesetz (JStG) für die Sanktionen und die Jugendstrafprozessordnung (JStPO) für das Verfahren.</p></div>
+</section>
 </div>
 <script>
 {
