@@ -1,8 +1,76 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Strafrecht</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap">
-<style>:root{color-scheme:light dark}body{margin:0;padding:40px max(5vw,16px);font:17px/1.6 "Open Sans",system-ui,sans-serif;background:light-dark(#ECEFF4,#2E3440);color:light-dark(#2E3440,#ECEFF4)}h1{font-size:40px;margin:0 0 16px}a{color:light-dark(#5E81AC,#88C0D0)}li{margin:8px 0}</style></head>
-<body><h1>Strafrecht</h1><ul>
-<li><a href="strafbarkeit.html">Strafbarkeit prüfen</a>: Prüfschema mit Tatbestand, Rechtswidrigkeit (Notwehr, Notstand), Schuld und weiteren Voraussetzungen; Fahrlässigkeit, Versuch und vier Fälle zum Durchprüfen</li>
-<li><a href="strafarten.html">Strafen im StGB</a>: Strafarten, Verbrechen, Vergehen, Übertretungen, Strafzumessung (Strafschärfung, Strafmilderung, Straferhöhung, Strafminderung), bedingter, teilbedingter und unbedingter Vollzug</li>
-</ul></body></html>
+<!-- Entscheidungen:
+Einsatztyp: Übersichtsseite Lernmaterial EWR/Recht (Strafrecht), Schüler:innen, Sie-Form, Deutsch (CH).
+Design: Nord, Open Sans, wie Variante «Sachlich» der Unterseiten; Lernpfad mit nummerierten Karten (1 Strafbarkeit → 2 Strafen).
+Neue Seiten: Eintrag im Array «pages» ergänzen.
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strafrecht</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;--nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;--nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;--nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+--bg:light-dark(var(--nord6),var(--nord0));--line:light-dark(var(--nord4),var(--nord2));--text:light-dark(var(--nord0),var(--nord6));--muted:light-dark(var(--nord3),var(--nord4));--accent:light-dark(var(--nord10),var(--nord8));--r:6px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:linear-gradient(135deg,color-mix(in srgb,var(--nord8) 45%,var(--bg)),color-mix(in srgb,var(--nord15) 35%,var(--bg)))}
+.kick{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;margin:0 0 12px;font-weight:700}
+.lead{font-size:19px;max-width:60ch;margin:0}
+.path{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
+.arrow{display:grid;place-items:center;color:var(--muted)}
+.arrow svg{width:40px;height:40px}
+@media(max-width:760px){.path{grid-template-columns:1fr}.arrow svg{transform:rotate(90deg)}}
+.card{display:flex;flex-direction:column;background:color-mix(in srgb,var(--cc) 14%,var(--bg));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px color-mix(in srgb,var(--nord0) 18%,transparent)}
+.card:focus-visible{outline:3px solid var(--nord13);outline-offset:3px}
+.pic{background:color-mix(in srgb,var(--cc) 55%,var(--bg));height:150px;display:grid;place-items:center;position:relative}
+.pic svg{height:110px;width:auto}
+.num{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;background:var(--nord0);color:var(--nord6);display:grid;place-items:center;font-weight:700;font-size:18px}
+.body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.q{font-size:15px;font-weight:600;color:var(--muted);margin:0}
+h2{font-size:26px;line-height:1.15;margin:0}
+.body p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;padding:0;list-style:none}
+.chips li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--accent);text-decoration:underline}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer a{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="kick">EWR · Einführung in Wirtschaft und Recht</p>
+<h1>Strafrecht</h1>
+<p class="lead">Interaktive Lernseiten zum Schweizerischen Strafgesetzbuch. Arbeiten Sie die Seiten in dieser Reihenfolge durch: Zuerst prüfen Sie, ob eine Tat strafbar ist, dann, welche Strafe folgt.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="path" id="path"></div>
+</div></main>
+
+<footer class="band"><div class="wrap">Grundlage: Schweizerisches Strafgesetzbuch (SR 311.0). Den genauen Gesetzestext finden Sie auf <a href="https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de">fedlex.admin.ch</a>.</div></footer>
+
+<script>
+{
+const pic={
+ check:`<svg viewBox="0 0 100 110" aria-hidden="true"><rect x="12" y="6" width="76" height="98" rx="6" fill="#ECEFF4" stroke="#2E3440" stroke-width="3"/><rect x="34" y="0" width="32" height="14" rx="4" fill="#4C566A"/>${[30,52,74].map((y,i)=>`<rect x="24" y="${y}" width="14" height="14" rx="3" fill="none" stroke="#2E3440" stroke-width="3"/><path d="M27 ${y+7}l4 4 7-9" fill="none" stroke="${i<2?'#5E81AC':'#ECEFF400'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="${y+4}" width="32" height="6" rx="3" fill="#4C566A"/>`).join('')}</svg>`,
+ scale:`<svg viewBox="0 0 120 110" aria-hidden="true"><rect x="57" y="18" width="6" height="78" fill="#2E3440"/><rect x="36" y="94" width="48" height="8" rx="4" fill="#2E3440"/><path d="M14 30L106 22" stroke="#2E3440" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="16" r="7" fill="#4C566A"/><path d="M14 30l-12 30h24zM106 22l-12 30h24z" fill="none" stroke="#2E3440" stroke-width="2.5"/><path d="M0 60a14 9 0 0 0 28 0z" fill="#5E81AC"/><path d="M92 52a14 9 0 0 0 28 0z" fill="#BF616A"/></svg>`
+};
+const pages=[
+ {href:'strafbarkeit.html',c:'var(--nord9)',p:'check',q:'Ist die Tat strafbar?',t:'Strafbarkeit prüfen',d:'Mit dem Prüfschema Schritt für Schritt zum Ergebnis, an vier Fällen zum Durchprüfen.',k:['Tatbestand','Rechtswidrigkeit','Notwehr und Notstand','Schuld','Fahrlässigkeit','Versuch']},
+ {href:'strafarten.html',c:'var(--nord12)',p:'scale',q:'Welche Strafe folgt?',t:'Strafen im StGB',d:'Von der Strafdrohung im Gesetz über die Strafzumessung bis zum Vollzug, mit Rechner und Quiz.',k:['Busse, Geldstrafe, Freiheitsstrafe','Verbrechen, Vergehen, Übertretungen','Strafzumessung','bedingt, teilbedingt, unbedingt']}
+];
+const arrow='<div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 20h26M22 10l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+document.getElementById('path').innerHTML=pages.map((x,i)=>`<a class="card" href="${x.href}" style="--cc:${x.c}"><div class="pic"><span class="num">${i+1}</span>${pic[x.p]}</div><div class="body"><p class="q">${x.q}</p><h2>${x.t}</h2><p>${x.d}</p><ul class="chips">${x.k.map(k=>`<li>${k}</li>`).join('')}</ul><span class="go">Seite öffnen →</span></div></a>`).join(arrow);
+}
+</script>
+</body>
+</html>
