@@ -4,7 +4,7 @@ Einsatztyp: Lernmaterial EWR/Recht, Selbststudium Schüler:innen (gemischt Deskt
 Inhalt: Strafarten (Art. 34, 40, 106 StGB), Deliktskategorien (Art. 10, 103), Vollzug unbedingt/bedingt/teilbedingt (Art. 42–46, 105).
 Funktionen: Zwei-Schritte-Grafik (1 Gesetz → Kategorie, 2 Urteil → Vollzug, Matrix Strafe × Vollzugsform) mit Diebstahl-Beispiel – ersetzt die frühere gemeinsame Skala, die Kategorie und Vollzug fälschlich verknüpft zeigte; Vollzugs-Rechner, Übung «Strafdrohung zuordnen» und Quiz, beide mit sofortiger Rückmeldung und Begründung.
 Datenhaltung: keine (nur gewählte Variante in localStorage). Export: keiner.
-Design-Varianten (umschaltbar): A «Sachlich» = Frost-Töne, schlicht, eckig; B «Lebendig» = Aurora-Farben je Kategorie, runder, grössere Titel.
+Farbiger (Wunsch 3.12.): getönte Abschnitte, farbige Karten und Schritte; Standard jetzt B. Design-Varianten (umschaltbar): A «Sachlich» = Frost-Töne, schlicht, eckig; B «Lebendig» = Aurora-Farben je Kategorie, runder, grössere Titel.
 -->
 <html lang="de-CH">
 <head>
@@ -110,11 +110,27 @@ select{padding:8px;border:1px solid var(--line);border-radius:var(--r);backgroun
 .btn{min-height:44px;padding:8px 18px;border:1px solid var(--accent);background:none;border-radius:var(--r);cursor:pointer;color:var(--accent);font-weight:600}
 :focus-visible{outline:3px solid var(--nord13);outline-offset:2px}
 footer{font-size:14px;color:var(--muted)}
-@media(prefers-reduced-motion:no-preference){.blk{transition:background .3s}}
+/* Farbige Flächen */
+.tint{--t:var(--nord8);background:color-mix(in srgb,var(--t) 22%,var(--bg))}
+header.tint{--t:var(--nord8);background:linear-gradient(135deg,color-mix(in srgb,var(--nord8) 40%,var(--bg)),color-mix(in srgb,var(--nord15) 30%,var(--bg)))}
+.step{background:var(--bg)}
+.step.s1{border-top:8px solid var(--nord12)}.step.s2{border-top:8px solid var(--nord15)}
+.step.s1 .num{background:var(--nord12);color:var(--nord0)}.step.s2 .num{background:var(--nord15);color:var(--nord0)}
+.cat{background:color-mix(in srgb,var(--cc) 22%,var(--bg))}
+.card{background:color-mix(in srgb,var(--cc,var(--accent)) 18%,var(--bg))}
+.law{background:color-mix(in srgb,var(--nord10) 14%,var(--bg))}
+.merke{background:color-mix(in srgb,var(--nord15) 22%,var(--bg))}
+.ex{background:color-mix(in srgb,var(--nord13) 30%,var(--bg));border-color:var(--nord13)}
+.q{background:var(--bg);border-left:6px solid var(--qc,var(--nord9))}
+.q:nth-child(4n+2){--qc:var(--nord12)}.q:nth-child(4n+3){--qc:var(--nord14)}.q:nth-child(4n){--qc:var(--nord15)}
+.opts button.ok{background:color-mix(in srgb,var(--ok) 35%,var(--bg))}.opts button.no{background:color-mix(in srgb,var(--bad) 25%,var(--bg))}
+.res li.y{background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.btn{background:var(--nord10);color:var(--nord6);border-color:var(--nord10)}
+@media(prefers-reduced-motion:no-preference){.opts button{transition:background .2s}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
+<header class="band tint"><div class="wrap">
 <div class="top">
  <nav class="nav" aria-label="Abschnitte"><a href="#strafarten">Strafarten</a><a href="#kategorien">Kategorien</a><a href="#vollzug">Vollzug</a><a href="#rechner">Rechner</a><a href="#uebungen">Übungen</a></nav>
  <div class="seg" role="group" aria-label="Design-Variante"><button data-set="a">Sachlich</button><button data-set="b">Lebendig</button></div>
@@ -122,7 +138,7 @@ footer{font-size:14px;color:var(--muted)}
 <h1>Strafen im Schweizer StGB</h1>
 <p class="lead">Wie schwer ein Delikt ist, zeigt die Strafdrohung im Gesetz. Ob jemand die ausgesprochene Strafe tatsächlich verbüssen muss, entscheidet das Gericht beim Vollzug.</p>
 <div class="flow">
- <div class="step">
+ <div class="step s1">
   <div class="sh"><span class="num">1</span><div><h3>Gesetz: Welche Kategorie?</h3><p class="note">Massgebend ist die <strong>höchste angedrohte Strafe</strong> im Gesetzesartikel.</p></div></div>
   <div class="cats">
    <div class="cat" style="--cc:var(--c-ue)"><b>Übertretung</b><span>nur Busse angedroht</span><small>Art. 103</small></div>
@@ -132,7 +148,7 @@ footer{font-size:14px;color:var(--muted)}
   <div class="dir"><span>leichter</span><i></i><span>schwerer</span></div>
  </div>
  <div class="link">Das Gericht legt die <strong>konkrete Strafe</strong> fest. Die Kategorie entscheidet nicht über den Vollzug.</div>
- <div class="step">
+ <div class="step s2">
   <div class="sh"><span class="num">2</span><div><h3>Urteil: Wie wird vollzogen?</h3><p class="note">Massgebend sind die <strong>ausgesprochene Strafe</strong> und die Prognose. Gilt für Vergehen und Verbrechen gleich.</p></div></div>
   <table class="mx">
    <thead><tr><th>Ausgesprochene Strafe</th><th><span class="dot" style="background:var(--v-bed)"></span>bedingt</th><th><span class="dot" style="background:var(--v-teil)"></span>teilbedingt</th><th><span class="dot" style="background:var(--v-unb)"></span>unbedingt</th></tr></thead>
@@ -155,7 +171,7 @@ footer{font-size:14px;color:var(--muted)}
 </div>
 </div></header>
 
-<section class="band" id="strafarten"><div class="wrap">
+<section class="band tint" id="strafarten" style="--t:var(--nord13)"><div class="wrap">
 <h2>Drei Strafarten</h2>
 <div class="grid">
  <div class="card" style="--cc:var(--c-ue)"><span class="tag" style="background:var(--c-ue)">Art. 106 StGB</span><h3>Busse</h3><p class="big">bis Fr. 10'000</p>
@@ -168,7 +184,7 @@ footer{font-size:14px;color:var(--muted)}
 <div class="merke"><strong>Merke</strong>Gemeinnützige Arbeit ist seit 2018 keine eigene Strafe mehr, sondern eine Form, eine Strafe zu verbüssen (Vollzugsform, Art. 79a).</div>
 </div></section>
 
-<section class="band" id="kategorien" style="background:var(--surface)"><div class="wrap">
+<section class="band tint" id="kategorien" style="--t:var(--nord9)"><div class="wrap">
 <h2>Verbrechen, Vergehen, Übertretungen</h2>
 <div class="law"><cite>Art. 10 Abs. 2 und 3 StGB</cite><p>Verbrechen sind Taten, die mit Freiheitsstrafe von mehr als drei Jahren bedroht sind. Vergehen sind Taten, die mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bedroht sind.</p></div>
 <div class="law"><cite>Art. 103 StGB</cite><p>Übertretungen sind Taten, die mit Busse bedroht sind.</p></div>
@@ -191,7 +207,7 @@ footer{font-size:14px;color:var(--muted)}
 </ul>
 </div></section>
 
-<section class="band" id="vollzug"><div class="wrap">
+<section class="band tint" id="vollzug" style="--t:var(--nord15)"><div class="wrap">
 <h2>Unbedingt, bedingt, teilbedingt</h2>
 <p>Hat das Gericht die Strafe festgelegt, entscheidet es, ob sie vollzogen wird. Entscheidend ist die <strong>Prognose</strong>: Braucht es den Vollzug, damit die Person keine weiteren Verbrechen oder Vergehen begeht?</p>
 <div class="grid">
@@ -208,7 +224,7 @@ footer{font-size:14px;color:var(--muted)}
 <div class="law"><cite>Art. 44–46 StGB · Probezeit</cite><p>Das Gericht setzt eine Probezeit von 2 bis 5 Jahren. Bewährt sich die Person, wird die aufgeschobene Strafe nicht mehr vollzogen. Begeht sie in der Probezeit ein Verbrechen oder Vergehen und ist zu erwarten, dass sie weitere Taten begeht, widerruft das Gericht den Aufschub.</p></div>
 </div></section>
 
-<section class="band" id="rechner" style="background:var(--surface)"><div class="wrap">
+<section class="band tint" id="rechner" style="--t:var(--nord7)"><div class="wrap">
 <h2>Vollzugs-Rechner</h2>
 <div class="calc">
  <div>
@@ -225,7 +241,7 @@ footer{font-size:14px;color:var(--muted)}
 </div>
 </div></section>
 
-<section class="band" id="uebungen"><div class="wrap">
+<section class="band tint" id="uebungen" style="--t:var(--nord14)"><div class="wrap">
 <h2>Übung 1: Strafdrohung zuordnen</h2>
 <p>Lesen Sie die Strafdrohung und ordnen Sie das Delikt einer Kategorie zu.</p>
 <div id="ex1"></div>
@@ -242,7 +258,7 @@ footer{font-size:14px;color:var(--muted)}
 {
 const root=document.documentElement;
 const setV=v=>{root.dataset.v=v;document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v));try{localStorage.setItem('strafen-v',v)}catch(e){}};
-let v0='a';try{v0=localStorage.getItem('strafen-v')||'a'}catch(e){}
+let v0='b';try{v0=localStorage.getItem('strafen-v')||'b'}catch(e){}
 setV(v0);
 document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>setV(b.dataset.set)));
 
