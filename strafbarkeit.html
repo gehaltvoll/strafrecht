@@ -9,6 +9,7 @@
   Überarbeitung 03.12.2026: farbiger (dunkler Kopf, getönte Stufen-Inhalte, farbige Fall-Tabs und Schritt-Labels, getönter Fall-Prüfer/Fusszeile);
           Korrekturen Art. 18, rechtmässige Festnahme, Vertrauensgrundsatz (Art. 26 SVG), Hinweis Sorgfaltspflicht, Alter zur Tatzeit;
           kürzere Tab-Namen, Pfeiltasten nicht auf Tabs, Kontrast Weiter-Knopf
+  Überarbeitung 04.12.2026: Stufe 4 mit Abschnitt Offizial- und Antragsdelikt (Art. 30–33, Art. 123 Ziff. 2, Art. 55a)
   Funktionen: Stufen aufklappbar mit Gesetzesartikeln; vier Beispielfälle Schritt für Schritt (Vor/Zurück, Pfeiltasten),
               Status je Stufe im Schema; keine Datenhaltung; kein Export
   Design: Nord-Farbschema, Open Sans; gewählt: Variante B «Lebendig» – runde Karten, jede Stufe mit eigener
@@ -190,7 +191,7 @@ footer.band{background:color-mix(in srgb,var(--nord9) 18%,var(--bg));padding-top
       <button class="st c1" style="--i:0" data-go="tb"><span class="mark"></span><svg class="ico"><use href="#i1"/></svg><span class="n">Stufe 1</span><span class="t">Tatbestand</span><span class="q">Alle Merkmale eines Delikts erfüllt?</span></button>
       <button class="st c2" style="--i:1" data-go="rw"><span class="mark"></span><svg class="ico"><use href="#i2"/></svg><span class="n">Stufe 2</span><span class="t">Rechtswidrigkeit</span><span class="q">Kein Rechtfertigungsgrund?</span></button>
       <button class="st c3" style="--i:2" data-go="sch"><span class="mark"></span><svg class="ico"><use href="#i3"/></svg><span class="n">Stufe 3</span><span class="t">Schuld</span><span class="q">Persönlich vorwerfbar?</span></button>
-      <button class="st c4" style="--i:3" data-go="wv"><span class="mark"></span><svg class="ico"><use href="#i4"/></svg><span class="n">Stufe 4</span><span class="t">Weitere Voraus­setzungen</span><span class="q">Strafantrag, Verjährung?</span></button>
+      <button class="st c4" style="--i:3" data-go="wv"><span class="mark"></span><svg class="ico"><use href="#i4"/></svg><span class="n">Stufe 4</span><span class="t">Weitere Voraus­setzungen</span><span class="q">Antrags- oder Offizialdelikt? Verjährt?</span></button>
       <button class="st goal" style="--i:4" data-go="erg"><span class="mark"></span><svg class="ico"><use href="#i5"/></svg><span class="n">Ergebnis</span><span class="t">Strafbar</span><span class="q">Strafe nach Art. 47 StGB</span></button>
     </div>
   </div>
@@ -310,10 +311,27 @@ footer.band{background:color-mix(in srgb,var(--nord9) 18%,var(--bg));padding-top
       </details>
 
       <details class="stage c4" id="st-wv">
-        <summary><span class="num">4</span><span><h3>Weitere Voraussetzungen</h3><span class="sub">Verfolgbarkeit und Strafbefreiung</span></span><span class="chip"></span></summary>
+        <summary><span class="num">4</span><span><h3>Weitere Voraussetzungen</h3><span class="sub">Antrags- oder Offizialdelikt, Verjährung, Strafbefreiung</span></span><span class="chip"></span></summary>
         <div class="body">
-          <ul><li><b>Strafantrag</b> bei Antragsdelikten (Art. 30 f.): Die verletzte Person muss innert drei Monaten Antrag stellen, sonst wird nicht verfolgt (z. B. einfache Körperverletzung, Sachbeschädigung). Offizialdelikte werden von Amtes wegen verfolgt.</li>
-            <li><b>Verjährung</b> (Art. 97 ff.): Nach Ablauf der Frist wird nicht mehr verfolgt.</li>
+          <p>Auch wenn Tatbestand, Rechtswidrigkeit und Schuld erfüllt sind, wird nicht jede Tat automatisch verfolgt. Zuerst stellt sich die Frage: Offizialdelikt oder Antragsdelikt?</p>
+
+          <h4 class="rg">Offizialdelikt oder Antragsdelikt?</h4>
+          <div class="split">
+            <div><h4>Offizialdelikt</h4><p>Die Behörden verfolgen die Tat <b>von Amtes wegen</b>, sobald sie davon erfahren, auch gegen den Willen des Opfers. Anzeigen kann jede Person. Das ist der Normalfall.</p><p>Beispiele: Diebstahl (Art. 139), Raub (Art. 140), schwere Körperverletzung (Art. 122), Tötungsdelikte (Art. 111 ff.).</p></div>
+            <div><h4>Antragsdelikt</h4><p>Die Tat wird <b>nur auf Antrag</b> der verletzten Person verfolgt. Ohne Strafantrag gibt es kein Strafverfahren. Man erkennt Antragsdelikte an den Worten «auf Antrag» im Gesetzestext.</p><p>Beispiele: einfache Körperverletzung (Art. 123 Ziff. 1), Tätlichkeiten (Art. 126 Abs. 1), Sachbeschädigung (Art. 144 Abs. 1), Hausfriedensbruch (Art. 186), Ehrverletzungen (Art. 173 ff.), geringfügige Vermögensdelikte (Art. 172ter), fahrlässige einfache Körperverletzung (Art. 125 Abs. 1).</p></div>
+          </div>
+          <blockquote class="law"><p>Ist eine Tat nur auf Antrag strafbar, so kann jede Person, die durch sie verletzt worden ist, die Bestrafung des Täters beantragen.</p><cite>Art. 30 Abs. 1 StGB</cite></blockquote>
+
+          <h4>Regeln zum Strafantrag</h4>
+          <ul><li><b>Wer?</b> Jede verletzte Person. Ist sie handlungsunfähig, stellt ihr gesetzlicher Vertreter den Antrag; Minderjährige dürfen ihn selbst stellen, wenn sie urteilsfähig sind (Art. 30 Abs. 2 und 3).</li>
+            <li><b>Frist:</b> drei Monate ab dem Tag, an dem die verletzte Person den Täter kennt (Art. 31).</li>
+            <li><b>Unteilbar:</b> Ein Antrag gegen eine beteiligte Person gilt gegen alle Beteiligten (Art. 32).</li>
+            <li><b>Rückzug:</b> möglich, solange das Urteil der zweiten kantonalen Instanz nicht eröffnet ist. Wer den Antrag zurückzieht, kann ihn nicht nochmals stellen (Art. 33).</li></ul>
+          <p class="ex"><b>Achtung:</b> Dasselbe Delikt kann je nach Umständen Antrags- oder Offizialdelikt sein. Die einfache Körperverletzung wird zum Beispiel von Amtes wegen verfolgt, wenn der Täter eine Waffe oder einen gefährlichen Gegenstand verwendet, wenn das Opfer wehrlos ist oder wenn sie sich gegen den Ehegatten oder die Lebenspartnerin richtet (Art. 123 Ziff. 2). Bei solchen Taten in der Partnerschaft kann das Verfahren auf Ersuchen des Opfers sistiert werden (Art. 55a).</p>
+          <p class="merke"><b>Merke:</b> Antragsdelikte sind meist leichtere Taten, die vor allem die verletzte Person betreffen. Sie soll selbst entscheiden, ob sie ein Strafverfahren will. Siehe Fall 1 (Offizialdelikt) und Fall 4 (Antragsdelikt).</p>
+
+          <h4 class="rg">Weitere Voraussetzungen</h4>
+          <ul><li><b>Verjährung</b> (Art. 97 ff.): Nach Ablauf der Frist wird nicht mehr verfolgt.</li>
             <li><b>Strafbefreiung</b> (Art. 52–54): z. B. bei geringer Schuld oder Wiedergutmachung.</li></ul>
         </div>
       </details>
