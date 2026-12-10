@@ -9,6 +9,7 @@
     - Übung: in sechs Artikeln (144, 186, 123, 111, 125, 146) Textstellen mit drei Stiften markieren
       (objektiv / subjektiv / Rechtsfolge), Prüfen mit Rückmeldung je Stelle, Musterlösung einblendbar
     - keine Datenhaltung, kein Export
+  Überarbeitung 10.12.2026: Gesetzestexte feiner zerlegt, jedes Merkmal einzeln markiert (z. B. fremde | bewegliche | Sache), Füllwörter dazwischen unmarkiert; Markierungen mit Rand, damit benachbarte Merkmale getrennt erscheinen
   Gesetzestexte: auf fedlex.admin.ch geprüft am 10.12.2026 (Fassung nach Strafrahmenharmonisierung, in Kraft seit 1.7.2023)
   Fachliche Vereinfachungen: Fahrlässigkeit beim subjektiven Tatbestand (wie Seite «Strafbarkeit prüfen»);
     «Wer» und Abgrenzungsklauseln («in anderer Weise», «ohne dass ...») gelten in der Übung als optional markierbar
@@ -86,11 +87,11 @@ header .back{color:var(--nord8)}
 
 /* Markierungen im Gesetzestext */
 .lawtext{font-size:20px;line-height:2.1;margin:0}
-.seg{border:0;background:none;padding:2px 3px;margin:0 -1px;border-radius:6px;font:inherit;line-height:inherit;text-align:left;
+.seg{border:0;background:none;padding:2px 4px;margin:0 1px;border-radius:6px;font:inherit;line-height:inherit;text-align:left;
   box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .2s}
 .seg[data-m]::after{font-size:11px;font-weight:700;letter-spacing:.02em;vertical-align:super;margin-left:3px;padding:0 5px;border-radius:999px;background:var(--nord0);color:var(--nord6)}
-.seg[data-m=o]{background:var(--obj);color:var(--nord0)}.seg[data-m=o]::after{content:"obj."}
-.seg[data-m=s]{background:var(--subj);color:var(--nord0)}.seg[data-m=s]::after{content:"subj."}
+.seg[data-m=o]{background:var(--obj);color:var(--nord0);box-shadow:inset 0 0 0 1.5px var(--nord0)}.seg[data-m=o]::after{content:"obj."}
+.seg[data-m=s]{background:var(--subj);color:var(--nord0);box-shadow:inset 0 0 0 1.5px var(--nord0)}.seg[data-m=s]::after{content:"subj."}
 .seg[data-m=r]{background:var(--rf);color:light-dark(var(--nord3),var(--nord6))}.seg[data-m=r]::after{content:"RF"}
 .seg.dim{opacity:.4}
 .seg.tbline{text-decoration:underline 3px var(--tb);text-underline-offset:6px}
@@ -274,7 +275,7 @@ footer.band{font-size:14px;color:var(--muted);background:color-mix(in srgb,var(-
 <section class="band" style="padding-top:0" aria-labelledby="h-ex">
   <div class="wrap">
     <h2 id="h-ex" class="sec-h" style="--c:var(--nord8)">Jetzt Sie: Merkmale markieren</h2>
-    <p class="intro">Wählen Sie einen Artikel und einen Stift. Klicken Sie dann auf die Textstellen. Füllwörter lassen Sie unmarkiert. Mit «Prüfen» sehen Sie, was stimmt.</p>
+    <p class="intro">Wählen Sie einen Artikel und einen Stift. Klicken Sie dann auf die Textstellen. Markieren Sie jedes Merkmal einzeln; Füllwörter wie «einen» oder «oder» lassen Sie unmarkiert. Mit «Prüfen» sehen Sie, was stimmt.</p>
     <div class="ex">
       <div class="tabs" role="tablist" aria-label="Artikel zur Übung" id="exTabs"></div>
       <div class="pens" role="group" aria-label="Stift wählen">
@@ -315,7 +316,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 /* ---------- Vorführung Art. 139 ---------- */
-const demoSegs=['Wer','jemandem','eine fremde bewegliche Sache','zur Aneignung','wegnimmt,','um sich oder einen andern damit unrechtmässig zu bereichern,','wird mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft.'];
+const demoSegs=['Wer','jemandem','eine','fremde','bewegliche','Sache','zur Aneignung','wegnimmt,','um sich oder einen andern damit unrechtmässig zu bereichern,','wird mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft.'];
 const L=(t,d,u)=>({t,d,u});
 const steps=[
  {k:'Finden',l:'Schritt 1',h:'Den einschlägigen Artikel finden',m:{},
@@ -323,26 +324,27 @@ const steps=[
      <p>Beispiel: Jemand steckt im Laden Kopfhörer ein. Betroffen ist das <b>Vermögen</b>. Die Delikte dazu stehen im Besonderen Teil, Titel 2 «Strafbare Handlungen gegen das Vermögen» (Art. 137 ff.).</p>
      <p>Die Randüberschrift (Marginalie) «Diebstahl» hilft beim Suchen, ist aber selbst kein Merkmal. Lesen Sie den ganzen Artikel einmal langsam durch.</p>
      <p>Mehr zum Aufbau: <a href="aufbau-stgb.html">Aufbau des StGB</a>.</p>`,o:[],s:[]},
- {k:'Trennen',l:'Schritt 2',h:'Tatbestand und Rechtsfolge trennen',m:{6:'r',tb:[0,1,2,3,4,5]},
+ {k:'Trennen',l:'Schritt 2',h:'Tatbestand und Rechtsfolge trennen',m:{9:'r',tb:[0,1,2,3,4,5,6,7,8]},
   x:`<p>Fast jeder Strafartikel folgt dem Satzbau <b>«Wer …, wird … bestraft.»</b></p>
      <ul><li>Alles zwischen «Wer» und dem Komma vor «wird» ist der <b>Tatbestand</b> (unterstrichen).</li><li>Ab «wird» folgt die <b>Rechtsfolge</b>: die Strafdrohung. Sie ist kein Merkmal.</li></ul>
      <p>Art. 139 hat noch weitere Ziffern: Ziff. 3 beschreibt schwerere Fälle (z. B. gewerbsmässig), Ziff. 4 den Antrag bei Angehörigen. Für den Grundtatbestand zählt nur Ziff. 1.</p>`,o:[],s:[]},
- {k:'Objektiv',l:'Schritt 3',h:'Objektive Merkmale markieren',m:{6:'r',tb:[0,1,2,3,4,5],1:'o',2:'o',4:'o'},
+ {k:'Objektiv',l:'Schritt 3',h:'Objektive Merkmale markieren',m:{9:'r',tb:[0,1,2,3,4,5,6,7,8],1:'o',3:'o',4:'o',5:'o',7:'o'},
   x:`<p class="q">Was könnte eine Kamera filmen?</p>
-     <ul><li><b>eine fremde bewegliche Sache</b>: das Tatobjekt</li><li><b>wegnimmt</b>: die Tathandlung</li><li><b>jemandem</b>: Eine andere Person hat die Sache in ihrer Herrschaft (Gewahrsam).</li></ul>
+     <ul><li><b>Sache</b>, <b>bewegliche</b>, <b>fremde</b>: Das Tatobjekt besteht aus drei Merkmalen. Jedes wird einzeln markiert, denn jedes kann im Fall fehlen (ein Grundstück ist nicht beweglich, das eigene Velo nicht fremd).</li><li><b>wegnimmt</b>: die Tathandlung</li><li><b>jemandem</b>: Eine andere Person hat die Sache in ihrer Herrschaft (Gewahrsam).</li></ul>
+     <p>Füllwörter wie «eine» bleiben unmarkiert.</p>
      <p>«Wer» heisst: Täter kann jede Person sein (Allgemeindelikt). Das müssen Sie nicht eigens prüfen.</p>`,
-  o:[L('Tatobjekt: fremde bewegliche Sache'),L('Tathandlung: Wegnahme'),L('jemandem: eine andere Person hat Gewahrsam')],s:[]},
- {k:'Subjektiv',l:'Schritt 4',h:'Subjektive Merkmale markieren',m:{6:'r',tb:[0,1,2,3,4,5],1:'o',2:'o',4:'o',3:'s',5:'s'},
+  o:[L('Sache'),L('beweglich'),L('fremd'),L('Wegnahme'),L('jemandem','eine andere Person hat Gewahrsam')],s:[]},
+ {k:'Subjektiv',l:'Schritt 4',h:'Subjektive Merkmale markieren',m:{9:'r',tb:[0,1,2,3,4,5,6,7,8],1:'o',3:'o',4:'o',5:'o',7:'o',6:'s',8:'s'},
   x:`<p class="q">Was muss im Kopf des Täters vorgehen?</p>
      <ul><li><b>zur Aneignung</b>: Er will die Sache behalten oder wie ein Eigentümer darüber verfügen.</li><li><b>um sich oder einen andern … zu bereichern</b>: Er will einen Vermögensvorteil, auf den er kein Recht hat.</li></ul>
      <p>Achtung: Der <b>Vorsatz</b> steht nicht im Text. Weil Art. 139 nichts anderes bestimmt, ist nur vorsätzliches Handeln strafbar (Art. 12 Abs. 1). Er ist ein <b>ungeschriebenes</b> Merkmal.</p>`,
-  o:[L('Tatobjekt: fremde bewegliche Sache'),L('Tathandlung: Wegnahme'),L('jemandem: eine andere Person hat Gewahrsam')],
+  o:[L('Sache'),L('beweglich'),L('fremd'),L('Wegnahme'),L('jemandem','eine andere Person hat Gewahrsam')],
   s:[L('Vorsatz','Wissen und Willen bezüglich aller objektiven Merkmale',1),L('Aneignungsabsicht'),L('Bereicherungsabsicht')]},
- {k:'Zerlegen',l:'Schritt 5',h:'Zerlegen und in prüfbare Fragen fassen',m:{6:'r',tb:[0,1,2,3,4,5],1:'o',2:'o',4:'o',3:'s',5:'s'},
-  x:`<p>Ein Merkmal wie «fremde bewegliche Sache» enthält eigentlich drei Merkmale. Zerlegen Sie, bis jedes Merkmal mit Ja oder Nein beantwortet werden kann, und schreiben Sie kurz dazu, was es bedeutet.</p>
+ {k:'Zerlegen',l:'Schritt 5',h:'Zerlegen und in prüfbare Fragen fassen',m:{9:'r',tb:[0,1,2,3,4,5,6,7,8],1:'o',3:'o',4:'o',5:'o',7:'o',6:'s',8:'s'},
+  x:`<p>Prüfen Sie, ob jedes Merkmal mit Ja oder Nein beantwortet werden kann. Wenn nicht, zerlegen Sie weiter. Schreiben Sie dann kurz dazu, was jedes Merkmal bedeutet: So wird die «Wegnahme» zu «fremden Gewahrsam brechen und eigenen begründen».</p>
      <p>Die Liste rechts ist Ihr <b>Prüfraster</b>: Im Fall gehen Sie es von oben nach unten durch. Fehlt ein einziges Merkmal, ist der Tatbestand nicht erfüllt.</p>
      <p>Probieren Sie es gleich selbst aus: unten in der Übung.</p>`,
-  o:[L('Sache','körperlicher Gegenstand'),L('beweglich','kann vom Ort entfernt werden'),L('fremd','gehört (auch) jemand anderem'),L('Wegnahme','fremden Gewahrsam brechen und eigenen begründen')],
+  o:[L('Sache','körperlicher Gegenstand'),L('beweglich','kann vom Ort entfernt werden'),L('fremd','gehört (auch) jemand anderem'),L('Wegnahme','fremden Gewahrsam (jemandem) brechen und eigenen begründen')],
   s:[L('Vorsatz','bezüglich aller objektiven Merkmale',1),L('Aneignungsabsicht','die Sache wie ein Eigentümer haben wollen'),L('Bereicherungsabsicht','unrechtmässigen Vermögensvorteil wollen')]}
 ];
 let ds=0;
@@ -367,32 +369,32 @@ renderDemo();
 /* Segment: [Text, Soll, Erklärung]  Soll: o objektiv, s subjektiv, r Rechtsfolge/kein Merkmal, '' unmarkiert, x unmarkiert oder objektiv */
 const arts=[
  {id:'144',n:'Art. 144 Abs. 1',mg:'Sachbeschädigung',lvl:'leicht',c:'var(--nord14)',
-  segs:[['Wer','x','Täter: jede Person.'],['eine Sache,','o','Tatobjekt: Sache.'],['an der ein fremdes Eigentums‑, Gebrauchs- oder Nutzniessungsrecht besteht,','o','Die Sache muss (auch) einem anderen zustehen.'],['beschädigt, zerstört oder unbrauchbar macht,','o','Tathandlung, drei Varianten: eine genügt.'],['wird, auf Antrag,','r','Antragsdelikt: Prozessvoraussetzung, kein Merkmal.'],['mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
+  segs:[['Wer','x','Täter: jede Person.'],['eine',''],['Sache,','o','Tatobjekt.'],['an der ein',''],['fremdes Eigentums‑, Gebrauchs- oder Nutzniessungsrecht','o','Die Sache muss (auch) einem anderen zustehen.'],['besteht,',''],['beschädigt,','o','Tathandlung, Variante 1.'],['zerstört','o','Tathandlung, Variante 2.'],['oder',''],['unbrauchbar macht,','o','Tathandlung, Variante 3. Eine Variante genügt.'],['wird, auf Antrag,','r','Antragsdelikt: Prozessvoraussetzung, kein Merkmal.'],['mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
   o:[L('Sache'),L('fremdes Recht daran','Eigentum, Gebrauch oder Nutzniessung eines andern'),L('Tathandlung','beschädigen, zerstören oder unbrauchbar machen')],
   s:[L('Vorsatz','Art. 12 Abs. 1',1)],
   tip:'Kein subjektives Merkmal im Text? Dann ist es trotzdem der Vorsatz. Fahrlässige Sachbeschädigung ist nicht strafbar.'},
  {id:'186',n:'Art. 186',mg:'Hausfriedensbruch',lvl:'leicht',c:'var(--nord14)',
-  segs:[['Wer','x','Täter: jede Person.'],['gegen den Willen des Berechtigten','o','Ohne Einwilligung der berechtigten Person (z. B. Mieterin).'],['in ein Haus, in eine Wohnung, in einen abgeschlossenen Raum eines Hauses oder in einen unmittelbar zu einem Hause gehörenden umfriedeten Platz, Hof oder Garten oder in einen Werkplatz','o','Tatobjekt: geschützter Raum (Aufzählung).'],['unrechtmässig eindringt','o','Tathandlung, Variante 1: Eindringen.'],['oder, trotz der Aufforderung eines Berechtigten, sich zu entfernen, darin verweilt,','o','Tathandlung, Variante 2: trotz Aufforderung bleiben.'],['wird, auf Antrag, mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Antrag und Rechtsfolge: keine Merkmale.']],
+  segs:[['Wer','x','Täter: jede Person.'],['gegen den Willen des Berechtigten','o','Ohne Einwilligung der berechtigten Person (z. B. Mieterin).'],['in',''],['ein Haus, in eine Wohnung, in einen abgeschlossenen Raum eines Hauses oder in einen unmittelbar zu einem Hause gehörenden umfriedeten Platz, Hof oder Garten oder in einen Werkplatz','o','Tatobjekt: geschützter Raum (Aufzählung).'],['unrechtmässig','x','Verweist auf die fehlende Berechtigung. Muss nicht markiert werden.'],['eindringt','o','Tathandlung, Variante 1: Eindringen.'],['oder,',''],['trotz der Aufforderung eines Berechtigten, sich zu entfernen,','o','Variante 2 setzt eine Aufforderung zum Gehen voraus.'],['darin verweilt,','o','Tathandlung, Variante 2: Bleiben.'],['wird, auf Antrag,','r','Antragsdelikt.'],['mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
   o:[L('geschützter Raum','Haus, Wohnung, abgeschlossener Raum, umfriedeter Platz, Hof, Garten, Werkplatz'),L('gegen den Willen des Berechtigten'),L('Tathandlung','eindringen oder trotz Aufforderung verweilen')],
   s:[L('Vorsatz','Art. 12 Abs. 1',1)],
   tip:'Lange Aufzählungen fassen Sie in der Merkmalsliste unter einem Oberbegriff zusammen («geschützter Raum»).'},
  {id:'123',n:'Art. 123 Ziff. 1',mg:'Einfache Körperverletzung',lvl:'mittel',c:'var(--nord13)',
-  segs:[['Wer','x','Täter: jede Person.'],['vorsätzlich','s','Vorsatz, hier ausdrücklich genannt.'],['einen Menschen','o','Opfer: ein anderer Mensch.'],['in anderer Weise','x','Abgrenzung zur schweren Körperverletzung (Art. 122). Muss nicht markiert werden.'],['an Körper oder Gesundheit schädigt,','o','Taterfolg: Verletzung von Körper oder Gesundheit.'],['wird, auf Antrag, mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Antrag und Rechtsfolge.']],
+  segs:[['Wer','x','Täter: jede Person.'],['vorsätzlich','s','Vorsatz, hier ausdrücklich genannt.'],['einen',''],['Menschen','o','Opfer: ein anderer Mensch.'],['in anderer Weise','x','Abgrenzung zur schweren Körperverletzung (Art. 122). Muss nicht markiert werden.'],['an Körper oder Gesundheit','o','Was verletzt wird.'],['schädigt,','o','Taterfolg: Schädigung.'],['wird, auf Antrag,','r','Antragsdelikt.'],['mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
   o:[L('Opfer','ein anderer Mensch'),L('Taterfolg','Schädigung an Körper oder Gesundheit'),L('Kausalität','die Handlung hat den Erfolg verursacht',1)],
   s:[L('Vorsatz','Art. 12 Abs. 2')],
   tip:'Bei Erfolgsdelikten gehört die Kausalität als ungeschriebenes objektives Merkmal dazu.'},
  {id:'111',n:'Art. 111',mg:'Vorsätzliche Tötung',lvl:'mittel',c:'var(--nord13)',
-  segs:[['Wer','x','Täter: jede Person.'],['vorsätzlich','s','Vorsatz.'],['einen Menschen','o','Opfer: ein anderer lebender Mensch.'],['tötet,','o','Tathandlung und Taterfolg: Tod.'],['ohne dass eine der besondern Voraussetzungen der nachfolgenden Artikel zutrifft,','x','Abgrenzung zu Mord (Art. 112), Totschlag (Art. 113) usw. Kein eigenes Merkmal.'],['wird mit Freiheitsstrafe nicht unter fünf Jahren bestraft.','r','Rechtsfolge.']],
+  segs:[['Wer','x','Täter: jede Person.'],['vorsätzlich','s','Vorsatz.'],['einen',''],['Menschen','o','Opfer: ein anderer lebender Mensch.'],['tötet,','o','Tathandlung und Taterfolg: Tod.'],['ohne dass eine der besondern Voraussetzungen der nachfolgenden Artikel zutrifft,','x','Abgrenzung zu Mord (Art. 112), Totschlag (Art. 113) usw. Kein eigenes Merkmal.'],['wird mit Freiheitsstrafe nicht unter fünf Jahren bestraft.','r','Rechtsfolge.']],
   o:[L('Opfer','ein anderer Mensch'),L('Taterfolg','Tod'),L('Kausalität','die Handlung hat den Tod verursacht',1)],
   s:[L('Vorsatz','Art. 12 Abs. 2')],
   tip:'Ein «ohne dass …»-Satz verweist auf speziellere Artikel. Liegt einer davon vor, geht er vor.'},
  {id:'125',n:'Art. 125 Abs. 1',mg:'Fahrlässige Körperverletzung',lvl:'mittel',c:'var(--nord13)',
-  segs:[['Wer','x','Täter: jede Person.'],['fahrlässig','s','Fahrlässigkeit: ausdrücklich strafbar (Art. 12 Abs. 3).'],['einen Menschen','o','Opfer.'],['am Körper oder an der Gesundheit schädigt,','o','Taterfolg.'],['wird, auf Antrag,','r','Antragsdelikt (bei schwerer Schädigung von Amtes wegen, Abs. 2).'],['mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
+  segs:[['Wer','x','Täter: jede Person.'],['fahrlässig','s','Fahrlässigkeit: ausdrücklich strafbar (Art. 12 Abs. 3).'],['einen',''],['Menschen','o','Opfer.'],['am Körper oder an der Gesundheit','o','Was verletzt wird.'],['schädigt,','o','Taterfolg: Schädigung.'],['wird, auf Antrag,','r','Antragsdelikt (bei schwerer Schädigung von Amtes wegen, Abs. 2).'],['mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
   o:[L('Opfer','ein anderer Mensch'),L('Taterfolg','Schädigung an Körper oder Gesundheit'),L('Kausalität','',1)],
   s:[L('Fahrlässigkeit','Sorgfaltspflicht verletzt, Erfolg voraussehbar und vermeidbar')],
   tip:'Auf dieser Lernseitenreihe steht die Fahrlässigkeit beim subjektiven Tatbestand. Viele Lehrbücher prüfen die Sorgfaltspflichtverletzung schon im objektiven Tatbestand.'},
  {id:'146',n:'Art. 146 Abs. 1',mg:'Betrug',lvl:'anspruchsvoll',c:'var(--nord11)',
-  segs:[['Wer','x','Täter: jede Person.'],['in der Absicht, sich oder einen andern unrechtmässig zu bereichern,','s','Bereicherungsabsicht, steht hier am Anfang.'],['jemanden','o','Opfer der Täuschung.'],['durch Vorspiegelung oder Unterdrückung von Tatsachen','o','Täuschung: Falsches behaupten oder Wahres verschweigen.'],['arglistig','o','Stolperstein: Arglist ist objektiv (besonders raffinierte Täuschung).'],['irreführt oder ihn in einem Irrtum arglistig bestärkt','o','Irrtum beim Opfer.'],['und so den Irrenden zu einem Verhalten bestimmt,','o','Vermögensverfügung des Opfers.'],['wodurch dieser sich selbst oder einen andern am Vermögen schädigt,','o','Vermögensschaden.'],['wird mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
+  segs:[['Wer','x','Täter: jede Person.'],['in der Absicht, sich oder einen andern unrechtmässig zu bereichern,','s','Bereicherungsabsicht, steht hier am Anfang.'],['jemanden','o','Opfer der Täuschung.'],['durch',''],['Vorspiegelung oder Unterdrückung von Tatsachen','o','Täuschung: Falsches behaupten oder Wahres verschweigen.'],['arglistig','o','Stolperstein: Arglist ist objektiv (besonders raffinierte Täuschung).'],['irreführt','o','Irrtum beim Opfer, Variante 1.'],['oder ihn',''],['in einem Irrtum arglistig bestärkt','o','Irrtum beim Opfer, Variante 2.'],['und so',''],['den Irrenden zu einem Verhalten bestimmt,','o','Vermögensverfügung des Opfers.'],['wodurch dieser sich selbst oder einen andern',''],['am Vermögen schädigt,','o','Vermögensschaden.'],['wird mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
   o:[L('Täuschung','über Tatsachen'),L('Arglist'),L('Irrtum','beim Opfer'),L('Vermögensverfügung','das Opfer tut etwas mit seinem Vermögen'),L('Vermögensschaden'),L('Zusammenhang','«und so», «wodurch»: jedes Glied folgt aus dem vorherigen')],
   s:[L('Vorsatz','bezüglich aller objektiven Merkmale',1),L('Bereicherungsabsicht')],
   tip:'Lange Artikel zerlegen Sie am besten an den Verben: irreführt → bestimmt → schädigt. Das ergibt eine Kette, bei der jedes Glied erfüllt sein muss.'}
@@ -418,7 +420,7 @@ function renderEx(){
     const wrong=a.segs.map((s,i)=>[s,st.marks[i]]).filter(([s,m])=>!okSeg(s[1],m));
     const n=a.segs.length,k=n-wrong.length;
     r.className='result show '+(wrong.length?'mid':'good');
-    r.innerHTML=`<b>${wrong.length?`${k} von ${n} Textstellen richtig`:'✓ Alles richtig markiert!'}</b>`+(wrong.length?`<ul>${wrong.map(([s,m])=>`<li>«${esc(s[0].replace(/[,.]$/,''))}»: Sie haben ${m?'«'+lbl[m]+'»':'nichts'} gewählt, richtig wäre ${s[1]==='x'?'unmarkiert (oder objektiv)':'«'+lbl[s[1]]+'»'}. ${s[2]}</li>`).join('')}</ul>`:'<p style="margin:4px 0 0">Schauen Sie jetzt in der Musterlösung nach, welche ungeschriebenen Merkmale dazugehören.</p>');
+    r.innerHTML=`<b>${wrong.length?`${k} von ${n} Textstellen richtig`:'✓ Alles richtig markiert!'}</b>`+(wrong.length?`<ul>${wrong.map(([s,m])=>`<li>«${esc(s[0].replace(/[,.]$/,''))}»: Sie haben ${m?'«'+lbl[m]+'»':'nichts'} gewählt, richtig wäre ${s[1]==='x'?'unmarkiert (oder objektiv)':'«'+lbl[s[1]]+'»'}. ${s[2]||'Füllwort, kein eigenes Merkmal.'}</li>`).join('')}</ul>`:'<p style="margin:4px 0 0">Schauen Sie jetzt in der Musterlösung nach, welche ungeschriebenen Merkmale dazugehören.</p>');
   }else{r.className='result';r.innerHTML=''}
   const sb=$('#exSolBox');
   if(st.sol){
