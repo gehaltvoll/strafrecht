@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<!-- Entscheidungen:
+  Einsatztyp: Lernmaterial EWR/Recht · Zielgruppe: Schüler:innen · Gerät: gemischt · Sprache: Deutsch (CH, kein ß), Sie-Form
+  Thema: Tatbestandsmerkmale aus einem StGB-Artikel herausarbeiten (Stufe 1 des Prüfschemas, gehört vor «Strafbarkeit prüfen»)
+  Funktionen (gewählt 10.12.2026: «Vorzeigen und selbst markieren»):
+    - Methode in fünf Schritten an Art. 139 Ziff. 1 vorgeführt (Vor/Zurück), Gesetzestext wird schrittweise markiert,
+      daneben wächst die Merkmalsliste (objektiv/subjektiv, ungeschriebene Merkmale gestrichelt)
+    - Signalwörter und Stolpersteine als Karten
+    - Übung: in sechs Artikeln (144, 186, 123, 111, 125, 146) Textstellen mit drei Stiften markieren
+      (objektiv / subjektiv / Rechtsfolge), Prüfen mit Rückmeldung je Stelle, Musterlösung einblendbar
+    - keine Datenhaltung, kein Export
+  Gesetzestexte: auf fedlex.admin.ch geprüft am 10.12.2026 (Fassung nach Strafrahmenharmonisierung, in Kraft seit 1.7.2023)
+  Fachliche Vereinfachungen: Fahrlässigkeit beim subjektiven Tatbestand (wie Seite «Strafbarkeit prüfen»);
+    «Wer» und Abgrenzungsklauseln («in anderer Weise», «ohne dass ...») gelten in der Übung als optional markierbar
+  Design: Nord-Farbschema, Open Sans; nur Variante «Lebendig» (wie die übrigen Seiten der Reihe, daher keine zweite Variante):
+    dunkler Kopf, runde Karten, Stufenfarbe Tatbestand nord12; Markierfarben objektiv nord8, subjektiv nord15, Rechtsfolge nord4/nord3,
+    Markierungen immer zusätzlich mit Kürzel (obj./subj./RF)
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatbestandsmerkmale herausarbeiten (StGB)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: freundlich-klar, Sie-Form, juristisch korrekt
+   IDEA: Der Gesetzesartikel als Satz, den man mit Leuchtstiften zerlegt
+   PICTURE: «Wer …, wird … bestraft.» – links die Merkmale, rechts die Rechtsfolge
+   COLOUR and TYPE: Nord; Tatbestand nord12, objektiv nord8, subjektiv nord15; Open Sans */
+:root{
+  --nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;--nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;
+  --nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;--nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+  color-scheme:light dark;
+  --bg:light-dark(var(--nord6),var(--nord0));--surface:light-dark(var(--nord5),var(--nord1));
+  --line:light-dark(var(--nord4),var(--nord2));--text:light-dark(var(--nord0),var(--nord6));
+  --muted:light-dark(var(--nord3),var(--nord4));--accent:light-dark(var(--nord10),var(--nord8));
+  --obj:var(--nord8);--subj:var(--nord15);--rf:light-dark(color-mix(in srgb,var(--nord3) 22%,var(--nord6)),var(--nord3));--tb:var(--nord12);
+  --ok:var(--nord14);--no:var(--nord11);
+  --font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:underline}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,54px);font-weight:700;hyphens:auto;overflow-wrap:break-word}
+h2{hyphens:auto}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;margin-bottom:10px}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:62ch;font-size:19px}
+.sec-h::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:middle;background:var(--c,var(--tb))}
+.intro{max-width:70ch;color:var(--muted);margin-bottom:22px}
+
+/* Kopf */
+header.band{background:var(--nord0);color:var(--nord6)}
+header .kick{display:inline-block;font-size:14px;font-weight:700;background:var(--tb);color:var(--nord0);padding:3px 14px;border-radius:999px;margin-bottom:14px}
+header .lead{color:var(--nord4);margin-top:14px}
+header .back{color:var(--nord8)}
+.formula{margin-top:30px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;max-width:900px}
+.formula>div{border-radius:var(--r);padding:16px 18px;color:var(--nord0)}
+.formula .f-tb{background:var(--tb)}
+.formula .f-rf{background:var(--nord4)}
+.formula b{display:block;font-size:22px;line-height:1.2}
+.formula span{font-size:15px}
+.formula .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.formula .pills i{font-style:normal;font-size:14px;font-weight:600;padding:2px 12px;border-radius:999px;background:var(--nord6)}
+.formula .pills i.o{background:var(--obj)}.formula .pills i.s{background:var(--subj)}
+@media(max-width:640px){.formula{grid-template-columns:1fr}}
+
+/* Grundbegriffe */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:color-mix(in srgb,var(--c) 14%,var(--surface));border-top:8px solid var(--c);border-radius:var(--r);padding:18px 20px}
+.card h3{font-size:21px;margin-bottom:6px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{padding-left:20px;margin:0 0 8px}.card li{margin-bottom:4px}
+.c-tb{--c:var(--nord12)}.c-o{--c:var(--nord8)}.c-s{--c:var(--nord15)}.c-rf{--c:var(--nord9)}.c-w{--c:var(--nord13)}.c-ok{--c:var(--nord14)}
+.law{margin:12px 0;padding:12px 16px;border:2px solid var(--nord10);border-radius:12px;background:var(--bg);font-size:16px}
+.law p{margin:0}.law cite{display:block;font-style:normal;font-weight:600;font-size:14px;margin-top:6px;color:var(--muted)}
+
+/* Markierungen im Gesetzestext */
+.lawtext{font-size:20px;line-height:2.1;margin:0}
+.seg{border:0;background:none;padding:2px 3px;margin:0 -1px;border-radius:6px;font:inherit;line-height:inherit;text-align:left;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .2s}
+.seg[data-m]::after{font-size:11px;font-weight:700;letter-spacing:.02em;vertical-align:super;margin-left:3px;padding:0 5px;border-radius:999px;background:var(--nord0);color:var(--nord6)}
+.seg[data-m=o]{background:var(--obj);color:var(--nord0)}.seg[data-m=o]::after{content:"obj."}
+.seg[data-m=s]{background:var(--subj);color:var(--nord0)}.seg[data-m=s]::after{content:"subj."}
+.seg[data-m=r]{background:var(--rf);color:light-dark(var(--nord3),var(--nord6))}.seg[data-m=r]::after{content:"RF"}
+.seg.dim{opacity:.4}
+.seg.tbline{text-decoration:underline 3px var(--tb);text-underline-offset:6px}
+
+/* Vorführung */
+.demo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--surface);border-radius:var(--r);padding:20px 22px}
+.panel.lawbox{background:color-mix(in srgb,var(--nord10) 10%,var(--surface));box-shadow:inset 0 0 0 2px var(--nord10)}
+.panel .src{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.panel .src .mg{background:var(--nord0);color:var(--nord6);padding:1px 10px;border-radius:999px;font-weight:600}
+.steps{display:flex;gap:6px;margin:18px 0 14px;padding:0;list-style:none;counter-reset:s}
+.steps li{flex:1}
+.steps button{width:100%;min-height:44px;border:0;border-radius:999px;background:color-mix(in srgb,var(--tb) 25%,var(--bg));cursor:pointer;font-weight:700;font-size:15px}
+.steps button[aria-current=step]{background:var(--tb);color:var(--nord0);box-shadow:0 0 0 2px var(--text)}
+.steps button.done{background:color-mix(in srgb,var(--tb) 55%,var(--bg))}
+.explain .lbl{display:inline-block;background:var(--tb);color:var(--nord0);font-size:14px;font-weight:600;padding:2px 12px;border-radius:999px;margin-bottom:6px}
+.explain h3{font-size:23px;margin-bottom:8px}
+.explain ul{padding-left:20px;margin:0 0 10px}.explain li{margin-bottom:4px}
+.q{border-left:6px solid var(--tb);padding:4px 0 4px 12px;font-weight:600;margin:10px 0}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav button{flex:1;min-height:46px;border-radius:12px;border:0;background:var(--bg);cursor:pointer;font-weight:600}
+.nav button.pri{background:light-dark(var(--nord3),var(--nord8));color:light-dark(var(--nord6),var(--nord0))}
+.nav button:disabled{opacity:.4;cursor:default}
+.list h3{margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col h4{margin:0 0 8px;font-size:15px;font-weight:700;padding:3px 12px;border-radius:999px;display:inline-block;color:var(--nord0)}
+.col.o h4{background:var(--obj)}.col.s h4{background:var(--subj)}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.col li{background:var(--bg);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.4;animation:pop .35s ease}
+.col li b{display:block;font-size:16px}
+.col li.unw{border:2px dashed var(--muted)}
+.col li.unw b::after{content:" · ungeschrieben";font-weight:400;font-size:13px;color:var(--muted)}
+.col .empty{font-size:14px;color:var(--muted);font-style:italic}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+@media(max-width:520px){.cols{grid-template-columns:1fr}.lawtext{font-size:18px}}
+
+/* Signalwörter */
+table.sig{width:100%;border-collapse:collapse;font-size:16px;background:var(--surface);border-radius:var(--r);overflow:hidden}
+.sig th,.sig td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+.sig th{font-weight:700;background:color-mix(in srgb,var(--tb) 30%,var(--surface))}
+.sig td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;color:var(--nord0);white-space:nowrap}
+.tag.o{background:var(--obj)}.tag.s{background:var(--subj)}.tag.r{background:var(--nord4)}.tag.x{background:var(--nord13)}
+.scroll{overflow-x:auto}
+@media(max-width:640px){
+  .sig thead{display:none}.sig tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.sig td{border:0;padding:2px 14px}
+  .sig td:first-child{white-space:normal}
+}
+
+/* Übung */
+.ex{background:color-mix(in srgb,var(--nord8) 14%,var(--surface));border-radius:var(--r);padding:20px 22px;box-shadow:0 0 0 3px var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs button{flex:1 1 120px;min-height:44px;border:0;border-radius:12px;background:color-mix(in srgb,var(--c) 28%,var(--bg));cursor:pointer;font-size:15px;line-height:1.25;padding:6px 10px}
+.tabs button small{display:block;font-size:12px;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--c);color:var(--nord0);box-shadow:0 0 0 2px var(--text);font-weight:600}
+.tabs button[aria-selected=true] small{color:var(--nord0)}
+.tabs button .st{font-size:12px;font-weight:700}
+.pens{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.pens .pl{font-size:14px;font-weight:600;color:var(--muted);margin-right:4px}
+.pen{min-height:44px;border:0;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center;background:var(--bg)}
+.pen i{width:16px;height:16px;border-radius:50%;display:inline-block;background:var(--pc);border:2px solid var(--nord0)}
+.pen[aria-pressed=true]{background:var(--pc);color:var(--nord0);box-shadow:0 0 0 2px var(--text)}
+.pen.o{--pc:var(--obj)}.pen.s{--pc:var(--subj)}.pen.r{--pc:var(--nord4)}.pen.e{--pc:var(--bg)}
+.ex .lawbox{background:var(--bg)}
+.ex .seg{cursor:pointer}
+.ex .seg:hover{box-shadow:inset 0 -3px 0 var(--accent)}
+.ex .seg.ok{outline:3px solid var(--ok);outline-offset:1px}
+.ex .seg.bad{outline:3px dashed var(--no);outline-offset:1px}
+.ex .seg.ok::before{content:"✓ ";font-weight:700}
+.ex .seg.bad::before{content:"✗ ";font-weight:700;color:var(--no)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions button{min-height:46px;border:0;border-radius:12px;padding:6px 18px;cursor:pointer;font-weight:600;background:var(--bg)}
+.actions .pri{background:light-dark(var(--nord3),var(--nord8));color:light-dark(var(--nord6),var(--nord0))}
+.result{margin-top:16px;border-radius:12px;padding:12px 16px;color:var(--nord0);display:none}
+.result.show{display:block}
+.result.good{background:color-mix(in srgb,var(--ok) 55%,var(--nord6))}
+.result.mid{background:color-mix(in srgb,var(--nord13) 60%,var(--nord6))}
+.result b{font-size:19px}
+.result ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.sol{margin-top:16px;display:none}
+.sol.show{display:block}
+.sol .cols{margin-top:8px}
+.sol .col li{animation:none}
+.sol .rfl{margin-top:12px;font-size:15px;background:var(--bg);border-radius:12px;padding:10px 14px}
+.tip{margin-top:12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--nord13) 32%,transparent);font-size:16px}
+.howto{font-size:15px;color:var(--muted);margin:0 0 12px}
+
+.next{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--nord0);color:var(--nord6);border-radius:var(--r);padding:20px 24px}
+.next a{color:var(--nord0);background:var(--nord8);text-decoration:none;font-weight:700;padding:10px 20px;border-radius:999px}
+.next a:hover{text-decoration:underline}
+footer.band{font-size:14px;color:var(--muted);background:color-mix(in srgb,var(--nord9) 18%,var(--bg));padding-top:24px}
+@media(prefers-reduced-motion:reduce){.seg{transition:none}.col li{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <span class="kick">Stufe 1 · Tatbestand</span>
+    <h1>Aus dem Gesetzesartikel die Tatbestandsmerkmale herausarbeiten</h1>
+    <p class="lead">Bevor Sie einen Fall prüfen können, müssen Sie wissen, <b>was</b> Sie prüfen. Die Antwort steht im Gesetz, aber versteckt in einem langen Satz. Hier lernen Sie, diesen Satz zu zerlegen.</p>
+    <div class="formula" aria-label="Aufbau eines Strafartikels">
+      <div class="f-tb"><b>«Wer …,</b><span>Tatbestand: Was muss jemand tun und wollen?</span>
+        <div class="pills"><i class="o">objektive Merkmale</i><i class="s">subjektive Merkmale</i></div></div>
+      <div class="f-rf"><b>wird … bestraft.»</b><span>Rechtsfolge: Welche Strafe droht?</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="h-basics">
+  <div class="wrap">
+    <h2 id="h-basics" class="sec-h">Worum geht es?</h2>
+    <p class="intro">Strafbar ist nur, was das Gesetz ausdrücklich beschreibt. Jedes Element dieser Beschreibung ist ein <b>Tatbestandsmerkmal</b>. Erst wenn <b>alle</b> Merkmale erfüllt sind, ist der Tatbestand erfüllt.</p>
+    <div class="cards">
+      <div class="card c-tb">
+        <h3>Keine Strafe ohne Gesetz</h3>
+        <blockquote class="law"><p>Eine Strafe oder Massnahme darf nur wegen einer Tat verhängt werden, die das Gesetz ausdrücklich unter Strafe stellt.</p><cite>Art. 1 StGB</cite></blockquote>
+        <p>Darum müssen Sie die Merkmale genau aus dem Wortlaut ableiten und dürfen keine dazuerfinden.</p>
+      </div>
+      <div class="card c-o">
+        <h3>Objektive Merkmale</h3>
+        <p>Was ist <b>äusserlich</b> passiert? Das könnte eine Kamera filmen.</p>
+        <ul><li>Täter (meist «Wer» = jede Person)</li><li>Tatobjekt oder Opfer (z. B. «fremde bewegliche Sache», «einen Menschen»)</li><li>Tathandlung (z. B. «wegnimmt», «beschädigt»)</li><li>bei Erfolgsdelikten: Taterfolg und Kausalität</li></ul>
+      </div>
+      <div class="card c-s">
+        <h3>Subjektive Merkmale</h3>
+        <p>Was ging im <b>Kopf</b> des Täters vor?</p>
+        <ul><li>Vorsatz oder Fahrlässigkeit</li><li>besondere Absichten, wo das Delikt sie verlangt (z. B. «um sich … unrechtmässig zu bereichern»)</li></ul>
+        <p>Der Vorsatz steht oft <b>nicht</b> im Artikel, ist aber trotzdem nötig (Art. 12 Abs. 1).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="h-demo">
+  <div class="wrap">
+    <h2 id="h-demo" class="sec-h">Die Methode in fünf Schritten</h2>
+    <p class="intro">Am Beispiel des Diebstahls. Gehen Sie die Schritte durch und beobachten Sie, wie sich der Gesetzestext und die Merkmalsliste füllen.</p>
+    <div class="demo">
+      <div>
+        <div class="panel lawbox">
+          <div class="src"><span>Art. 139 Ziff. 1 StGB</span><span class="mg">Diebstahl</span></div>
+          <p class="lawtext" id="demoText"></p>
+        </div>
+        <ol class="steps" id="demoSteps" aria-label="Schritte"></ol>
+        <div class="panel explain" id="demoExplain" aria-live="polite"></div>
+        <div class="nav"><button id="demoPrev">← Zurück</button><button id="demoNext" class="pri">Weiter →</button></div>
+      </div>
+      <div class="panel list">
+        <h3>Ihre Merkmalsliste</h3>
+        <div class="cols" id="demoList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="h-sig">
+  <div class="wrap">
+    <h2 id="h-sig" class="sec-h" style="--c:var(--nord13)">Signalwörter und Stolpersteine</h2>
+    <p class="intro">Diese Wörter verraten Ihnen, wohin eine Textstelle gehört.</p>
+    <div class="scroll"><table class="sig">
+      <thead><tr><th>Im Gesetz steht …</th><th>gehört zu</th><th>Erklärung</th></tr></thead>
+      <tbody>
+        <tr><td>«vorsätzlich», «wissentlich»</td><td><span class="tag s">subjektiv</span></td><td>Wissen und Willen (Art. 12 Abs. 2). Steht der Vorsatz nicht im Text, gilt er trotzdem: Ohne ausdrückliche Regel ist nur vorsätzliches Handeln strafbar (Art. 12 Abs. 1).</td></tr>
+        <tr><td>«fahrlässig»</td><td><span class="tag s">subjektiv</span></td><td>Nur strafbar, wenn das Gesetz es ausdrücklich sagt, z. B. Art. 117, Art. 125.</td></tr>
+        <tr><td>«in der Absicht …», «um … zu …», «zur …»</td><td><span class="tag s">subjektiv</span></td><td>Besondere Absichten. Sie müssen nur im Kopf vorhanden sein, nicht tatsächlich eintreten: Der Dieb muss sich nicht wirklich bereichern, er muss es nur wollen.</td></tr>
+        <tr><td>Verben wie «wegnimmt», «tötet», «beschädigt»</td><td><span class="tag o">objektiv</span></td><td>Tathandlung oder Taterfolg.</td></tr>
+        <tr><td>«arglistig»</td><td><span class="tag o">objektiv</span></td><td>Stolperstein: Klingt nach Absicht, beschreibt aber die Art der Täuschung beim Betrug (Art. 146). Das Bundesgericht prüft sie im objektiven Tatbestand.</td></tr>
+        <tr><td>«oder»</td><td><span class="tag x">Varianten</span></td><td>Mehrere Möglichkeiten: Es genügt, wenn <b>eine</b> davon erfüllt ist («beschädigt, zerstört oder unbrauchbar macht»).</td></tr>
+        <tr><td>«wird … bestraft», Strafrahmen</td><td><span class="tag r">Rechtsfolge</span></td><td>Kein Tatbestandsmerkmal. Wichtig erst bei der Strafzumessung.</td></tr>
+        <tr><td>«auf Antrag»</td><td><span class="tag r">kein Merkmal</span></td><td>Prozessvoraussetzung: Antragsdelikt. Das prüfen Sie erst in Stufe 4 («weitere Voraussetzungen»).</td></tr>
+        <tr><td>weitere Ziffern oder Absätze</td><td><span class="tag r">kein Grundtatbestand</span></td><td>Oft Qualifikationen (schwerere Fälle, z. B. Art. 139 Ziff. 3) oder Privilegierungen. Prüfen Sie zuerst den Grundtatbestand.</td></tr>
+        <tr><td>Kausalität</td><td><span class="tag o">objektiv</span> <span class="tag x">ungeschrieben</span></td><td>Bei Erfolgsdelikten (Tötung, Körperverletzung) muss die Handlung den Erfolg verursacht haben, auch wenn das nicht im Artikel steht.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="h-ex">
+  <div class="wrap">
+    <h2 id="h-ex" class="sec-h" style="--c:var(--nord8)">Jetzt Sie: Merkmale markieren</h2>
+    <p class="intro">Wählen Sie einen Artikel und einen Stift. Klicken Sie dann auf die Textstellen. Füllwörter lassen Sie unmarkiert. Mit «Prüfen» sehen Sie, was stimmt.</p>
+    <div class="ex">
+      <div class="tabs" role="tablist" aria-label="Artikel zur Übung" id="exTabs"></div>
+      <div class="pens" role="group" aria-label="Stift wählen">
+        <span class="pl">Stift:</span>
+        <button class="pen o" data-pen="o" aria-pressed="true"><i></i>objektiv</button>
+        <button class="pen s" data-pen="s" aria-pressed="false"><i></i>subjektiv</button>
+        <button class="pen r" data-pen="r" aria-pressed="false"><i></i>Rechtsfolge / kein Merkmal</button>
+        <button class="pen e" data-pen="" aria-pressed="false"><i></i>Radierer</button>
+      </div>
+      <div class="panel lawbox">
+        <div class="src" id="exSrc"></div>
+        <p class="lawtext" id="exText"></p>
+      </div>
+      <p class="howto" style="margin-top:10px">Tipp: Ein zweiter Klick mit demselben Stift hebt die Markierung wieder auf.</p>
+      <div class="actions">
+        <button class="pri" id="exCheck">Prüfen</button>
+        <button id="exSol">Musterlösung zeigen</button>
+        <button id="exReset">Zurücksetzen</button>
+      </div>
+      <div class="result" id="exResult" aria-live="polite"></div>
+      <div class="sol panel" id="exSolBox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="next"><p style="margin:0;max-width:60ch"><b>Und dann?</b> Mit Ihrer Merkmalsliste prüfen Sie im Fall Merkmal für Merkmal, ob es erfüllt ist (Subsumtion). Danach geht es weiter mit Rechtswidrigkeit und Schuld.</p><a href="strafbarkeit.html">Strafbarkeit prüfen →</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Gesetzestexte: Schweizerisches Strafgesetzbuch (SR 311.0), geprüft am 10.12.2026 auf <a href="https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de">fedlex.admin.ch</a>. · <a href="index.html">Zur Übersicht</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ---------- Vorführung Art. 139 ---------- */
+const demoSegs=['Wer','jemandem','eine fremde bewegliche Sache','zur Aneignung','wegnimmt,','um sich oder einen andern damit unrechtmässig zu bereichern,','wird mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft.'];
+const L=(t,d,u)=>({t,d,u});
+const steps=[
+ {k:'Finden',l:'Schritt 1',h:'Den einschlägigen Artikel finden',m:{},
+  x:`<p class="q">Was ist passiert, und welches Rechtsgut ist betroffen?</p>
+     <p>Beispiel: Jemand steckt im Laden Kopfhörer ein. Betroffen ist das <b>Vermögen</b>. Die Delikte dazu stehen im Besonderen Teil, Titel 2 «Strafbare Handlungen gegen das Vermögen» (Art. 137 ff.).</p>
+     <p>Die Randüberschrift (Marginalie) «Diebstahl» hilft beim Suchen, ist aber selbst kein Merkmal. Lesen Sie den ganzen Artikel einmal langsam durch.</p>
+     <p>Mehr zum Aufbau: <a href="aufbau-stgb.html">Aufbau des StGB</a>.</p>`,o:[],s:[]},
+ {k:'Trennen',l:'Schritt 2',h:'Tatbestand und Rechtsfolge trennen',m:{6:'r',tb:[0,1,2,3,4,5]},
+  x:`<p>Fast jeder Strafartikel folgt dem Satzbau <b>«Wer …, wird … bestraft.»</b></p>
+     <ul><li>Alles zwischen «Wer» und dem Komma vor «wird» ist der <b>Tatbestand</b> (unterstrichen).</li><li>Ab «wird» folgt die <b>Rechtsfolge</b>: die Strafdrohung. Sie ist kein Merkmal.</li></ul>
+     <p>Art. 139 hat noch weitere Ziffern: Ziff. 3 beschreibt schwerere Fälle (z. B. gewerbsmässig), Ziff. 4 den Antrag bei Angehörigen. Für den Grundtatbestand zählt nur Ziff. 1.</p>`,o:[],s:[]},
+ {k:'Objektiv',l:'Schritt 3',h:'Objektive Merkmale markieren',m:{6:'r',tb:[0,1,2,3,4,5],1:'o',2:'o',4:'o'},
+  x:`<p class="q">Was könnte eine Kamera filmen?</p>
+     <ul><li><b>eine fremde bewegliche Sache</b>: das Tatobjekt</li><li><b>wegnimmt</b>: die Tathandlung</li><li><b>jemandem</b>: Eine andere Person hat die Sache in ihrer Herrschaft (Gewahrsam).</li></ul>
+     <p>«Wer» heisst: Täter kann jede Person sein (Allgemeindelikt). Das müssen Sie nicht eigens prüfen.</p>`,
+  o:[L('Tatobjekt: fremde bewegliche Sache'),L('Tathandlung: Wegnahme'),L('jemandem: eine andere Person hat Gewahrsam')],s:[]},
+ {k:'Subjektiv',l:'Schritt 4',h:'Subjektive Merkmale markieren',m:{6:'r',tb:[0,1,2,3,4,5],1:'o',2:'o',4:'o',3:'s',5:'s'},
+  x:`<p class="q">Was muss im Kopf des Täters vorgehen?</p>
+     <ul><li><b>zur Aneignung</b>: Er will die Sache behalten oder wie ein Eigentümer darüber verfügen.</li><li><b>um sich oder einen andern … zu bereichern</b>: Er will einen Vermögensvorteil, auf den er kein Recht hat.</li></ul>
+     <p>Achtung: Der <b>Vorsatz</b> steht nicht im Text. Weil Art. 139 nichts anderes bestimmt, ist nur vorsätzliches Handeln strafbar (Art. 12 Abs. 1). Er ist ein <b>ungeschriebenes</b> Merkmal.</p>`,
+  o:[L('Tatobjekt: fremde bewegliche Sache'),L('Tathandlung: Wegnahme'),L('jemandem: eine andere Person hat Gewahrsam')],
+  s:[L('Vorsatz','Wissen und Willen bezüglich aller objektiven Merkmale',1),L('Aneignungsabsicht'),L('Bereicherungsabsicht')]},
+ {k:'Zerlegen',l:'Schritt 5',h:'Zerlegen und in prüfbare Fragen fassen',m:{6:'r',tb:[0,1,2,3,4,5],1:'o',2:'o',4:'o',3:'s',5:'s'},
+  x:`<p>Ein Merkmal wie «fremde bewegliche Sache» enthält eigentlich drei Merkmale. Zerlegen Sie, bis jedes Merkmal mit Ja oder Nein beantwortet werden kann, und schreiben Sie kurz dazu, was es bedeutet.</p>
+     <p>Die Liste rechts ist Ihr <b>Prüfraster</b>: Im Fall gehen Sie es von oben nach unten durch. Fehlt ein einziges Merkmal, ist der Tatbestand nicht erfüllt.</p>
+     <p>Probieren Sie es gleich selbst aus: unten in der Übung.</p>`,
+  o:[L('Sache','körperlicher Gegenstand'),L('beweglich','kann vom Ort entfernt werden'),L('fremd','gehört (auch) jemand anderem'),L('Wegnahme','fremden Gewahrsam brechen und eigenen begründen')],
+  s:[L('Vorsatz','bezüglich aller objektiven Merkmale',1),L('Aneignungsabsicht','die Sache wie ein Eigentümer haben wollen'),L('Bereicherungsabsicht','unrechtmässigen Vermögensvorteil wollen')]}
+];
+let ds=0;
+const stepsEl=$('#demoSteps');
+stepsEl.innerHTML=steps.map((s,i)=>`<li><button data-i="${i}" aria-label="${s.l}: ${s.k}">${i+1}</button></li>`).join('');
+stepsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{ds=+b.dataset.i;renderDemo()});
+const li=x=>`<li class="${x.u?'unw':''}"><b>${x.t}</b>${x.d?x.d:''}</li>`;
+const col=(c,h,a)=>`<div class="col ${c}"><h4>${h}</h4>${a.length?`<ul>${a.map(li).join('')}</ul>`:'<p class="empty">noch leer</p>'}</div>`;
+function renderDemo(){
+  const s=steps[ds];
+  $('#demoText').innerHTML=demoSegs.map((t,i)=>{const m=s.m[i];const tb=s.m.tb&&s.m.tb.includes(i)&&!m;return `<span class="seg${tb?' tbline':''}"${m?` data-m="${m}"`:''}>${esc(t)}</span>`}).join(' ');
+  $('#demoExplain').innerHTML=`<span class="lbl">${s.l}</span><h3>${s.h}</h3>${s.x}`;
+  $('#demoList').innerHTML=col('o','objektiv',s.o)+col('s','subjektiv',s.s);
+  stepsEl.querySelectorAll('button').forEach((b,i)=>{if(i===ds)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.classList.toggle('done',i<ds)});
+  $('#demoPrev').disabled=ds===0;$('#demoNext').disabled=ds===steps.length-1;
+}
+$('#demoPrev').onclick=()=>{if(ds>0){ds--;renderDemo()}};
+$('#demoNext').onclick=()=>{if(ds<steps.length-1){ds++;renderDemo()}};
+renderDemo();
+
+/* ---------- Übung ---------- */
+/* Segment: [Text, Soll, Erklärung]  Soll: o objektiv, s subjektiv, r Rechtsfolge/kein Merkmal, '' unmarkiert, x unmarkiert oder objektiv */
+const arts=[
+ {id:'144',n:'Art. 144 Abs. 1',mg:'Sachbeschädigung',lvl:'leicht',c:'var(--nord14)',
+  segs:[['Wer','x','Täter: jede Person.'],['eine Sache,','o','Tatobjekt: Sache.'],['an der ein fremdes Eigentums‑, Gebrauchs- oder Nutzniessungsrecht besteht,','o','Die Sache muss (auch) einem anderen zustehen.'],['beschädigt, zerstört oder unbrauchbar macht,','o','Tathandlung, drei Varianten: eine genügt.'],['wird, auf Antrag,','r','Antragsdelikt: Prozessvoraussetzung, kein Merkmal.'],['mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
+  o:[L('Sache'),L('fremdes Recht daran','Eigentum, Gebrauch oder Nutzniessung eines andern'),L('Tathandlung','beschädigen, zerstören oder unbrauchbar machen')],
+  s:[L('Vorsatz','Art. 12 Abs. 1',1)],
+  tip:'Kein subjektives Merkmal im Text? Dann ist es trotzdem der Vorsatz. Fahrlässige Sachbeschädigung ist nicht strafbar.'},
+ {id:'186',n:'Art. 186',mg:'Hausfriedensbruch',lvl:'leicht',c:'var(--nord14)',
+  segs:[['Wer','x','Täter: jede Person.'],['gegen den Willen des Berechtigten','o','Ohne Einwilligung der berechtigten Person (z. B. Mieterin).'],['in ein Haus, in eine Wohnung, in einen abgeschlossenen Raum eines Hauses oder in einen unmittelbar zu einem Hause gehörenden umfriedeten Platz, Hof oder Garten oder in einen Werkplatz','o','Tatobjekt: geschützter Raum (Aufzählung).'],['unrechtmässig eindringt','o','Tathandlung, Variante 1: Eindringen.'],['oder, trotz der Aufforderung eines Berechtigten, sich zu entfernen, darin verweilt,','o','Tathandlung, Variante 2: trotz Aufforderung bleiben.'],['wird, auf Antrag, mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Antrag und Rechtsfolge: keine Merkmale.']],
+  o:[L('geschützter Raum','Haus, Wohnung, abgeschlossener Raum, umfriedeter Platz, Hof, Garten, Werkplatz'),L('gegen den Willen des Berechtigten'),L('Tathandlung','eindringen oder trotz Aufforderung verweilen')],
+  s:[L('Vorsatz','Art. 12 Abs. 1',1)],
+  tip:'Lange Aufzählungen fassen Sie in der Merkmalsliste unter einem Oberbegriff zusammen («geschützter Raum»).'},
+ {id:'123',n:'Art. 123 Ziff. 1',mg:'Einfache Körperverletzung',lvl:'mittel',c:'var(--nord13)',
+  segs:[['Wer','x','Täter: jede Person.'],['vorsätzlich','s','Vorsatz, hier ausdrücklich genannt.'],['einen Menschen','o','Opfer: ein anderer Mensch.'],['in anderer Weise','x','Abgrenzung zur schweren Körperverletzung (Art. 122). Muss nicht markiert werden.'],['an Körper oder Gesundheit schädigt,','o','Taterfolg: Verletzung von Körper oder Gesundheit.'],['wird, auf Antrag, mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Antrag und Rechtsfolge.']],
+  o:[L('Opfer','ein anderer Mensch'),L('Taterfolg','Schädigung an Körper oder Gesundheit'),L('Kausalität','die Handlung hat den Erfolg verursacht',1)],
+  s:[L('Vorsatz','Art. 12 Abs. 2')],
+  tip:'Bei Erfolgsdelikten gehört die Kausalität als ungeschriebenes objektives Merkmal dazu.'},
+ {id:'111',n:'Art. 111',mg:'Vorsätzliche Tötung',lvl:'mittel',c:'var(--nord13)',
+  segs:[['Wer','x','Täter: jede Person.'],['vorsätzlich','s','Vorsatz.'],['einen Menschen','o','Opfer: ein anderer lebender Mensch.'],['tötet,','o','Tathandlung und Taterfolg: Tod.'],['ohne dass eine der besondern Voraussetzungen der nachfolgenden Artikel zutrifft,','x','Abgrenzung zu Mord (Art. 112), Totschlag (Art. 113) usw. Kein eigenes Merkmal.'],['wird mit Freiheitsstrafe nicht unter fünf Jahren bestraft.','r','Rechtsfolge.']],
+  o:[L('Opfer','ein anderer Mensch'),L('Taterfolg','Tod'),L('Kausalität','die Handlung hat den Tod verursacht',1)],
+  s:[L('Vorsatz','Art. 12 Abs. 2')],
+  tip:'Ein «ohne dass …»-Satz verweist auf speziellere Artikel. Liegt einer davon vor, geht er vor.'},
+ {id:'125',n:'Art. 125 Abs. 1',mg:'Fahrlässige Körperverletzung',lvl:'mittel',c:'var(--nord13)',
+  segs:[['Wer','x','Täter: jede Person.'],['fahrlässig','s','Fahrlässigkeit: ausdrücklich strafbar (Art. 12 Abs. 3).'],['einen Menschen','o','Opfer.'],['am Körper oder an der Gesundheit schädigt,','o','Taterfolg.'],['wird, auf Antrag,','r','Antragsdelikt (bei schwerer Schädigung von Amtes wegen, Abs. 2).'],['mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
+  o:[L('Opfer','ein anderer Mensch'),L('Taterfolg','Schädigung an Körper oder Gesundheit'),L('Kausalität','',1)],
+  s:[L('Fahrlässigkeit','Sorgfaltspflicht verletzt, Erfolg voraussehbar und vermeidbar')],
+  tip:'Auf dieser Lernseitenreihe steht die Fahrlässigkeit beim subjektiven Tatbestand. Viele Lehrbücher prüfen die Sorgfaltspflichtverletzung schon im objektiven Tatbestand.'},
+ {id:'146',n:'Art. 146 Abs. 1',mg:'Betrug',lvl:'anspruchsvoll',c:'var(--nord11)',
+  segs:[['Wer','x','Täter: jede Person.'],['in der Absicht, sich oder einen andern unrechtmässig zu bereichern,','s','Bereicherungsabsicht, steht hier am Anfang.'],['jemanden','o','Opfer der Täuschung.'],['durch Vorspiegelung oder Unterdrückung von Tatsachen','o','Täuschung: Falsches behaupten oder Wahres verschweigen.'],['arglistig','o','Stolperstein: Arglist ist objektiv (besonders raffinierte Täuschung).'],['irreführt oder ihn in einem Irrtum arglistig bestärkt','o','Irrtum beim Opfer.'],['und so den Irrenden zu einem Verhalten bestimmt,','o','Vermögensverfügung des Opfers.'],['wodurch dieser sich selbst oder einen andern am Vermögen schädigt,','o','Vermögensschaden.'],['wird mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft.','r','Rechtsfolge.']],
+  o:[L('Täuschung','über Tatsachen'),L('Arglist'),L('Irrtum','beim Opfer'),L('Vermögensverfügung','das Opfer tut etwas mit seinem Vermögen'),L('Vermögensschaden'),L('Zusammenhang','«und so», «wodurch»: jedes Glied folgt aus dem vorherigen')],
+  s:[L('Vorsatz','bezüglich aller objektiven Merkmale',1),L('Bereicherungsabsicht')],
+  tip:'Lange Artikel zerlegen Sie am besten an den Verben: irreführt → bestimmt → schädigt. Das ergibt eine Kette, bei der jedes Glied erfüllt sein muss.'}
+];
+const lbl={o:'objektiv',s:'subjektiv',r:'Rechtsfolge / kein Merkmal','':'unmarkiert',x:'unmarkiert oder objektiv'};
+const state={};arts.forEach(a=>state[a.id]={marks:{},checked:false,sol:false,done:false});
+let cur=arts[0].id,pen='o';
+const tabs=$('#exTabs');
+tabs.innerHTML=arts.map(a=>`<button role="tab" data-id="${a.id}" style="--c:${a.c}" aria-selected="false">${a.mg}<small>${a.n} · ${a.lvl}<span class="st"></span></small></button>`).join('');
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.id;renderEx()});
+document.querySelectorAll('.pen').forEach(b=>b.onclick=()=>{pen=b.dataset.pen;document.querySelectorAll('.pen').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const okSeg=(want,got)=>want==='x'?(!got||got==='o'):(want||'')===(got||'');
+function renderEx(){
+  const a=arts.find(x=>x.id===cur),st=state[cur];
+  tabs.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.querySelector('.st').textContent=state[b.dataset.id].done?' · ✓':''});
+  $('#exSrc').innerHTML=`<span>${a.n} StGB</span><span class="mg">${a.mg}</span>`;
+  $('#exText').innerHTML=a.segs.map((s,i)=>{const m=st.marks[i];let cls='seg';if(st.checked)cls+=okSeg(s[1],m)?' ok':' bad';
+    return `<span role="button" tabindex="0" class="${cls}" data-i="${i}"${m?` data-m="${m}"`:''} aria-label="${esc(s[0])}${m?' – markiert: '+lbl[m]:''}">${esc(s[0])}</span>`}).join(' ');
+  $('#exText').querySelectorAll('.seg').forEach(b=>{const act=()=>{const i=b.dataset.i;if(!pen||st.marks[i]===pen)delete st.marks[i];else st.marks[i]=pen;st.checked=false;renderEx();$('#exText').querySelector(`[data-i="${i}"]`).focus()};
+    b.onclick=act;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}});
+  const r=$('#exResult');
+  if(st.checked){
+    const wrong=a.segs.map((s,i)=>[s,st.marks[i]]).filter(([s,m])=>!okSeg(s[1],m));
+    const n=a.segs.length,k=n-wrong.length;
+    r.className='result show '+(wrong.length?'mid':'good');
+    r.innerHTML=`<b>${wrong.length?`${k} von ${n} Textstellen richtig`:'✓ Alles richtig markiert!'}</b>`+(wrong.length?`<ul>${wrong.map(([s,m])=>`<li>«${esc(s[0].replace(/[,.]$/,''))}»: Sie haben ${m?'«'+lbl[m]+'»':'nichts'} gewählt, richtig wäre ${s[1]==='x'?'unmarkiert (oder objektiv)':'«'+lbl[s[1]]+'»'}. ${s[2]}</li>`).join('')}</ul>`:'<p style="margin:4px 0 0">Schauen Sie jetzt in der Musterlösung nach, welche ungeschriebenen Merkmale dazugehören.</p>');
+  }else{r.className='result';r.innerHTML=''}
+  const sb=$('#exSolBox');
+  if(st.sol){
+    sb.className='sol panel show';
+    sb.innerHTML=`<h3>Merkmalsliste ${a.n}</h3><div class="cols">${col('o','objektiv',a.o)+col('s','subjektiv',a.s)}</div>
+      <div class="rfl"><b>Nicht im Tatbestand:</b> ${a.segs.filter(s=>s[1]==='r').map(s=>'«'+esc(s[0].replace(/[,.]$/,''))+'»').join(', ')}</div>
+      <p class="tip"><b>Tipp:</b> ${a.tip}</p>`;
+  }else{sb.className='sol panel';sb.innerHTML=''}
+  $('#exSol').textContent=st.sol?'Musterlösung ausblenden':'Musterlösung zeigen';
+}
+$('#exCheck').onclick=()=>{const a=arts.find(x=>x.id===cur),st=state[cur];st.checked=true;st.done=a.segs.every((s,i)=>okSeg(s[1],st.marks[i]));renderEx()};
+$('#exSol').onclick=()=>{state[cur].sol=!state[cur].sol;renderEx()};
+$('#exReset').onclick=()=>{state[cur]={marks:{},checked:false,sol:false,done:false};renderEx()};
+renderEx();
+}
+</script>
+</body>
+</html>
