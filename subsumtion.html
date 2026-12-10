@@ -10,6 +10,7 @@
     - Übung 1 «Bausteine erkennen»: drei kurze Gutachten-Abschnitte, jeden Satz als Obersatz/Definition/Subsumtion/Ergebnis einordnen
     - Übung 2 «Fall subsumieren»: vier Fälle (Art. 144, 139, 123, 186), je Merkmal die passende Stelle im Sachverhalt markieren
       und «erfüllt / nicht erfüllt» wählen, Gesamtergebnis wählen, Prüfen mit Rückmeldung je Merkmal, Mustergutachten einblendbar;
+      Bewertung: Je Merkmal müssen alle nötigen Tatsachen markiert sein (z. B. Kausalität: Handlung und Erfolg), keine unpassenden;
       zwei Fälle mit negativem Ergebnis (Aneignungsabsicht fehlt, kein umfriedeter Platz); Merkmale nach einem fehlenden Merkmal
       gelten als «nicht mehr nötig»
     - Typische Fehler als Karten
@@ -445,18 +446,20 @@ $('#b1Reset').onclick=()=>{b1st[b1c]={a:{},checked:false};renderB1()};
 renderB1();
 
 /* ---------- Übung 2: Fall subsumieren ---------- */
-/* Zeile: n Merkmal, g o/s, d Definition, w Soll (j erfüllt, n nicht erfüllt, - nicht mehr nötig), k passende Stellen, o/s/e Mustergutachten, f Hinweis */
+/* Zeile: n Merkmal, g o/s, d Definition, w Soll (j erfüllt, n nicht erfüllt, - nicht mehr nötig), k nötige und erlaubte Stellen (K), o/s/e Mustergutachten, f Hinweis */
 const R=(n,g,d,w,k,o,s,e,f)=>({n,g,d,w,k,o,s,e,f});
+/* K(need, extra): need = Gruppen, aus jeder muss mindestens eine Stelle markiert sein; extra = zusätzlich erlaubte Stellen */
+const K=(need,extra=[])=>({need,all:need.flat().concat(extra)});
 const cases=[
  {id:'144',t:'Graffiti',art:'Art. 144 Abs. 1',mg:'Sachbeschädigung',lvl:'leicht',c:'var(--nord14)',
   law:'Wer eine Sache, an der ein fremdes Eigentums‑, Gebrauchs- oder Nutzniessungsrecht besteht, beschädigt, zerstört oder unbrauchbar macht, wird, auf Antrag, mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.',
   sv:['Jonas ärgert sich über die Niederlage seines Fussballclubs.','In der Nacht sprayt er','mit schwarzer Farbe einen grossen Schriftzug','an die frisch gestrichene Garagenwand','seines Nachbarn Herrn Keller.','Die Spraydose hat er extra dafür gekauft.','Herr Keller muss die Wand für 800 Franken neu streichen lassen.'],
   ober:'Jonas könnte sich der Sachbeschädigung nach Art. 144 Abs. 1 StGB strafbar gemacht haben, indem er die Garagenwand seines Nachbarn besprayte.',
   rows:[
-   R('Sache','o','körperlicher Gegenstand','j',[3],'Die Garagenwand müsste eine Sache sein.','Die Garagenwand ist ein körperlicher Gegenstand.','Sie ist also eine Sache.','Auch Gebäude und Wände sind Sachen. Bei der Sachbeschädigung muss die Sache nicht beweglich sein.'),
-   R('fremdes Recht daran','o','Die Sache gehört (auch) einer anderen Person, oder diese darf sie gebrauchen oder nutzen.','j',[4],'An der Wand müsste ein fremdes Recht bestehen.','Die Garage gehört dem Nachbarn Herrn Keller, nicht Jonas.','An der Wand besteht somit fremdes Eigentum.','Entscheidend ist, wem die Wand gehört: «seines Nachbarn Herrn Keller».'),
-   R('beschädigt','o','Substanz verletzt, Brauchbarkeit beeinträchtigt oder Aussehen so verändert, dass die Wiederherstellung nicht nur geringen Aufwand verlangt','j',[2,6],'Jonas müsste die Wand beschädigt haben.','Der grosse Schriftzug lässt sich nicht einfach abwischen: Herr Keller muss die Wand für 800 Franken neu streichen lassen.','Die Wand ist damit beschädigt.','Die Sprayerei verändert das Aussehen, und die Wiederherstellung kostet 800 Franken. Das genügt für eine Beschädigung.'),
-   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','j',[1,5],'Jonas müsste vorsätzlich gehandelt haben.','Er hat die Spraydose extra gekauft und die Wand gezielt in der Nacht besprayt.','Er handelte mit Wissen und Willen, also vorsätzlich.','Der Kauf der Spraydose und das gezielte Sprayen zeigen Wissen und Willen. Der Ärger über die Niederlage ist nur das Motiv; das Motiv ist kein Tatbestandsmerkmal.')],
+   R('Sache','o','körperlicher Gegenstand','j',K([[3]]),'Die Garagenwand müsste eine Sache sein.','Die Garagenwand ist ein körperlicher Gegenstand.','Sie ist also eine Sache.','Auch Gebäude und Wände sind Sachen. Bei der Sachbeschädigung muss die Sache nicht beweglich sein.'),
+   R('fremdes Recht daran','o','Die Sache gehört (auch) einer anderen Person, oder diese darf sie gebrauchen oder nutzen.','j',K([[4]]),'An der Wand müsste ein fremdes Recht bestehen.','Die Garage gehört dem Nachbarn Herrn Keller, nicht Jonas.','An der Wand besteht somit fremdes Eigentum.','Entscheidend ist, wem die Wand gehört: «seines Nachbarn Herrn Keller».'),
+   R('beschädigt','o','Substanz verletzt, Brauchbarkeit beeinträchtigt oder Aussehen so verändert, dass die Wiederherstellung nicht nur geringen Aufwand verlangt','j',K([[1,2],[6]]),'Jonas müsste die Wand beschädigt haben.','Der grosse Schriftzug lässt sich nicht einfach abwischen: Herr Keller muss die Wand für 800 Franken neu streichen lassen.','Die Wand ist damit beschädigt.','Die Sprayerei verändert das Aussehen, und die Wiederherstellung kostet 800 Franken. Das genügt für eine Beschädigung.'),
+   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','j',K([[1,5]]),'Jonas müsste vorsätzlich gehandelt haben.','Er hat die Spraydose extra gekauft und die Wand gezielt in der Nacht besprayt.','Er handelte mit Wissen und Willen, also vorsätzlich.','Der Kauf der Spraydose und das gezielte Sprayen zeigen Wissen und Willen. Der Ärger über die Niederlage ist nur das Motiv; das Motiv ist kein Tatbestandsmerkmal.')],
   erg:'Jonas hat den Tatbestand der Sachbeschädigung erfüllt.',
   tip:'Die Sachbeschädigung ist ein Antragsdelikt. Verfolgt wird Jonas nur, wenn Herr Keller einen Strafantrag stellt. Das prüfen Sie nicht im Tatbestand, sondern bei den weiteren Voraussetzungen.'},
  {id:'139',t:'Velo «ausgeliehen»',art:'Art. 139 Ziff. 1',mg:'Diebstahl',lvl:'mittel',c:'var(--nord13)',
@@ -464,13 +467,13 @@ const cases=[
   sv:['Luca verpasst nach dem Training den letzten Bus.','Vor dem Bahnhof steht ein unabgeschlossenes Velo.','Luca weiss, dass es Frau Meier aus seinem Quartier gehört.','Er fährt damit nach Hause.','Er will das Velo am nächsten Morgen zurückbringen','und stellt es tatsächlich früh am Morgen wieder an denselben Platz.'],
   ober:'Luca könnte sich des Diebstahls nach Art. 139 Ziff. 1 StGB strafbar gemacht haben, indem er mit dem Velo von Frau Meier nach Hause fuhr.',
   rows:[
-   R('Sache','o','körperlicher Gegenstand','j',[1],'Das Velo müsste eine Sache sein.','Ein Velo ist ein körperlicher Gegenstand.','Es ist also eine Sache.','Das Velo selbst: «ein unabgeschlossenes Velo».'),
-   R('beweglich','o','kann von seinem Ort weggebracht werden','j',[1,3],'Das Velo müsste beweglich sein.','Luca konnte damit nach Hause fahren.','Das Velo ist somit beweglich.','Dass Luca damit wegfährt, zeigt: Das Velo kann weggebracht werden.'),
-   R('fremd','o','gehört (auch) einer anderen Person als dem Täter','j',[2],'Das Velo müsste für Luca fremd sein.','Das Velo gehört Frau Meier.','Es ist für Luca also fremd.','Die Stelle «es gehört Frau Meier» zeigt das Eigentum einer anderen Person.'),
-   R('Wegnahme','o','Bruch fremden und Begründung neuen Gewahrsams','j',[1,3],'Luca müsste das Velo weggenommen haben.','Das Velo stand vor dem Bahnhof und war im Gewahrsam von Frau Meier, auch wenn sie nicht dabei war. Indem Luca damit nach Hause fuhr, brach er ihren Gewahrsam und begründete eigenen.','Er hat das Velo somit weggenommen.','Fremder Gewahrsam: Das Velo steht abgestellt vor dem Bahnhof. Neuer Gewahrsam: Luca fährt damit weg.'),
-   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','j',[2,3],'Luca müsste vorsätzlich gehandelt haben.','Luca wusste, dass das Velo Frau Meier gehört, und fuhr trotzdem damit weg.','Er handelte vorsätzlich.','«Luca weiss, dass es Frau Meier gehört» zeigt das Wissen, das Wegfahren den Willen.'),
-   R('Aneignungsabsicht','s','will die Sache dauerhaft wie ein Eigentümer für sich haben','n',[4],'Luca müsste mit Aneignungsabsicht gehandelt haben.','Luca wollte das Velo nur für eine Nacht benutzen und am nächsten Morgen zurückbringen. Er wollte es nicht dauerhaft für sich haben.','Er handelte ohne Aneignungsabsicht.','Hier liegt das Problem des Falls. Entscheidend ist, was Luca beim Wegfahren wollte: «Er will das Velo am nächsten Morgen zurückbringen». Dass er es tatsächlich zurückstellt, bestätigt das nur.'),
-   R('Bereicherungsabsicht','s','will einen Vermögensvorteil, auf den er keinen Anspruch hat','-',[],'','','','')],
+   R('Sache','o','körperlicher Gegenstand','j',K([[1]]),'Das Velo müsste eine Sache sein.','Ein Velo ist ein körperlicher Gegenstand.','Es ist also eine Sache.','Das Velo selbst: «ein unabgeschlossenes Velo».'),
+   R('beweglich','o','kann von seinem Ort weggebracht werden','j',K([[1,3]]),'Das Velo müsste beweglich sein.','Luca konnte damit nach Hause fahren.','Das Velo ist somit beweglich.','Dass Luca damit wegfährt, zeigt: Das Velo kann weggebracht werden.'),
+   R('fremd','o','gehört (auch) einer anderen Person als dem Täter','j',K([[2]]),'Das Velo müsste für Luca fremd sein.','Das Velo gehört Frau Meier.','Es ist für Luca also fremd.','Die Stelle «es gehört Frau Meier» zeigt das Eigentum einer anderen Person.'),
+   R('Wegnahme','o','Bruch fremden und Begründung neuen Gewahrsams','j',K([[1],[3]]),'Luca müsste das Velo weggenommen haben.','Das Velo stand vor dem Bahnhof und war im Gewahrsam von Frau Meier, auch wenn sie nicht dabei war. Indem Luca damit nach Hause fuhr, brach er ihren Gewahrsam und begründete eigenen.','Er hat das Velo somit weggenommen.','Fremder Gewahrsam: Das Velo steht abgestellt vor dem Bahnhof. Neuer Gewahrsam: Luca fährt damit weg.'),
+   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','j',K([[2]],[3]),'Luca müsste vorsätzlich gehandelt haben.','Luca wusste, dass das Velo Frau Meier gehört, und fuhr trotzdem damit weg.','Er handelte vorsätzlich.','«Luca weiss, dass es Frau Meier gehört» zeigt das Wissen, das Wegfahren den Willen.'),
+   R('Aneignungsabsicht','s','will die Sache dauerhaft wie ein Eigentümer für sich haben','n',K([[4]],[5]),'Luca müsste mit Aneignungsabsicht gehandelt haben.','Luca wollte das Velo nur für eine Nacht benutzen und am nächsten Morgen zurückbringen. Er wollte es nicht dauerhaft für sich haben.','Er handelte ohne Aneignungsabsicht.','Hier liegt das Problem des Falls. Entscheidend ist, was Luca beim Wegfahren wollte: «Er will das Velo am nächsten Morgen zurückbringen». Dass er es tatsächlich zurückstellt, bestätigt das nur.'),
+   R('Bereicherungsabsicht','s','will einen Vermögensvorteil, auf den er keinen Anspruch hat','-',K([]),'','','','')],
   erg:'Luca fehlt die Aneignungsabsicht. Er hat den Tatbestand des Diebstahls nicht erfüllt.',
   tip:'Wer eine fremde Sache nur kurz benutzen und dann zurückgeben will, begeht keinen Diebstahl. Ob Luca ein anderes Delikt begangen hat, wird hier nicht geprüft.'},
  {id:'123',t:'Faustschlag',art:'Art. 123 Ziff. 1',mg:'Einfache Körperverletzung',lvl:'mittel',c:'var(--nord13)',
@@ -478,10 +481,10 @@ const cases=[
   sv:['Nach einem Streit im Ausgang','schlägt Tim seinem Kollegen Nico','absichtlich','mit der Faust ins Gesicht.','Nico blutet stark aus der Nase.','Im Spital wird ein Nasenbeinbruch festgestellt und behandelt.'],
   ober:'Tim könnte sich der einfachen Körperverletzung nach Art. 123 Ziff. 1 StGB strafbar gemacht haben, indem er Nico mit der Faust ins Gesicht schlug.',
   rows:[
-   R('Mensch','o','ein anderer lebender Mensch','j',[1],'Nico müsste ein anderer Mensch sein.','Nico ist ein Kollege von Tim, also ein anderer lebender Mensch.','Das Merkmal ist erfüllt.','Das Opfer ist «sein Kollege Nico».'),
-   R('Schädigung an Körper oder Gesundheit','o','Verletzung des Körpers oder Beeinträchtigung der Gesundheit, z. B. Wunde, Knochenbruch','j',[4,5],'Nico müsste an Körper oder Gesundheit geschädigt sein.','Nico erlitt einen Nasenbeinbruch, der im Spital behandelt werden musste.','Er ist somit am Körper geschädigt.','Der Nasenbeinbruch ist eine Verletzung des Körpers. Ein Streit allein schädigt niemanden.'),
-   R('Kausalität','o','Die Handlung kann nicht weggedacht werden, ohne dass der Erfolg entfiele.','j',[3,5],'Der Faustschlag müsste die Verletzung verursacht haben.','Ohne den Faustschlag ins Gesicht wäre Nicos Nase nicht gebrochen.','Der Schlag war also kausal für die Verletzung.','Verbinden Sie die Handlung («mit der Faust ins Gesicht») mit dem Erfolg («Nasenbeinbruch»).'),
-   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','j',[2],'Tim müsste vorsätzlich gehandelt haben.','Tim schlug absichtlich zu.','Er handelte vorsätzlich.','Hier steht es ausdrücklich im Sachverhalt: «absichtlich».')],
+   R('Mensch','o','ein anderer lebender Mensch','j',K([[1]]),'Nico müsste ein anderer Mensch sein.','Nico ist ein Kollege von Tim, also ein anderer lebender Mensch.','Das Merkmal ist erfüllt.','Das Opfer ist «sein Kollege Nico».'),
+   R('Schädigung an Körper oder Gesundheit','o','Verletzung des Körpers oder Beeinträchtigung der Gesundheit, z. B. Wunde, Knochenbruch','j',K([[4,5]]),'Nico müsste an Körper oder Gesundheit geschädigt sein.','Nico erlitt einen Nasenbeinbruch, der im Spital behandelt werden musste.','Er ist somit am Körper geschädigt.','Der Nasenbeinbruch ist eine Verletzung des Körpers. Ein Streit allein schädigt niemanden.'),
+   R('Kausalität','o','Die Handlung kann nicht weggedacht werden, ohne dass der Erfolg entfiele.','j',K([[3],[4,5]]),'Der Faustschlag müsste die Verletzung verursacht haben.','Ohne den Faustschlag ins Gesicht wäre Nicos Nase nicht gebrochen.','Der Schlag war also kausal für die Verletzung.','Verbinden Sie die Handlung («mit der Faust ins Gesicht») mit dem Erfolg («Nasenbeinbruch»).'),
+   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','j',K([[2]]),'Tim müsste vorsätzlich gehandelt haben.','Tim schlug absichtlich zu.','Er handelte vorsätzlich.','Hier steht es ausdrücklich im Sachverhalt: «absichtlich».')],
   erg:'Tim hat den Tatbestand der einfachen Körperverletzung erfüllt.',
   tip:'Hätte Nico nach dem Schlag nur kurz Schmerzen gehabt, aber keine Verletzung, läge keine Körperverletzung vor, sondern eine Tätlichkeit (Art. 126). Genau an solchen Stellen lohnt sich eine sorgfältige Subsumtion.'},
  {id:'186',t:'Abkürzung',art:'Art. 186',mg:'Hausfriedensbruch',lvl:'anspruchsvoll',c:'var(--nord11)',
@@ -489,10 +492,10 @@ const cases=[
   sv:['Beim Joggen kürzt Anna den Weg ab','und läuft quer über eine Wiese,','die zu einem Bauernhof gehört.','Die Wiese ist weder eingezäunt noch durch eine Hecke oder Mauer abgegrenzt.','Der Bauer sieht Anna und ärgert sich.'],
   ober:'Anna könnte sich des Hausfriedensbruchs nach Art. 186 StGB strafbar gemacht haben, indem sie über die Wiese des Bauernhofs lief.',
   rows:[
-   R('geschützter Raum','o','Haus, Wohnung, abgeschlossener Raum, Werkplatz oder ein umfriedeter (durch Zaun, Hecke oder Mauer abgegrenzter) Platz, Hof oder Garten, der unmittelbar zu einem Haus gehört','n',[1,3],'Die Wiese müsste ein geschützter Raum sein.','Die Wiese ist kein Gebäude. Sie gehört zwar zum Bauernhof, ist aber weder eingezäunt noch durch eine Hecke oder Mauer abgegrenzt, also nicht umfriedet.','Die Wiese ist kein geschützter Raum.','Hier liegt das Problem: «weder eingezäunt noch durch eine Hecke oder Mauer abgegrenzt». Dass die Wiese zum Bauernhof gehört, genügt nicht.'),
-   R('gegen den Willen des Berechtigten','o','ohne Einwilligung der berechtigten Person','-',[],'','','',''),
-   R('eindringen oder verweilen','o','gegen den Willen hineingehen oder trotz Aufforderung bleiben','-',[],'','','',''),
-   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','-',[],'','','','')],
+   R('geschützter Raum','o','Haus, Wohnung, abgeschlossener Raum, Werkplatz oder ein umfriedeter (durch Zaun, Hecke oder Mauer abgegrenzter) Platz, Hof oder Garten, der unmittelbar zu einem Haus gehört','n',K([[3]],[1,2]),'Die Wiese müsste ein geschützter Raum sein.','Die Wiese ist kein Gebäude. Sie gehört zwar zum Bauernhof, ist aber weder eingezäunt noch durch eine Hecke oder Mauer abgegrenzt, also nicht umfriedet.','Die Wiese ist kein geschützter Raum.','Hier liegt das Problem: «weder eingezäunt noch durch eine Hecke oder Mauer abgegrenzt». Dass die Wiese zum Bauernhof gehört, genügt nicht.'),
+   R('gegen den Willen des Berechtigten','o','ohne Einwilligung der berechtigten Person','-',K([]),'','','',''),
+   R('eindringen oder verweilen','o','gegen den Willen hineingehen oder trotz Aufforderung bleiben','-',K([]),'','','',''),
+   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','-',K([]),'','','','')],
   erg:'Die Wiese ist kein geschützter Raum. Anna hat den Tatbestand des Hausfriedensbruchs nicht erfüllt.',
   tip:'Fehlt schon das erste Merkmal, prüfen Sie die übrigen nicht mehr. Dass sich der Bauer ärgert, spielt darum keine Rolle.'}
 ];
@@ -504,8 +507,8 @@ tabs.innerHTML=cases.map(c=>`<button role="tab" data-id="${c.id}" style="--c:${c
 tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{cc=b.dataset.id;renderEx()});
 function rowOk(r,st,i){
   if(r.w==='-')return{ok:true,skip:true};
-  const m=[...st.m[i]],mOk=m.length>0&&m.every(x=>r.k.includes(x)),vOk=st.v[i]===r.w;
-  return{ok:mOk&&vOk,mOk,vOk,m};
+  const m=[...st.m[i]],inOk=m.every(x=>r.k.all.includes(x)),full=r.k.need.every(g=>g.some(x=>m.includes(x))),mOk=m.length>0&&inOk&&full,vOk=st.v[i]===r.w;
+  return{ok:mOk&&vOk,mOk,inOk,full,vOk,m};
 }
 function renderEx(){
   const c=cases.find(x=>x.id===cc),st=S[cc];
@@ -523,7 +526,7 @@ function renderEx(){
       if(q.skip)fb=c.rows.some((x,j)=>j<i&&x.w==='n'&&st.v[j]==='n')?`<div class="fb skip">– Nicht mehr nötig: Ein früheres Merkmal ist nicht erfüllt.</div>`:(!st.m[i].size&&!st.v[i]?`<div class="fb skip">Noch nicht bearbeitet.</div>`:'');
       else if(!q.m.length&&!st.v[i])fb=`<div class="fb skip">Noch nicht bearbeitet.</div>`;
       else if(q.ok)fb=`<div class="fb ok">✓ richtig. ${esc(r.f)}</div>`;
-      else{const p=[];if(!q.m.length)p.push('Markieren Sie mindestens eine Stelle im Sachverhalt.');else if(!q.mOk)p.push('Mindestens eine markierte Stelle passt nicht zu diesem Merkmal.');
+      else{const p=[];if(!q.m.length)p.push('Markieren Sie mindestens eine Stelle im Sachverhalt.');else{if(!q.inOk)p.push('Mindestens eine markierte Stelle passt nicht zu diesem Merkmal.');if(!q.full)p.push('Es fehlt noch eine Tatsache, die Sie für dieses Merkmal brauchen.')}
         if(!q.vOk)p.push(st.v[i]?`Das Merkmal ist ${r.w==='j'?'erfüllt':'nicht erfüllt'}.`:'Entscheiden Sie: erfüllt oder nicht erfüllt?');
         fb=`<div class="fb bad">✗ ${p.join(' ')} <br>${esc(r.f)}</div>`}}
     return `<li class="row g-${r.g}${st.act===i?' active':''}"><div class="hd"><span class="badge">${i+1}</span><div><b>${esc(r.n)}</b><small>${esc(r.d)}</small></div></div>
