@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<!-- Entscheidungen:
+  Einsatztyp: Lernmaterial EWR/Recht · Zielgruppe: Schüler:innen (Gymnasium) · Gerät: gemischt · Sprache: Deutsch (CH, kein ß), Sie-Form
+  Thema: Subsumtion im Gutachtenstil (Obersatz, Definition, Subsumtion, Ergebnis); in der Reihe nach «Tatbestandsmerkmale herausarbeiten»
+    und vor «Strafbarkeit prüfen»; beschränkt auf den Tatbestand (Rechtswidrigkeit und Schuld folgen auf der Seite «Strafbarkeit prüfen»)
+  Funktionen («Vorzeigen und selbst üben», wie bei der Seite Tatbestandsmerkmale):
+    - Grundbegriffe als Karten: Subsumtion, vier Bausteine mit Formulierungshilfen, Gutachtenstil gegen Urteilsstil
+    - Vorführung an einem Diebstahl (Art. 139 Ziff. 1) in neun Schritten (Vor/Zurück): jedes Tatbestandsmerkmal einzeln
+      geprüft, passende Stellen im Sachverhalt werden markiert, das Gutachten wächst mit, Prüfraster mit Status
+    - Übung 1 «Bausteine erkennen»: drei kurze Gutachten-Abschnitte, jeden Satz als Obersatz/Definition/Subsumtion/Ergebnis einordnen
+    - Übung 2 «Fall subsumieren»: vier Fälle (Art. 144, 139, 123, 186), je Merkmal die passende Stelle im Sachverhalt markieren
+      und «erfüllt / nicht erfüllt» wählen, Gesamtergebnis wählen, Prüfen mit Rückmeldung je Merkmal, Mustergutachten einblendbar;
+      Bewertung: Je Merkmal müssen alle nötigen Tatsachen markiert sein (z. B. Kausalität: Handlung und Erfolg), keine unpassenden;
+      zwei Fälle mit negativem Ergebnis (Aneignungsabsicht fehlt, kein umfriedeter Platz); Merkmale nach einem fehlenden Merkmal
+      gelten als «nicht mehr nötig»
+    - Typische Fehler als Karten
+    - keine Datenhaltung, kein Export
+  Gesetzestexte: Wortlaut wie auf der Seite «Tatbestandsmerkmale» (dort auf fedlex.admin.ch geprüft am 10.12.2026)
+  Fachliche Vereinfachungen: «jemandem» beim Diebstahl unter Wegnahme (Gewahrsam); Kausalität nur als natürliche Kausalität
+    (wegdenken); Wert im Diebstahlsbeispiel über 300 Franken, damit Art. 172ter (geringfügige Vermögensdelikte) nicht stört
+  Design: Nord-Farbschema, Open Sans; nur Variante «Lebendig» (wie die übrigen Seiten der Reihe, daher keine zweite Variante):
+    dunkler Kopf, runde Karten, Stufenfarbe Tatbestand nord12; Bausteinfarben Obersatz nord8, Definition nord15,
+    Subsumtion nord12, Ergebnis nord14, immer mit Wort oder Kürzel beschriftet
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subsumtion im Gutachtenstil (StGB)</title>
+<meta name="claude:search" content="Interaktive Lernseite zum Schweizer Strafrecht: Subsumtion im Gutachtenstil mit Obersatz, Definition, Subsumtion und Ergebnis. Vorgeführt an einem Diebstahl, dann Übungen: Bausteine erkennen und vier Fälle selbst subsumieren, mit Rückmeldung und Mustergutachten. Nord-Farben, dunkler Kopf, runde Karten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: freundlich-klar, Sie-Form, juristisch korrekt
+   IDEA: Gesetz und Sachverhalt nebeneinanderlegen und Merkmal für Merkmal verbinden
+   PICTURE: Sachverhalt mit Leuchtstift, daneben das Gutachten, das Satz für Satz wächst
+   COLOUR and TYPE: Nord; Tatbestand nord12; Bausteine O nord8, D nord15, S nord12, E nord14; Open Sans */
+:root{
+  --nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;--nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;
+  --nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;--nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+  color-scheme:light dark;
+  --bg:light-dark(var(--nord6),var(--nord0));--surface:light-dark(var(--nord5),var(--nord1));
+  --line:light-dark(var(--nord4),var(--nord2));--text:light-dark(var(--nord0),var(--nord6));
+  --muted:light-dark(var(--nord3),var(--nord4));--accent:light-dark(var(--nord10),var(--nord8));
+  --tb:var(--nord12);--cO:var(--nord8);--cD:var(--nord15);--cS:var(--nord12);--cE:var(--nord14);
+  --obj:var(--nord8);--subj:var(--nord15);--ok:var(--nord14);--no:var(--nord11);
+  --font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:underline}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,54px);font-weight:700;hyphens:auto;overflow-wrap:break-word}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;margin-bottom:10px;hyphens:auto}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:62ch;font-size:19px}
+.sec-h::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:middle;background:var(--c,var(--tb))}
+.intro{max-width:70ch;color:var(--muted);margin-bottom:22px}
+
+/* Bausteine-Chips */
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;color:var(--nord0);white-space:nowrap;vertical-align:baseline}
+.chip.O{background:var(--cO)}.chip.D{background:var(--cD)}.chip.S{background:var(--cS)}.chip.E{background:var(--cE)}
+
+/* Kopf */
+header.band{background:var(--nord0);color:var(--nord6)}
+header .kick{display:inline-block;font-size:14px;font-weight:700;background:var(--tb);color:var(--nord0);padding:3px 14px;border-radius:999px;margin-bottom:14px}
+header .lead{color:var(--nord4);margin-top:14px}
+.chain{margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1000px;counter-reset:c}
+.chain>div{border-radius:var(--r);padding:14px 16px;color:var(--nord0);position:relative}
+.chain b{display:block;font-size:21px;line-height:1.2;margin-bottom:4px}
+.chain b::before{counter-increment:c;content:counter(c) " · ";opacity:.7}
+.chain span{font-size:15px;line-height:1.4;display:block}
+.chain i{display:block;font-size:14px;margin-top:8px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--nord0) 35%,transparent)}
+.chain .O{background:var(--cO)}.chain .D{background:var(--cD)}.chain .S{background:var(--cS)}.chain .E{background:var(--cE)}
+@media(max-width:860px){.chain{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.chain{grid-template-columns:1fr}}
+
+/* Karten */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:color-mix(in srgb,var(--c) 14%,var(--surface));border-top:8px solid var(--c);border-radius:var(--r);padding:18px 20px}
+.card h3{font-size:21px;margin-bottom:6px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{padding-left:20px;margin:0 0 8px}.card li{margin-bottom:4px}
+.c-tb{--c:var(--nord12)}.c-o{--c:var(--nord8)}.c-d{--c:var(--nord15)}.c-w{--c:var(--nord13)}.c-ok{--c:var(--nord14)}.c-no{--c:var(--nord11)}.c-f{--c:var(--nord9)}
+.ex-box{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:16px;margin:8px 0}
+.ex-box p{margin:0 0 4px}.ex-box p:last-child{margin:0}
+.law{margin:0 0 14px;padding:12px 16px;border:2px solid var(--nord10);border-radius:12px;background:var(--bg);font-size:16px}
+.law p{margin:0}.law cite{display:block;font-style:normal;font-weight:600;font-size:14px;margin-top:6px;color:var(--muted)}
+.stil{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.stil{grid-template-columns:1fr}}
+
+/* Sachverhalt-Markierungen */
+.sv{font-size:18px;line-height:2.05;margin:0}
+.frag{border-radius:6px;padding:2px 3px;margin:0 -1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .2s}
+.frag.hl{background:color-mix(in srgb,var(--cS) 55%,transparent);box-shadow:inset 0 0 0 1.5px var(--nord12)}
+.frag.old{background:color-mix(in srgb,var(--cS) 18%,transparent)}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:3px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;vertical-align:super;background:var(--nord0);color:var(--nord6)}
+.badge.o{background:var(--obj);color:var(--nord0);box-shadow:0 0 0 1.5px var(--nord0)}
+.badge.s{background:var(--subj);color:var(--nord0);box-shadow:0 0 0 1.5px var(--nord0)}
+
+/* Vorführung */
+.panel{background:var(--surface);border-radius:var(--r);padding:20px 22px}
+.panel .src{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.panel .src .mg{background:var(--nord0);color:var(--nord6);padding:1px 10px;border-radius:999px;font-weight:600}
+.panel.svbox{background:color-mix(in srgb,var(--nord13) 16%,var(--surface));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--nord13) 70%,var(--surface))}
+.demo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.demo>div{display:grid;gap:16px}
+.steps{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.steps li{flex:1}
+.steps button{width:100%;min-height:44px;border:0;border-radius:999px;background:color-mix(in srgb,var(--tb) 25%,var(--bg));cursor:pointer;font-weight:700;font-size:15px;padding:0}
+.steps button[aria-current=step]{background:var(--tb);color:var(--nord0);box-shadow:0 0 0 2px var(--text)}
+.steps button.done{background:color-mix(in srgb,var(--tb) 55%,var(--bg))}
+.gut h3{font-size:22px;margin-bottom:10px}
+.gut .para{border-left:6px solid var(--tb);padding:2px 0 2px 14px;margin:0 0 12px}
+.gut .para h4{margin:0 0 6px;font-size:16px}
+.gline{display:grid;grid-template-columns:108px 1fr;gap:10px;align-items:baseline;margin-bottom:6px;animation:pop .35s ease}
+.gline .chip{justify-self:start}
+.gline p{margin:0}
+.gut .done-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px;font-size:15px;color:var(--muted)}
+.gut .done-list li::before{content:"✓ ";font-weight:700;color:var(--text)}
+.tipbox{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--nord13) 32%,transparent);font-size:16px;margin-top:10px}
+.tipbox p:last-child{margin:0}
+.nav{display:flex;gap:8px}
+.nav button{flex:1;min-height:46px;border-radius:12px;border:0;background:var(--surface);cursor:pointer;font-weight:600}
+.nav button.pri{background:light-dark(var(--nord3),var(--nord8));color:light-dark(var(--nord6),var(--nord0))}
+.nav button:disabled{opacity:.4;cursor:default}
+.raster h3{margin-bottom:10px}
+.raster h4{margin:10px 0 6px;font-size:15px;font-weight:700;padding:3px 12px;border-radius:999px;display:inline-block;color:var(--nord0)}
+.raster h4.o{background:var(--obj)}.raster h4.s{background:var(--subj)}
+.raster ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.raster li{background:var(--bg);border-radius:12px;padding:7px 12px;font-size:15px;display:flex;gap:10px;align-items:center}
+.raster li .st{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.raster li.cur{box-shadow:0 0 0 3px var(--tb)}
+.raster li.yes .st{color:light-dark(var(--nord0),var(--nord14))}
+.raster .tot{margin-top:12px;border-radius:12px;padding:10px 14px;font-weight:700;background:var(--bg)}
+.raster .tot.yes{background:var(--ok);color:var(--nord0)}
+@keyframes pop{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+@media(max-width:520px){.gline{grid-template-columns:1fr;gap:2px}.sv{font-size:17px}.steps button{font-size:14px}}
+
+/* Übungen allgemein */
+.exwrap{background:color-mix(in srgb,var(--nord8) 14%,var(--surface));border-radius:var(--r);padding:20px 22px;box-shadow:0 0 0 3px var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs button{flex:1 1 140px;min-height:44px;border:0;border-radius:12px;background:color-mix(in srgb,var(--c) 28%,var(--bg));cursor:pointer;font-size:15px;line-height:1.25;padding:6px 10px}
+.tabs button small{display:block;font-size:12px;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--c);color:var(--nord0);box-shadow:0 0 0 2px var(--text);font-weight:600}
+.tabs button[aria-selected=true] small{color:var(--nord0)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions button{min-height:46px;border:0;border-radius:12px;padding:6px 18px;cursor:pointer;font-weight:600;background:var(--bg)}
+.actions .pri{background:light-dark(var(--nord3),var(--nord8));color:light-dark(var(--nord6),var(--nord0))}
+.result{margin-top:16px;border-radius:12px;padding:12px 16px;color:var(--nord0);display:none}
+.result.show{display:block}
+.result.good{background:color-mix(in srgb,var(--ok) 55%,var(--nord6))}
+.result.mid{background:color-mix(in srgb,var(--nord13) 60%,var(--nord6))}
+.result b{font-size:19px}
+.result p{margin:4px 0 0}
+.howto{font-size:15px;color:var(--muted);margin:0 0 12px}
+
+/* Übung 1 */
+.sents{display:grid;gap:10px}
+.sent{background:var(--bg);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.sent p{margin:0}
+.sent .ch{display:flex;flex-wrap:wrap;gap:6px}
+.sent .ch button{min-height:40px;border:0;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:600;font-size:15px;background:color-mix(in srgb,var(--pc) 22%,var(--surface))}
+.sent .ch button[aria-pressed=true]{background:var(--pc);color:var(--nord0);box-shadow:0 0 0 2px var(--text)}
+.sent .fb{font-size:15px;font-weight:600}
+.sent.ok{box-shadow:inset 0 0 0 3px var(--ok)}
+.sent.bad{box-shadow:inset 0 0 0 3px var(--no)}
+
+/* Übung 2 */
+.fall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media(max-width:940px){.fall{grid-template-columns:1fr}}
+.fall .left{display:grid;gap:14px}
+@media(min-width:941px){.fall .left{position:sticky;top:12px}}
+.exsv .frag{cursor:pointer}
+.exsv .frag:hover{box-shadow:inset 0 -3px 0 var(--accent)}
+.exsv .frag.mk{background:color-mix(in srgb,var(--cS) 30%,transparent)}
+.exsv .frag.act{background:color-mix(in srgb,var(--cS) 60%,transparent);box-shadow:inset 0 0 0 1.5px var(--nord12)}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{background:var(--bg);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.row.active{box-shadow:0 0 0 3px var(--tb)}
+.row .hd{display:flex;gap:10px;align-items:flex-start}
+.row .hd .badge{vertical-align:baseline;margin:2px 0 0;min-width:26px;height:26px;font-size:14px}
+.row .hd b{display:block;font-size:17px;line-height:1.3}
+.row .hd small{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px}
+.row .ctl button{min-height:40px;border:0;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:600;font-size:14px;background:var(--surface)}
+.row .ctl .mkb[aria-pressed=true]{background:var(--tb);color:var(--nord0);box-shadow:0 0 0 2px var(--text)}
+.row .ctl .yn[aria-pressed=true].j{background:var(--ok);color:var(--nord0);box-shadow:0 0 0 2px var(--text)}
+.row .ctl .yn[aria-pressed=true].n{background:var(--no);color:var(--nord6);box-shadow:0 0 0 2px var(--text)}
+.row .ctl .sp{flex:1}
+.row .fb{font-size:15px;border-radius:10px;padding:8px 12px;line-height:1.45}
+.row .fb.ok{background:color-mix(in srgb,var(--ok) 30%,transparent)}
+.row .fb.bad{background:color-mix(in srgb,var(--no) 22%,transparent)}
+.row .fb.skip{background:var(--surface);color:var(--muted)}
+.row.g-o .hd .badge{background:var(--obj);color:var(--nord0);box-shadow:0 0 0 1.5px var(--nord0)}
+.row.g-s .hd .badge{background:var(--subj);color:var(--nord0);box-shadow:0 0 0 1.5px var(--nord0)}
+.row.tot .ctl{align-items:center}
+@media(max-width:520px){.row .ctl .mkb{flex:1 1 100%}.row .ctl .sp{display:none}.row .ctl .yn{flex:1}}
+.row.tot .q{font-weight:700}
+.sol{margin-top:16px;display:none}
+.sol.show{display:block}
+.sol .gline{animation:none}
+.sol .para{border-left:6px solid var(--tb);padding:2px 0 2px 14px;margin:0 0 12px}
+.sol .para h4{margin:0 0 6px;font-size:16px}
+
+.next{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--nord0);color:var(--nord6);border-radius:var(--r);padding:20px 24px}
+.next a{color:var(--nord0);background:var(--nord8);text-decoration:none;font-weight:700;padding:10px 20px;border-radius:999px}
+.next a:hover{text-decoration:underline}
+footer.band{font-size:14px;color:var(--muted);background:color-mix(in srgb,var(--nord9) 18%,var(--bg));padding-top:24px}
+@media(prefers-reduced-motion:reduce){.frag{transition:none}.gline{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <span class="kick">Stufe 1 · Tatbestand</span>
+    <h1>Den Fall unter das Gesetz bringen: Subsumtion</h1>
+    <p class="lead">Sie kennen die Merkmale eines Straftatbestands. Jetzt prüfen Sie, ob ein Sachverhalt sie erfüllt, und zwar <b>Merkmal für Merkmal</b>, immer nach demselben Muster in vier Schritten.</p>
+    <div class="chain" aria-label="Die vier Bausteine des Gutachtenstils">
+      <div class="O"><b>Obersatz</b><span>Was wird geprüft?</span><i>«Die Kopfhörer müssten eine Sache sein.»</i></div>
+      <div class="D"><b>Definition</b><span>Was bedeutet das Merkmal?</span><i>«Eine Sache ist ein körperlicher Gegenstand.»</i></div>
+      <div class="S"><b>Subsumtion</b><span>Passen die Tatsachen dazu?</span><i>«Kopfhörer kann man anfassen.»</i></div>
+      <div class="E"><b>Ergebnis</b><span>Ist das Merkmal erfüllt?</span><i>«Also sind die Kopfhörer eine Sache.»</i></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="h-basics">
+  <div class="wrap">
+    <h2 id="h-basics" class="sec-h">Worum geht es?</h2>
+    <p class="intro">Im Gesetz steht eine allgemeine Regel, im Sachverhalt ein einzelner Fall. Subsumieren heisst: den Fall unter die Regel «unterordnen» (lateinisch <i>subsumere</i>) und begründen, ob er dazu passt.</p>
+    <div class="cards">
+      <div class="card c-tb">
+        <h3>Gesetz trifft Sachverhalt</h3>
+        <p>Sie legen zwei Dinge nebeneinander:</p>
+        <ul><li>das <b>Tatbestandsmerkmal</b> aus dem Gesetz, z. B. «beweglich»</li><li>die passende <b>Tatsache</b> aus dem Sachverhalt, z. B. «steckt die Kopfhörer in die Jackentasche»</li></ul>
+        <p>Passt die Tatsache zur Definition des Merkmals, ist das Merkmal erfüllt. Erst wenn <b>alle</b> Merkmale erfüllt sind, ist der Tatbestand erfüllt.</p>
+      </div>
+      <div class="card c-d">
+        <h3>Formulierungshilfen</h3>
+        <p><span class="chip O">Obersatz</span> «X könnte …», «Dazu müsste …», «Fraglich ist, ob …»</p>
+        <p><span class="chip D">Definition</span> «… ist …», «Darunter versteht man …»</p>
+        <p><span class="chip S">Subsumtion</span> «Hier …», «Im vorliegenden Fall …»</p>
+        <p><span class="chip E">Ergebnis</span> «Also …», «Somit …», «Folglich …»</p>
+      </div>
+      <div class="card c-w">
+        <h3>Nur was im Sachverhalt steht</h3>
+        <p>Sie arbeiten ausschliesslich mit den Tatsachen aus dem Sachverhalt. Erfinden Sie nichts dazu und schreiben Sie nicht «wahrscheinlich».</p>
+        <p>Was im Kopf des Täters vorging (Vorsatz, Absichten), schliessen Sie aus seinem Verhalten: Wer sich umschaut, ob jemand hinsieht, weiss, dass er etwas Verbotenes tut.</p>
+      </div>
+    </div>
+    <div class="stil">
+      <div class="card c-ok">
+        <h3>Gutachtenstil: zuerst die Frage</h3>
+        <p>So schreiben Sie in der Prüfung. Das Ergebnis steht am <b>Ende</b>, weil Sie es erst herleiten.</p>
+        <div class="ex-box"><p>Die Kopfhörer müssten fremd sein. Fremd ist eine Sache, die einer anderen Person gehört. Die Kopfhörer gehören dem Kiosk von Herrn Rossi. <b>Also</b> sind sie fremd.</p></div>
+        <p>Typische Wörter: <b>könnte, müsste, also, somit</b>.</p>
+      </div>
+      <div class="card c-f">
+        <h3>Urteilsstil: zuerst das Ergebnis</h3>
+        <p>So schreiben Gerichte. Das Ergebnis steht am <b>Anfang</b>, die Begründung folgt.</p>
+        <div class="ex-box"><p>Die Kopfhörer sind fremd, <b>denn</b> sie gehören dem Kiosk von Herrn Rossi.</p></div>
+        <p>Typische Wörter: <b>denn, weil, da</b>. Im Gutachten nur für Merkmale, die offensichtlich erfüllt sind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="h-demo">
+  <div class="wrap">
+    <h2 id="h-demo" class="sec-h">Vorgeführt: ein Diebstahl, Merkmal für Merkmal</h2>
+    <p class="intro">Gehen Sie die Schritte durch. Die markierten Stellen im Sachverhalt zeigen, welche Tatsachen zum geprüften Merkmal gehören. Das Gutachten wächst darunter mit, das Prüfraster rechts zeigt den Stand.</p>
+    <div class="demo">
+      <div>
+        <div class="panel svbox">
+          <div class="src"><span>Sachverhalt</span><span class="mg">Mia im Kiosk</span></div>
+          <p class="sv" id="demoSv"></p>
+        </div>
+        <ol class="steps" id="demoSteps" aria-label="Schritte"></ol>
+        <div class="panel gut" id="demoGut" aria-live="polite"></div>
+        <div class="nav"><button id="demoPrev">← Zurück</button><button id="demoNext" class="pri">Weiter →</button></div>
+      </div>
+      <div class="panel raster">
+        <blockquote class="law"><p>Wer jemandem eine fremde bewegliche Sache zur Aneignung wegnimmt, um sich oder einen andern damit unrechtmässig zu bereichern, wird mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft.</p><cite>Art. 139 Ziff. 1 StGB (Diebstahl)</cite></blockquote>
+        <h3>Prüfraster</h3>
+        <div id="demoRaster"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="h-ex1">
+  <div class="wrap">
+    <h2 id="h-ex1" class="sec-h" style="--c:var(--nord15)">Übung 1: Bausteine erkennen</h2>
+    <p class="intro">Hier ist je ein Merkmal geprüft, aber die Sätze sind durcheinandergeraten. Ordnen Sie jedem Satz seinen Baustein zu.</p>
+    <div class="exwrap">
+      <div class="tabs" role="tablist" aria-label="Abschnitt wählen" id="b1Tabs"></div>
+      <div class="sents" id="b1Sents"></div>
+      <div class="actions"><button class="pri" id="b1Check">Prüfen</button><button id="b1Reset">Zurücksetzen</button></div>
+      <div class="result" id="b1Result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="h-ex2">
+  <div class="wrap">
+    <h2 id="h-ex2" class="sec-h" style="--c:var(--nord8)">Übung 2: Fall subsumieren</h2>
+    <p class="intro">Wählen Sie einen Fall. Gehen Sie dann das Prüfraster von oben nach unten durch: Wählen Sie bei jedem Merkmal «Stelle markieren» und klicken Sie im Sachverhalt auf die Tatsachen, die dazu passen. Entscheiden Sie dann, ob das Merkmal erfüllt ist. Fehlt ein Merkmal, dürfen Sie aufhören.</p>
+    <div class="exwrap">
+      <div class="tabs" role="tablist" aria-label="Fall wählen" id="exTabs"></div>
+      <div class="fall">
+        <div class="left">
+          <div class="panel svbox">
+            <div class="src" id="exSrc"></div>
+            <p class="sv exsv" id="exSv"></p>
+          </div>
+          <blockquote class="law" id="exLaw"></blockquote>
+        </div>
+        <div>
+          <ol class="rows" id="exRows"></ol>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="pri" id="exCheck">Prüfen</button>
+        <button id="exSol">Mustergutachten zeigen</button>
+        <button id="exReset">Zurücksetzen</button>
+      </div>
+      <div class="result" id="exResult" aria-live="polite"></div>
+      <div class="sol panel gut" id="exSolBox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="h-err">
+  <div class="wrap">
+    <h2 id="h-err" class="sec-h" style="--c:var(--nord11)">Typische Fehler</h2>
+    <div class="cards">
+      <div class="card c-no"><h3>Nacherzählen statt zuordnen</h3><p>Den Sachverhalt nochmals erzählen ist keine Subsumtion. Nennen Sie nur die Tatsachen, die zum Merkmal passen, und sagen Sie, <b>warum</b> sie passen.</p></div>
+      <div class="card c-no"><h3>Definition vergessen</h3><p>Ohne Definition fehlt der Massstab. Erst die Definition sagt, worauf Sie im Sachverhalt achten müssen.</p></div>
+      <div class="card c-no"><h3>Merkmale zusammenwerfen</h3><p>«Fremde bewegliche Sache» sind drei Merkmale. Prüfen Sie jedes einzeln, denn jedes kann für sich fehlen.</p></div>
+      <div class="card c-no"><h3>Alles gleich ausführlich</h3><p>Offensichtliches stellen Sie in einem Satz fest. Ausführlich schreiben Sie dort, wo der Fall ein Problem enthält, z. B. die fehlende Aneignungsabsicht beim «nur ausgeliehenen» Velo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="next"><p style="margin:0;max-width:60ch"><b>Und dann?</b> Ist der Tatbestand erfüllt, prüfen Sie Rechtswidrigkeit und Schuld, wieder mit Subsumtion. Wie das ganze Prüfschema aussieht, sehen Sie auf der nächsten Seite.</p><a href="strafbarkeit.html">Strafbarkeit prüfen →</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Gesetzestexte: Schweizerisches Strafgesetzbuch (SR 311.0), Wortlaut auf <a href="https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de">fedlex.admin.ch</a> geprüft am 10.12.2026. · <a href="tatbestandsmerkmale.html">← Tatbestandsmerkmale herausarbeiten</a> · <a href="index.html">Zur Übersicht</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const NAME={O:'Obersatz',D:'Definition',S:'Subsumtion',E:'Ergebnis'};
+const ART={O:'der',D:'die',S:'die',E:'das'};
+const gline=(k,t)=>`<div class="gline"><span class="chip ${k}">${NAME[k]}</span><p>${t}</p></div>`;
+
+/* ---------- Vorführung ---------- */
+const dSv=['Mia betritt den','Kiosk von Herrn Rossi.','Im Regal liegen','kabellose Kopfhörer','für 349 Franken.','Mia schaut sich um, ob jemand hinsieht,','steckt die Kopfhörer in ihre Jackentasche','und verlässt den Kiosk,','ohne zu bezahlen.','Sie will die Kopfhörer behalten und selbst benutzen.'];
+const dM=[['Sache','o'],['beweglich','o'],['fremd','o'],['Wegnahme','o'],['Vorsatz','s'],['Aneignungsabsicht','s'],['Bereicherungsabsicht','s']];
+const dSteps=[
+ {k:'Start',hl:[6,7,8],g:[['O','Mia könnte sich des Diebstahls nach Art. 139 Ziff. 1 StGB strafbar gemacht haben, indem sie die Kopfhörer einsteckte und den Kiosk verliess, ohne zu bezahlen.']],
+  x:'Das Gutachten beginnt mit einem Obersatz für den ganzen Tatbestand: <b>Wer</b> könnte sich nach <b>welchem Artikel</b> durch <b>welche Handlung</b> strafbar gemacht haben? Er steht im Konjunktiv («könnte»), denn das Ergebnis ist noch offen.'},
+ {m:0,hl:[3],g:[['O','Dazu müssten die Kopfhörer eine Sache sein.'],['D','Eine Sache ist ein körperlicher Gegenstand.'],['S','Kopfhörer sind ein Gegenstand, den man anfassen kann.'],['E','Also sind die Kopfhörer eine Sache.']],
+  x:'Jetzt prüfen Sie jedes Merkmal aus dem Prüfraster einzeln, immer mit denselben vier Bausteinen.'},
+ {m:1,hl:[3,6],g:[['O','Die Kopfhörer müssten beweglich sein.'],['D','Beweglich ist eine Sache, die von ihrem Ort weggebracht werden kann.'],['S','Mia kann die Kopfhörer in ihre Jackentasche stecken und mitnehmen.'],['E','Sie sind somit beweglich.']],
+  x:'Ist ein Merkmal offensichtlich erfüllt, dürfen Sie es auch kurz im Urteilsstil feststellen: «Die Kopfhörer sind beweglich, denn man kann sie mitnehmen.» Ausführlich prüfen Sie, was im Fall fraglich ist.'},
+ {m:2,hl:[1],g:[['O','Weiter müssten die Kopfhörer fremd sein.'],['D','Fremd ist eine Sache, die (auch) einer anderen Person gehört als dem Täter.'],['S','Die Kopfhörer gehören zum Angebot des Kiosks von Herrn Rossi, nicht Mia.'],['E','Sie sind für Mia also fremd.']],
+  x:'Die Subsumtion nennt die <b>Tatsache</b> aus dem Sachverhalt («Kiosk von Herrn Rossi») und verbindet sie mit der <b>Definition</b> («gehört einer anderen Person»).'},
+ {m:3,hl:[2,6,7],g:[['O','Mia müsste die Kopfhörer weggenommen haben.'],['D','Wegnahme ist der Bruch fremden und die Begründung neuen Gewahrsams. Gewahrsam hat, wer die tatsächliche Herrschaft über eine Sache hat und haben will.'],['S','Die Kopfhörer lagen im Regal und damit im Gewahrsam von Herrn Rossi («jemandem»). Indem Mia sie in ihre Jackentasche steckte und den Kiosk verliess, brach sie diesen Gewahrsam und begründete eigenen.'],['E','Mia hat die Kopfhörer somit weggenommen.']],
+  x:'Bei schwierigen Merkmalen besteht die Definition aus mehreren Teilen. Dann braucht die Subsumtion mehrere Sätze: Ordnen Sie jedem Teil der Definition eine Tatsache zu (fremder Gewahrsam: «im Regal»; gebrochen und neu begründet: «in die Jackentasche», «verlässt den Kiosk»).'},
+ {m:4,hl:[5],g:[['O','Mia müsste vorsätzlich gehandelt haben.'],['D','Vorsätzlich handelt, wer die Tat mit Wissen und Willen ausführt (Art. 12 Abs. 2 StGB).'],['S','Mia schaute sich um, ob jemand hinsieht. Sie wusste also, dass sie die Kopfhörer eines andern ohne Erlaubnis mitnimmt, und wollte das.'],['E','Sie handelte vorsätzlich.']],
+  x:'Der Vorsatz steht nicht im Artikel, ist aber nötig (Art. 12 Abs. 1). Was im Kopf vorgeht, kann man nicht sehen: Sie schliessen es aus dem Verhalten.'},
+ {m:5,hl:[9],g:[['O','Mia müsste mit Aneignungsabsicht gehandelt haben.'],['D','Aneignungsabsicht hat, wer die Sache dauerhaft wie ein Eigentümer für sich haben will.'],['S','Mia wollte die Kopfhörer behalten und selbst benutzen.'],['E','Sie handelte somit mit Aneignungsabsicht.']],
+  x:'Eine Absicht muss nur im Kopf vorhanden sein. Ob Mia die Kopfhörer später wirklich benutzt, spielt keine Rolle.'},
+ {m:6,hl:[4,8],g:[['O','Schliesslich müsste Mia in Bereicherungsabsicht gehandelt haben.'],['D','Bereicherungsabsicht hat, wer sich oder einem andern einen Vermögensvorteil verschaffen will, auf den kein Anspruch besteht.'],['S','Mia wollte Kopfhörer im Wert von 349 Franken haben, ohne dafür zu bezahlen. Darauf hat sie keinen Anspruch.'],['E','Sie handelte in Bereicherungsabsicht.']],
+  x:'Damit sind alle Merkmale aus dem Prüfraster geprüft.'},
+ {k:'Ergebnis',hl:[],g:[['E','Alle Tatbestandsmerkmale sind erfüllt. Mia hat den Tatbestand des Diebstahls nach Art. 139 Ziff. 1 StGB erfüllt.']],
+  x:'Das Gesamtergebnis beantwortet den Obersatz vom Anfang. Wäre nur ein einziges Merkmal nicht erfüllt, lautete es: «Der Tatbestand ist nicht erfüllt.» Danach folgen Rechtswidrigkeit und Schuld.'}
+];
+let ds=0;
+const stEl=$('#demoSteps');
+stEl.innerHTML=dSteps.map((s,i)=>`<li><button data-i="${i}" aria-label="Schritt ${i+1}: ${s.k||dM[s.m][0]}" title="${s.k||dM[s.m][0]}">${i+1}</button></li>`).join('');
+stEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{ds=+b.dataset.i;renderDemo()});
+function renderDemo(){
+  const s=dSteps[ds];
+  const old=new Set();dSteps.slice(1,ds).forEach(p=>p.hl.forEach(i=>old.add(i)));
+  $('#demoSv').innerHTML=dSv.map((t,i)=>{const on=s.hl.includes(i);const cls=on?' hl':(old.has(i)?' old':'');
+    return `<span class="frag${cls}">${esc(t)}${on&&s.m!=null?`<span class="badge ${dM[s.m][1]}" aria-label="Merkmal ${s.m+1}">${s.m+1}</span>`:''}</span>`}).join(' ');
+  const doneM=dSteps.slice(1,ds).filter(p=>p.m!=null);
+  let h='<h3>Gutachten</h3>';
+  if(ds>0)h+=`<div class="para">${gline('O',dSteps[0].g[0][1])}</div>`;
+  if(doneM.length)h+=`<ul class="done-list">${doneM.map(p=>`<li>${dM[p.m][0]}: ${p.g[3][1]}</li>`).join('')}</ul>`;
+  h+=`<div class="para">${s.m!=null?`<h4>${s.m+1}. ${dM[s.m][0]}</h4>`:''}${s.g.map(([k,t])=>gline(k,t)).join('')}</div>`;
+  h+=`<div class="tipbox"><p>${s.x}</p></div>`;
+  $('#demoGut').innerHTML=h;
+  const st=i=>{const stepIdx=i+1;if(ds>stepIdx)return['yes','✓ erfüllt'];if(ds===stepIdx)return['cur','wird geprüft'];return['','offen']};
+  const grp=(g,lbl)=>`<h4 class="${g}">${lbl}</h4><ol>${dM.map((m,i)=>[m,i]).filter(([m])=>m[1]===g).map(([m,i])=>{const[c,t]=st(i);return `<li class="${c}"><span class="badge ${g}" style="vertical-align:baseline;margin:0">${i+1}</span>${m[0]}${m[0]==='Vorsatz'?' <small>(ungeschrieben)</small>':''}<span class="st">${t}</span></li>`}).join('')}</ol>`;
+  $('#demoRaster').innerHTML=grp('o','objektiv')+grp('s','subjektiv')+`<div class="tot${ds===dSteps.length-1?' yes':''}">${ds===dSteps.length-1?'✓ Tatbestand erfüllt':'Tatbestand: noch offen'}</div>`;
+  stEl.querySelectorAll('button').forEach((b,i)=>{if(i===ds)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.classList.toggle('done',i<ds)});
+  $('#demoPrev').disabled=ds===0;$('#demoNext').disabled=ds===dSteps.length-1;
+}
+$('#demoPrev').onclick=()=>{if(ds>0){ds--;renderDemo()}};
+$('#demoNext').onclick=()=>{if(ds<dSteps.length-1){ds++;renderDemo()}};
+renderDemo();
+
+/* ---------- Übung 1: Bausteine erkennen ---------- */
+const b1=[
+ {t:'Sache',sub:'Art. 144 · Handy',c:'var(--nord14)',s:[['S','Ein Handy ist ein Gegenstand, den man in die Hand nehmen kann.'],['O','Das Handy von Lara müsste eine Sache sein.'],['E','Das Handy ist also eine Sache.'],['D','Eine Sache ist ein körperlicher Gegenstand.']]},
+ {t:'beschädigt',sub:'Art. 144 · Handy',c:'var(--nord13)',s:[['D','Beschädigt ist eine Sache, wenn ihre Substanz verletzt oder ihre Brauchbarkeit beeinträchtigt wird.'],['E','Elias hat das Handy somit beschädigt.'],['O','Elias müsste das Handy beschädigt haben.'],['S','Nach dem Steinwurf ist das Display gesprungen, und das Handy lässt sich nicht mehr bedienen.']]},
+ {t:'Schädigung',sub:'Art. 123 · Stoss',c:'var(--nord11)',s:[['O','Fraglich ist, ob Ben seinen Bruder an Körper oder Gesundheit geschädigt hat.'],['S','Der Stoss von Ben hinterliess bei seinem Bruder weder Schmerzen noch Spuren.'],['D','Eine Schädigung liegt vor, wenn der Körper verletzt oder die Gesundheit beeinträchtigt wird, zum Beispiel durch eine Wunde oder einen Knochenbruch.'],['E','Eine Schädigung an Körper oder Gesundheit liegt daher nicht vor.']]}
+];
+const why={O:'nennt, was geprüft wird, im Konjunktiv («müsste») oder als Frage («fraglich ist»).',D:'erklärt allgemein, was das Merkmal bedeutet, ohne den Fall zu erwähnen.',S:'nennt Tatsachen aus dem Fall und verbindet sie mit der Definition.',E:'hält fest, ob das Merkmal erfüllt ist («also», «somit», «daher»).'};
+const b1st=b1.map(()=>({a:{},checked:false}));
+let b1c=0;
+const b1T=$('#b1Tabs');
+b1T.innerHTML=b1.map((x,i)=>`<button role="tab" data-i="${i}" style="--c:${x.c}" aria-selected="false">Merkmal «${x.t}»<small>${x.sub}</small></button>`).join('');
+b1T.querySelectorAll('button').forEach(b=>b.onclick=()=>{b1c=+b.dataset.i;renderB1()});
+function renderB1(){
+  const x=b1[b1c],st=b1st[b1c];
+  b1T.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',i===b1c));
+  $('#b1Sents').innerHTML=x.s.map(([k,t],i)=>{const a=st.a[i];const cls=st.checked?(a===k?' ok':' bad'):'';
+    return `<div class="sent${cls}"><p>${esc(t)}</p><div class="ch" role="group" aria-label="Baustein wählen">${'ODSE'.split('').map(c=>`<button data-i="${i}" data-k="${c}" style="--pc:var(--c${c})" aria-pressed="${a===c}">${NAME[c]}</button>`).join('')}</div>${st.checked?`<div class="fb">${a===k?'✓ richtig: ':'✗ Das ist '+(a?'nicht '+ART[a]+' '+NAME[a]+', sondern ':'')+ART[k]+' '}${NAME[k]}. ${k==='E'?'Es':k==='O'?'Er':'Sie'} ${why[k]}</div>`:''}</div>`}).join('');
+  $('#b1Sents').querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{const i=b.dataset.i;st.a[i]=st.a[i]===b.dataset.k?undefined:b.dataset.k;st.checked=false;renderB1();$('#b1Sents').querySelector(`[data-i="${i}"][data-k="${b.dataset.k}"]`).focus()});
+  const r=$('#b1Result');
+  if(st.checked){const n=x.s.filter(([k],i)=>st.a[i]===k).length;r.className='result show '+(n===4?'good':'mid');
+    r.innerHTML=n===4?`<b>✓ Alles richtig!</b><p>Richtige Reihenfolge: ${['O','D','S','E'].map(k=>x.s.find(s=>s[0]===k)[1]).map(esc).join(' ')}</p>`:`<b>${n} von 4 richtig</b><p>Tipp: Lesen Sie die Sätze in der Reihenfolge Obersatz → Definition → Subsumtion → Ergebnis. Dann ergibt sich ein Gedankengang.</p>`}
+  else{r.className='result';r.innerHTML=''}
+}
+$('#b1Check').onclick=()=>{b1st[b1c].checked=true;renderB1()};
+$('#b1Reset').onclick=()=>{b1st[b1c]={a:{},checked:false};renderB1()};
+renderB1();
+
+/* ---------- Übung 2: Fall subsumieren ---------- */
+/* Zeile: n Merkmal, g o/s, d Definition, w Soll (j erfüllt, n nicht erfüllt, - nicht mehr nötig), k nötige und erlaubte Stellen (K), o/s/e Mustergutachten, f Hinweis */
+const R=(n,g,d,w,k,o,s,e,f)=>({n,g,d,w,k,o,s,e,f});
+/* K(need, extra): need = Gruppen, aus jeder muss mindestens eine Stelle markiert sein; extra = zusätzlich erlaubte Stellen */
+const K=(need,extra=[])=>({need,all:need.flat().concat(extra)});
+const cases=[
+ {id:'144',t:'Graffiti',art:'Art. 144 Abs. 1',mg:'Sachbeschädigung',lvl:'leicht',c:'var(--nord14)',
+  law:'Wer eine Sache, an der ein fremdes Eigentums‑, Gebrauchs- oder Nutzniessungsrecht besteht, beschädigt, zerstört oder unbrauchbar macht, wird, auf Antrag, mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.',
+  sv:['Jonas ärgert sich über die Niederlage seines Fussballclubs.','In der Nacht sprayt er','mit schwarzer Farbe einen grossen Schriftzug','an die frisch gestrichene Garagenwand','seines Nachbarn Herrn Keller.','Die Spraydose hat er extra dafür gekauft.','Herr Keller muss die Wand für 800 Franken neu streichen lassen.'],
+  ober:'Jonas könnte sich der Sachbeschädigung nach Art. 144 Abs. 1 StGB strafbar gemacht haben, indem er die Garagenwand seines Nachbarn besprayte.',
+  rows:[
+   R('Sache','o','körperlicher Gegenstand','j',K([[3]]),'Die Garagenwand müsste eine Sache sein.','Die Garagenwand ist ein körperlicher Gegenstand.','Sie ist also eine Sache.','Auch Gebäude und Wände sind Sachen. Bei der Sachbeschädigung muss die Sache nicht beweglich sein.'),
+   R('fremdes Recht daran','o','Die Sache gehört (auch) einer anderen Person, oder diese darf sie gebrauchen oder nutzen.','j',K([[4]]),'An der Wand müsste ein fremdes Recht bestehen.','Die Garage gehört dem Nachbarn Herrn Keller, nicht Jonas.','An der Wand besteht somit fremdes Eigentum.','Entscheidend ist, wem die Wand gehört: «seines Nachbarn Herrn Keller».'),
+   R('beschädigt','o','Substanz verletzt, Brauchbarkeit beeinträchtigt oder Aussehen so verändert, dass die Wiederherstellung nicht nur geringen Aufwand verlangt','j',K([[1,2],[6]]),'Jonas müsste die Wand beschädigt haben.','Der grosse Schriftzug lässt sich nicht einfach abwischen: Herr Keller muss die Wand für 800 Franken neu streichen lassen.','Die Wand ist damit beschädigt.','Die Sprayerei verändert das Aussehen, und die Wiederherstellung kostet 800 Franken. Das genügt für eine Beschädigung.'),
+   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','j',K([[1,5]]),'Jonas müsste vorsätzlich gehandelt haben.','Er hat die Spraydose extra gekauft und die Wand gezielt in der Nacht besprayt.','Er handelte mit Wissen und Willen, also vorsätzlich.','Der Kauf der Spraydose und das gezielte Sprayen zeigen Wissen und Willen. Der Ärger über die Niederlage ist nur das Motiv; das Motiv ist kein Tatbestandsmerkmal.')],
+  erg:'Jonas hat den Tatbestand der Sachbeschädigung erfüllt.',
+  tip:'Die Sachbeschädigung ist ein Antragsdelikt. Verfolgt wird Jonas nur, wenn Herr Keller einen Strafantrag stellt. Das prüfen Sie nicht im Tatbestand, sondern bei den weiteren Voraussetzungen.'},
+ {id:'139',t:'Velo «ausgeliehen»',art:'Art. 139 Ziff. 1',mg:'Diebstahl',lvl:'mittel',c:'var(--nord13)',
+  law:'Wer jemandem eine fremde bewegliche Sache zur Aneignung wegnimmt, um sich oder einen andern damit unrechtmässig zu bereichern, wird mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft.',
+  sv:['Luca verpasst nach dem Training den letzten Bus.','Vor dem Bahnhof steht ein unabgeschlossenes Velo.','Luca weiss, dass es Frau Meier aus seinem Quartier gehört.','Er fährt damit nach Hause.','Er will das Velo am nächsten Morgen zurückbringen','und stellt es tatsächlich früh am Morgen wieder an denselben Platz.'],
+  ober:'Luca könnte sich des Diebstahls nach Art. 139 Ziff. 1 StGB strafbar gemacht haben, indem er mit dem Velo von Frau Meier nach Hause fuhr.',
+  rows:[
+   R('Sache','o','körperlicher Gegenstand','j',K([[1]]),'Das Velo müsste eine Sache sein.','Ein Velo ist ein körperlicher Gegenstand.','Es ist also eine Sache.','Das Velo selbst: «ein unabgeschlossenes Velo».'),
+   R('beweglich','o','kann von seinem Ort weggebracht werden','j',K([[1,3]]),'Das Velo müsste beweglich sein.','Luca konnte damit nach Hause fahren.','Das Velo ist somit beweglich.','Dass Luca damit wegfährt, zeigt: Das Velo kann weggebracht werden.'),
+   R('fremd','o','gehört (auch) einer anderen Person als dem Täter','j',K([[2]]),'Das Velo müsste für Luca fremd sein.','Das Velo gehört Frau Meier.','Es ist für Luca also fremd.','Die Stelle «es gehört Frau Meier» zeigt das Eigentum einer anderen Person.'),
+   R('Wegnahme','o','Bruch fremden und Begründung neuen Gewahrsams','j',K([[1],[3]]),'Luca müsste das Velo weggenommen haben.','Das Velo stand vor dem Bahnhof und war im Gewahrsam von Frau Meier, auch wenn sie nicht dabei war. Indem Luca damit nach Hause fuhr, brach er ihren Gewahrsam und begründete eigenen.','Er hat das Velo somit weggenommen.','Fremder Gewahrsam: Das Velo steht abgestellt vor dem Bahnhof. Neuer Gewahrsam: Luca fährt damit weg.'),
+   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','j',K([[2]],[3]),'Luca müsste vorsätzlich gehandelt haben.','Luca wusste, dass das Velo Frau Meier gehört, und fuhr trotzdem damit weg.','Er handelte vorsätzlich.','«Luca weiss, dass es Frau Meier gehört» zeigt das Wissen, das Wegfahren den Willen.'),
+   R('Aneignungsabsicht','s','will die Sache dauerhaft wie ein Eigentümer für sich haben','n',K([[4]],[5]),'Luca müsste mit Aneignungsabsicht gehandelt haben.','Luca wollte das Velo nur für eine Nacht benutzen und am nächsten Morgen zurückbringen. Er wollte es nicht dauerhaft für sich haben.','Er handelte ohne Aneignungsabsicht.','Hier liegt das Problem des Falls. Entscheidend ist, was Luca beim Wegfahren wollte: «Er will das Velo am nächsten Morgen zurückbringen». Dass er es tatsächlich zurückstellt, bestätigt das nur.'),
+   R('Bereicherungsabsicht','s','will einen Vermögensvorteil, auf den er keinen Anspruch hat','-',K([]),'','','','')],
+  erg:'Luca fehlt die Aneignungsabsicht. Er hat den Tatbestand des Diebstahls nicht erfüllt.',
+  tip:'Wer eine fremde Sache nur kurz benutzen und dann zurückgeben will, begeht keinen Diebstahl. Ob Luca ein anderes Delikt begangen hat, wird hier nicht geprüft.'},
+ {id:'123',t:'Faustschlag',art:'Art. 123 Ziff. 1',mg:'Einfache Körperverletzung',lvl:'mittel',c:'var(--nord13)',
+  law:'Wer vorsätzlich einen Menschen in anderer Weise an Körper oder Gesundheit schädigt, wird, auf Antrag, mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.',
+  sv:['Nach einem Streit im Ausgang','schlägt Tim seinem Kollegen Nico','absichtlich','mit der Faust ins Gesicht.','Nico blutet stark aus der Nase.','Im Spital wird ein Nasenbeinbruch festgestellt und behandelt.'],
+  ober:'Tim könnte sich der einfachen Körperverletzung nach Art. 123 Ziff. 1 StGB strafbar gemacht haben, indem er Nico mit der Faust ins Gesicht schlug.',
+  rows:[
+   R('Mensch','o','ein anderer lebender Mensch','j',K([[1]]),'Nico müsste ein anderer Mensch sein.','Nico ist ein Kollege von Tim, also ein anderer lebender Mensch.','Das Merkmal ist erfüllt.','Das Opfer ist «sein Kollege Nico».'),
+   R('Schädigung an Körper oder Gesundheit','o','Verletzung des Körpers oder Beeinträchtigung der Gesundheit, z. B. Wunde, Knochenbruch','j',K([[4,5]]),'Nico müsste an Körper oder Gesundheit geschädigt sein.','Nico erlitt einen Nasenbeinbruch, der im Spital behandelt werden musste.','Er ist somit am Körper geschädigt.','Der Nasenbeinbruch ist eine Verletzung des Körpers. Ein Streit allein schädigt niemanden.'),
+   R('Kausalität','o','Die Handlung kann nicht weggedacht werden, ohne dass der Erfolg entfiele.','j',K([[3],[4,5]]),'Der Faustschlag müsste die Verletzung verursacht haben.','Ohne den Faustschlag ins Gesicht wäre Nicos Nase nicht gebrochen.','Der Schlag war also kausal für die Verletzung.','Verbinden Sie die Handlung («mit der Faust ins Gesicht») mit dem Erfolg («Nasenbeinbruch»).'),
+   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','j',K([[2]]),'Tim müsste vorsätzlich gehandelt haben.','Tim schlug absichtlich zu.','Er handelte vorsätzlich.','Hier steht es ausdrücklich im Sachverhalt: «absichtlich».')],
+  erg:'Tim hat den Tatbestand der einfachen Körperverletzung erfüllt.',
+  tip:'Hätte Nico nach dem Schlag nur kurz Schmerzen gehabt, aber keine Verletzung, läge keine Körperverletzung vor, sondern eine Tätlichkeit (Art. 126). Genau an solchen Stellen lohnt sich eine sorgfältige Subsumtion.'},
+ {id:'186',t:'Abkürzung',art:'Art. 186',mg:'Hausfriedensbruch',lvl:'anspruchsvoll',c:'var(--nord11)',
+  law:'Wer gegen den Willen des Berechtigten in ein Haus, in eine Wohnung, in einen abgeschlossenen Raum eines Hauses oder in einen unmittelbar zu einem Hause gehörenden umfriedeten Platz, Hof oder Garten oder in einen Werkplatz unrechtmässig eindringt oder, trotz der Aufforderung eines Berechtigten, sich zu entfernen, darin verweilt, wird, auf Antrag, mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.',
+  sv:['Beim Joggen kürzt Anna den Weg ab','und läuft quer über eine Wiese,','die zu einem Bauernhof gehört.','Die Wiese ist weder eingezäunt noch durch eine Hecke oder Mauer abgegrenzt.','Der Bauer sieht Anna und ärgert sich.'],
+  ober:'Anna könnte sich des Hausfriedensbruchs nach Art. 186 StGB strafbar gemacht haben, indem sie über die Wiese des Bauernhofs lief.',
+  rows:[
+   R('geschützter Raum','o','Haus, Wohnung, abgeschlossener Raum, Werkplatz oder ein umfriedeter (durch Zaun, Hecke oder Mauer abgegrenzter) Platz, Hof oder Garten, der unmittelbar zu einem Haus gehört','n',K([[3]],[1,2]),'Die Wiese müsste ein geschützter Raum sein.','Die Wiese ist kein Gebäude. Sie gehört zwar zum Bauernhof, ist aber weder eingezäunt noch durch eine Hecke oder Mauer abgegrenzt, also nicht umfriedet.','Die Wiese ist kein geschützter Raum.','Hier liegt das Problem: «weder eingezäunt noch durch eine Hecke oder Mauer abgegrenzt». Dass die Wiese zum Bauernhof gehört, genügt nicht.'),
+   R('gegen den Willen des Berechtigten','o','ohne Einwilligung der berechtigten Person','-',K([]),'','','',''),
+   R('eindringen oder verweilen','o','gegen den Willen hineingehen oder trotz Aufforderung bleiben','-',K([]),'','','',''),
+   R('Vorsatz','s','mit Wissen und Willen (Art. 12 Abs. 2)','-',K([]),'','','','')],
+  erg:'Die Wiese ist kein geschützter Raum. Anna hat den Tatbestand des Hausfriedensbruchs nicht erfüllt.',
+  tip:'Fehlt schon das erste Merkmal, prüfen Sie die übrigen nicht mehr. Dass sich der Bauer ärgert, spielt darum keine Rolle.'}
+];
+const ok=c=>c.rows.every(r=>r.w!=='n');
+const S={};cases.forEach(c=>S[c.id]={m:c.rows.map(()=>new Set()),v:{},tot:undefined,act:0,checked:false,sol:false});
+let cc=cases[0].id;
+const tabs=$('#exTabs');
+tabs.innerHTML=cases.map(c=>`<button role="tab" data-id="${c.id}" style="--c:${c.c}" aria-selected="false">${c.t}<small>${c.mg} · ${c.lvl}<span class="stt"></span></small></button>`).join('');
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{cc=b.dataset.id;renderEx()});
+function rowOk(r,st,i){
+  if(r.w==='-')return{ok:true,skip:true};
+  const m=[...st.m[i]],inOk=m.every(x=>r.k.all.includes(x)),full=r.k.need.every(g=>g.some(x=>m.includes(x))),mOk=m.length>0&&inOk&&full,vOk=st.v[i]===r.w;
+  return{ok:mOk&&vOk,mOk,inOk,full,vOk,m};
+}
+function renderEx(){
+  const c=cases.find(x=>x.id===cc),st=S[cc];
+  tabs.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cc);b.querySelector('.stt').textContent=S[b.dataset.id].done?' · ✓':''});
+  $('#exSrc').innerHTML=`<span>Sachverhalt</span><span class="mg">${c.t}</span>`;
+  $('#exLaw').innerHTML=`<p>${esc(c.law)}</p><cite>${c.art} StGB (${c.mg})</cite>`;
+  $('#exSv').innerHTML=c.sv.map((t,fi)=>{const owners=c.rows.map((r,ri)=>st.m[ri].has(fi)?ri:-1).filter(x=>x>=0);
+    const cls=owners.includes(st.act)?' act':owners.length?' mk':'';
+    return `<span class="frag${cls}" role="button" tabindex="0" data-f="${fi}" aria-label="${esc(t)}${owners.length?' – markiert für '+owners.map(o=>c.rows[o].n).join(', '):''}">${esc(t)}${owners.map(o=>`<span class="badge ${c.rows[o].g}" aria-hidden="true">${o+1}</span>`).join('')}</span>`}).join(' ');
+  $('#exSv').querySelectorAll('.frag').forEach(el=>{const act=()=>{const f=+el.dataset.f,set=st.m[st.act];set.has(f)?set.delete(f):set.add(f);st.checked=false;renderEx();$('#exSv').querySelector(`[data-f="${f}"]`).focus()};
+    el.onclick=act;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}});
+  let h=c.rows.map((r,i)=>{
+    let fb='';
+    if(st.checked){const q=rowOk(r,st,i);
+      if(q.skip)fb=c.rows.some((x,j)=>j<i&&x.w==='n'&&st.v[j]==='n')?`<div class="fb skip">– Nicht mehr nötig: Ein früheres Merkmal ist nicht erfüllt.</div>`:(!st.m[i].size&&!st.v[i]?`<div class="fb skip">Noch nicht bearbeitet.</div>`:'');
+      else if(!q.m.length&&!st.v[i])fb=`<div class="fb skip">Noch nicht bearbeitet.</div>`;
+      else if(q.ok)fb=`<div class="fb ok">✓ richtig. ${esc(r.f)}</div>`;
+      else{const p=[];if(!q.m.length)p.push('Markieren Sie mindestens eine Stelle im Sachverhalt.');else{if(!q.inOk)p.push('Mindestens eine markierte Stelle passt nicht zu diesem Merkmal.');if(!q.full)p.push('Es fehlt noch eine Tatsache, die Sie für dieses Merkmal brauchen.')}
+        if(!q.vOk)p.push(st.v[i]?`Das Merkmal ist ${r.w==='j'?'erfüllt':'nicht erfüllt'}.`:'Entscheiden Sie: erfüllt oder nicht erfüllt?');
+        fb=`<div class="fb bad">✗ ${p.join(' ')} <br>${esc(r.f)}</div>`}}
+    return `<li class="row g-${r.g}${st.act===i?' active':''}"><div class="hd"><span class="badge">${i+1}</span><div><b>${esc(r.n)}</b><small>${esc(r.d)}</small></div></div>
+     <div class="ctl"><button class="mkb" data-r="${i}" aria-pressed="${st.act===i}">✎ Stelle markieren</button><span class="sp"></span>
+     <button class="yn j" data-r="${i}" data-v="j" aria-pressed="${st.v[i]==='j'}">✓ erfüllt</button><button class="yn n" data-r="${i}" data-v="n" aria-pressed="${st.v[i]==='n'}">✗ nicht erfüllt</button></div>${fb}</li>`}).join('');
+  const totOk=st.tot===(ok(c)?'j':'n');
+  h+=`<li class="row tot"><div class="ctl"><span class="q">Ergebnis: Ist der Tatbestand erfüllt?</span><span class="sp"></span>
+     <button class="yn j" data-t="j" aria-pressed="${st.tot==='j'}">✓ ja</button><button class="yn n" data-t="n" aria-pressed="${st.tot==='n'}">✗ nein</button></div>
+     ${st.checked?(totOk?`<div class="fb ok">✓ richtig. ${esc(c.erg)}</div>`:`<div class="fb bad">✗ ${st.tot?'':'Wählen Sie ein Ergebnis. '}Denken Sie daran: Der Tatbestand ist nur erfüllt, wenn alle Merkmale erfüllt sind.</div>`):''}</li>`;
+  $('#exRows').innerHTML=h;
+  $('#exRows').querySelectorAll('.mkb').forEach(b=>b.onclick=()=>{st.act=+b.dataset.r;renderEx();$('#exRows').querySelector(`.mkb[data-r="${b.dataset.r}"]`).focus()});
+  $('#exRows').querySelectorAll('.yn[data-r]').forEach(b=>b.onclick=()=>{const i=b.dataset.r;st.v[i]=st.v[i]===b.dataset.v?undefined:b.dataset.v;st.act=+i;st.checked=false;renderEx();$('#exRows').querySelector(`.yn[data-r="${i}"][data-v="${b.dataset.v}"]`).focus()});
+  $('#exRows').querySelectorAll('.yn[data-t]').forEach(b=>b.onclick=()=>{st.tot=st.tot===b.dataset.t?undefined:b.dataset.t;st.checked=false;renderEx();$('#exRows').querySelector(`.yn[data-t="${b.dataset.t}"]`).focus()});
+  const r=$('#exResult');
+  if(st.checked){
+    const need=c.rows.map((x,i)=>[x,i]).filter(([x])=>x.w!=='-');
+    const good=need.filter(([x,i])=>rowOk(x,st,i).ok).length;
+    const all=good===need.length&&totOk;
+    r.className='result show '+(all?'good':'mid');
+    r.innerHTML=all?`<b>✓ Sauber subsumiert!</b><p>${esc(c.tip)}</p>`:`<b>${good} von ${need.length} nötigen Merkmalen richtig${totOk?'':', Ergebnis noch falsch'}</b><p>Die Rückmeldung steht bei jedem Merkmal. Korrigieren Sie und prüfen Sie nochmals, oder schauen Sie ins Mustergutachten.</p>`;
+  }else{r.className='result';r.innerHTML=''}
+  const sb=$('#exSolBox');
+  if(st.sol){
+    sb.className='sol panel gut show';
+    const used=c.rows.filter(x=>x.w!=='-');
+    sb.innerHTML=`<h3>Mustergutachten: ${c.mg}</h3><div class="para">${gline('O',esc(c.ober))}</div>`+
+      used.map((x,i)=>`<div class="para"><h4>${i+1}. ${esc(x.n)}</h4>${gline('O',esc(x.o))}${gline('D','«'+esc(x.n)+'» heisst: '+esc(x.d)+(x.d.endsWith('.')?'':'.'))}${gline('S',esc(x.s))}${gline('E',esc(x.e))}</div>`).join('')+
+      `<div class="para">${gline('E',esc(c.erg))}</div><div class="tipbox"><p><b>Hinweis:</b> ${esc(c.tip)}</p></div>`;
+  }else{sb.className='sol panel gut';sb.innerHTML=''}
+  $('#exSol').textContent=st.sol?'Mustergutachten ausblenden':'Mustergutachten zeigen';
+}
+$('#exCheck').onclick=()=>{const c=cases.find(x=>x.id===cc),st=S[cc];st.checked=true;
+  st.done=c.rows.every((x,i)=>rowOk(x,st,i).ok)&&st.tot===(ok(c)?'j':'n');renderEx()};
+$('#exSol').onclick=()=>{S[cc].sol=!S[cc].sol;renderEx()};
+$('#exReset').onclick=()=>{const c=cases.find(x=>x.id===cc);S[cc]={m:c.rows.map(()=>new Set()),v:{},tot:undefined,act:0,checked:false,sol:false};renderEx()};
+renderEx();
+}
+</script>
+</body>
+</html>
