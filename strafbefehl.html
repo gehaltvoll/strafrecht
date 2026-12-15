@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<!-- Entscheidungen:
+  Erstellt 15.12.2026 als Lernpfad-Karte 7 (nach «Strafen im StGB»)
+  Einsatztyp: Lernmaterial EWR/Recht (Strafprozess) · Zielgruppe: Schüler:innen (Gymnasium) · Gerät: gemischt · Sprache: Deutsch (CH, kein ß), Sie-Form
+  Grundlage: früherer Chat «Strafbefehl: Zweck und Verbreitung» (Artefakt mit zwei Varianten, 4.12.2026); hier nur Variante «Lebendig», Niveau eher einfach
+  Inhalt: Was ist ein Strafbefehl, Zweck, Voraussetzungen (Art. 352), Merksatz «Nicht das Delikt zählt, sondern die Strafe im konkreten Fall»,
+    Ablauf und Einsprache (Art. 354–356), Festhalten oder Anklage, Fallbeispiel Marco, Kritik, Revision 2024 (Art. 352a, 353 Abs. 2), Übung, Quiz
+  Gesetzestexte: Art. 352, 352a, 353 Abs. 2, 354, 355 Abs. 3, 356 Abs. 1 auf fedlex.admin.ch geprüft am 15.12.2026 (Wortlaut bzw. gekennzeichnet gekürzt)
+    Hinweis: Art. 352a verlangt die Einvernahme bei jeder zu erwartenden zu verbüssenden (unbedingten) Freiheitsstrafe, nicht erst ab 4 Monaten
+  Zahlen: 92 % (Beobachter), Einsprachequote Basel-Stadt 2025 4,2 % (bs.ch, geprüft 15.12.2026); weitere Zahlen aus dem Chat weggelassen
+  Funktionen: Übung «Strafbefehl oder Gericht?» (6 Fälle) und Quiz (8 Fragen), beide mit sofortiger Rückmeldung und Begründung; keine Datenhaltung
+  Design: Nord, Open Sans, Variante «Lebendig» (dunkler Kopf, runde Karten); Lernpfad-Karte nord11, Akzent der Seite nord12; Ablauf: akzeptieren nord14, Einsprache nord13
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Strafbefehl (StPO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: freundlich-klar, Sie-Form
+   IDEA: ein Urteil per Post – wer nicht reagiert, ist verurteilt
+   PICTURE: 100 Punkte, 92 davon Strafbefehl; darunter der Weg vom Polizeirapport zum Urteil
+   COLOUR and TYPE: Nord, Open Sans */
+:root{
+  --nord0:#2E3440;--nord1:#3B4252;--nord2:#434C5E;--nord3:#4C566A;--nord4:#D8DEE9;--nord5:#E5E9F0;--nord6:#ECEFF4;
+  --nord7:#8FBCBB;--nord8:#88C0D0;--nord9:#81A1C1;--nord10:#5E81AC;--nord11:#BF616A;--nord12:#D08770;--nord13:#EBCB8B;--nord14:#A3BE8C;--nord15:#B48EAD;
+  color-scheme:light dark;
+  --bg:light-dark(var(--nord6),var(--nord0));--surface:light-dark(var(--nord5),var(--nord1));
+  --line:light-dark(var(--nord4),var(--nord2));--text:light-dark(var(--nord0),var(--nord6));
+  --muted:light-dark(var(--nord3),var(--nord4));--accent:light-dark(var(--nord10),var(--nord8));
+  --ok:var(--nord14);--no:var(--nord11);--key:var(--nord12);
+  --font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:underline}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,56px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;margin-bottom:10px;hyphens:auto}
+h3{font-size:20px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--surface)}
+.intro{max-width:70ch;color:var(--muted);margin-bottom:22px}
+.sec-h::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:middle;background:var(--c,var(--key))}
+.small{font-size:14px;color:var(--muted)}
+.back{font-size:15px;color:var(--nord4)}
+.back a{color:var(--nord8)}
+
+/* Kopf */
+header.band{background:var(--nord0);color:var(--nord6)}
+header .kick{display:inline-block;font-size:14px;font-weight:700;background:var(--key);color:var(--nord0);padding:3px 14px;border-radius:999px;margin:14px 0}
+header .lead{color:var(--nord4);margin-top:14px;max-width:62ch;font-size:19px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:28px;align-items:stretch}
+.dotsbox{background:var(--nord1);border-radius:var(--r);padding:clamp(16px,2.5vw,26px);margin:0}
+.big{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(3px,.6vw,6px);margin:14px 0}
+.dots i{aspect-ratio:1;border-radius:30%;background:var(--nord8)}
+.dots i.g{background:var(--nord12)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--nord4)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:30%;margin-right:6px;vertical-align:-1px;background:var(--nord8)}
+.key span.g::before{background:var(--nord12)}
+.facts{display:grid;gap:12px;align-content:stretch}
+.fact{border-radius:var(--r);padding:14px 18px;color:var(--nord0);background:var(--c)}
+.fact b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1;margin-bottom:2px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.dots{grid-template-columns:repeat(10,minmax(0,1fr))}}
+
+/* Karten */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:color-mix(in srgb,var(--c) 16%,var(--bg));border-top:8px solid var(--c);border-radius:var(--r);padding:18px 20px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{padding-left:20px;margin:0}.card li{margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.law{padding:14px 18px;border:2px solid var(--nord10);border-radius:12px;background:var(--bg);font-size:16px}
+.law cite{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--accent);margin-bottom:6px}
+.law ol{margin:6px 0;padding-left:0;list-style:none}
+.law li{margin:2px 0}
+.law p:last-child{margin:0}
+.law .note{font-size:14px;color:var(--muted);margin-top:8px}
+.merke{margin-top:18px;border-radius:var(--r);padding:16px 20px;background:var(--nord0);color:var(--nord6);font-size:clamp(19px,2.2vw,23px);font-weight:700;line-height:1.35}
+.merke small{display:block;font-size:15px;font-weight:400;color:var(--nord4);margin-top:6px}
+.limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.limits div{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--key) 30%,var(--bg))}
+.limits b{display:block;font-size:22px;line-height:1.15}
+.limits span{font-size:15px}
+@media(max-width:520px){.limits{grid-template-columns:1fr}}
+
+/* Ablauf */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 16px;counter-reset:s}
+.st{position:relative;border-radius:var(--r);background:var(--bg);padding:14px 16px 16px}
+.st::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--nord0);color:var(--nord6);font-weight:700;font-size:15px;margin-bottom:6px}
+.st b{display:block;line-height:1.25;margin-bottom:2px}
+.st span{font-size:15px;color:var(--muted)}
+.st:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
+.st.frist{background:var(--nord13);color:var(--nord0)}.st.frist span{color:var(--nord0)}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px}
+.way{border-radius:var(--r);padding:16px 18px;background:color-mix(in srgb,var(--c) 32%,var(--bg))}
+.way.ok{--c:var(--nord14)}.way.ein{--c:var(--nord13)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:10px}
+.opts div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px}
+.opts b{display:block;font-size:16px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2)::after{display:none}}
+@media(max-width:600px){.flow,.fork{grid-template-columns:1fr}.st:not(:last-child)::after{content:"↓";right:auto;left:24px;top:auto;bottom:-17px;transform:none}}
+.diff{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:800px){.diff{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+td:first-child{font-weight:600}
+@media(max-width:560px){thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}td{border:0}td:first-child{grid-column:1/-1;padding-bottom:0}td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}
+.warn{margin-top:12px;border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--nord11) 22%,var(--bg));font-size:16px}
+
+/* Fall */
+.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,44px)}
+.akte{border-radius:var(--r);padding:20px 22px;background:color-mix(in srgb,var(--nord13) 16%,var(--surface));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--nord13) 70%,var(--surface))}
+.akte .az{font-size:14px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.schema{display:grid;gap:12px}
+.schema div{border-radius:var(--r);padding:14px 18px;background:color-mix(in srgb,var(--c) 26%,var(--bg))}
+.schema .a{--c:var(--nord9)}.schema .b{--c:var(--nord15)}.schema .c{--c:var(--nord14)}
+.schema p{margin:0}
+@media(max-width:800px){.case{grid-template-columns:1fr}}
+
+/* Übungen */
+.exwrap{background:color-mix(in srgb,var(--nord8) 14%,var(--bg));border-radius:var(--r);padding:20px 22px;box-shadow:0 0 0 3px var(--accent)}
+.howto{font-size:15px;color:var(--muted);margin:0 0 12px}
+.list{display:grid;gap:14px}
+.q{background:var(--bg);border-radius:14px;padding:16px 18px}
+.q h3{font-size:18px}
+.q .n{color:var(--muted);font-weight:400;margin-right:6px}
+.q .pen{display:inline-block;font-size:14px;font-weight:700;padding:1px 10px;border-radius:999px;background:color-mix(in srgb,var(--key) 40%,var(--bg));margin-top:4px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin-top:10px}
+.ch button{text-align:left;border:0;background:var(--surface);border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer;font-size:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.ch button:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--accent)}
+.ch button:disabled{cursor:default}
+.ch button.r{box-shadow:inset 0 0 0 2px var(--ok);background:color-mix(in srgb,var(--ok) 30%,var(--bg));font-weight:600}
+.ch button.f{box-shadow:inset 0 0 0 2px var(--no);background:color-mix(in srgb,var(--no) 22%,var(--bg))}
+.fb{margin-top:10px;font-size:16px}.fb:empty{display:none}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-weight:700;margin-top:16px}
+.reset{border:0;background:light-dark(var(--nord3),var(--nord8));color:light-dark(var(--nord6),var(--nord0));border-radius:12px;padding:8px 18px;min-height:44px;cursor:pointer;font-weight:600}
+
+footer{font-size:15px;color:var(--muted)}
+footer ul{padding-left:1.2em;margin:.4em 0 0}
+footer li{margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+ <p class="back"><a href="index.html">← Zur Übersicht</a></p>
+ <span class="kick">Strafprozess · Art. 352–357 StPO</span>
+ <h1>Der Strafbefehl</h1>
+ <p class="lead">Verurteilt, ohne je vor Gericht zu stehen: Die meisten Strafen in der Schweiz spricht die Staatsanwaltschaft schriftlich aus, mit einem Strafbefehl. Wer nicht innert 10 Tagen Einsprache erhebt, hat ein rechtskräftiges Urteil.</p>
+ <div class="hero">
+  <figure class="dotsbox">
+   <div class="big">92 von 100</div>
+   <div>Verurteilungen wegen Verbrechen und Vergehen erfolgen per Strafbefehl.</div>
+   <div class="dots" id="dots" role="img" aria-label="100 Punkte: 92 stehen für einen Strafbefehl, 8 für ein Gerichtsurteil"></div>
+   <div class="key"><span>Strafbefehl (Staatsanwaltschaft)</span><span class="g">Urteil eines Gerichts</span></div>
+  </figure>
+  <div class="facts">
+   <div class="fact" style="--c:var(--nord13)"><b>10 Tage</b>So lange hat man Zeit, um sich zu wehren.</div>
+   <div class="fact" style="--c:var(--nord8)"><b>6 Monate</b>Höchstens so viel Freiheitsstrafe ist per Strafbefehl möglich.</div>
+   <div class="fact" style="--c:var(--nord14)"><b>4,2 %</b>Einsprachequote in Basel-Stadt 2025: Fast alle akzeptieren den Strafbefehl.</div>
+  </div>
+ </div>
+</div></header>
+
+<section class="band" id="was"><div class="wrap">
+ <h2 class="sec-h">Ein Urteil per Post</h2>
+ <div class="two">
+  <div>
+   <p>Der Strafbefehl ist ein schriftlicher Entscheid der <strong>Staatsanwaltschaft</strong>. Sie klärt den Fall ab, legt die Strafe fest und schickt den Entscheid der beschuldigten Person. Eine Gerichtsverhandlung gibt es nicht.</p>
+   <p>Akzeptiert die Person den Strafbefehl, wird er zu einem <strong>rechtskräftigen Urteil</strong>. Er wirkt dann wie ein Gerichtsurteil, mit Eintrag im Strafregister. Wer nicht einverstanden ist, erhebt Einsprache, und der Fall kann doch noch vor ein Gericht kommen.</p>
+   <p>Man kann sich den Strafbefehl also wie einen <strong>Urteilsvorschlag</strong> vorstellen: Wer schweigt, ist einverstanden.</p>
+  </div>
+  <div>
+   <h3>Wozu gibt es ihn?</h3>
+   <div class="cards">
+    <div class="card" style="--c:var(--nord8)"><h3>Gerichte entlasten</h3><p>Sonst müssten Gerichte jedes Jahr Zehntausende einfache Fälle verhandeln.</p></div>
+    <div class="card" style="--c:var(--nord15)"><h3>Schnell</h3><p>Häufige, einfache Fälle werden in Wochen statt Monaten erledigt.</p></div>
+    <div class="card" style="--c:var(--nord14)"><h3>Günstig</h3><p>Für den Staat und meist auch für die beschuldigte Person.</p></div>
+    <div class="card" style="--c:var(--nord13)"><h3>Diskret</h3><p>Keine öffentliche Verhandlung, kein Auftritt im Gerichtssaal.</p></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="voraussetzungen"><div class="wrap">
+ <h2 class="sec-h" style="--c:var(--nord10)">Wann ist ein Strafbefehl möglich?</h2>
+ <p class="intro">Zwei Dinge müssen zusammenkommen: Der Fall ist klar, und die Strafe, welche die Staatsanwaltschaft für angemessen hält, ist nicht zu hoch.</p>
+ <div class="two">
+  <div>
+   <div class="law">
+    <cite>Art. 352 Abs. 1 StPO</cite>
+    <p>Hat die beschuldigte Person im Vorverfahren den Sachverhalt eingestanden oder ist dieser anderweitig ausreichend geklärt, so erlässt die Staatsanwaltschaft einen Strafbefehl, wenn sie, unter Einrechnung einer allfällig zu widerrufenden bedingten Strafe oder bedingten Entlassung, eine der folgenden Strafen für ausreichend hält:</p>
+    <ol>
+     <li>a. eine Busse;</li>
+     <li>b. eine Geldstrafe von höchstens 180 Tagessätzen;</li>
+     <li>d. eine Freiheitsstrafe von höchstens 6 Monaten.</li>
+    </ol>
+    <p class="note">Buchstabe c (gemeinnützige Arbeit) ist seit 2018 aufgehoben. Die Strafen können verbunden werden, solange sie insgesamt höchstens 6 Monaten Freiheitsstrafe entsprechen; eine Busse kann immer dazukommen (Abs. 3). Auch Massnahmen wie eine Einziehung sind möglich (Abs. 2).</p>
+   </div>
+  </div>
+  <div>
+   <h3>Die drei Obergrenzen</h3>
+   <div class="limits">
+    <div><b>Busse</b><span>bei Übertretungen</span></div>
+    <div><b>180 Tagessätze</b><span>Geldstrafe höchstens</span></div>
+    <div><b>6 Monate</b><span>Freiheitsstrafe höchstens</span></div>
+   </div>
+   <p><strong>Typische Fälle:</strong> zu schnelles Fahren, Fahren in angetrunkenem Zustand, Ladendiebstahl, Sachbeschädigung, einfache Körperverletzung, Tätlichkeiten, Drohung, Hausfriedensbruch, kleine Drogendelikte.</p>
+   <p><strong>Kein Strafbefehl</strong> ist möglich, wenn die angemessene Strafe höher liegt, etwa bei Raub, schwerer Körperverletzung oder Tötungsdelikten. Dann muss die Staatsanwaltschaft Anklage beim Gericht erheben.</p>
+   <p>Reine Übertretungen (nur Busse) erledigen in vielen Kantonen besondere <strong>Übertretungsstrafbehörden</strong>, zum Beispiel Statthalterämter (Art. 357 StPO).</p>
+  </div>
+ </div>
+ <div class="merke">Nicht das Delikt zählt, sondern die Strafe im konkreten Fall.<small>Auf Diebstahl stehen bis zu 5 Jahre Freiheitsstrafe (Art. 139 StGB). Ein leichter Diebstahl kann trotzdem per Strafbefehl erledigt werden, wenn die angemessene Strafe unter den Grenzen bleibt.</small></div>
+</div></section>
+
+<section class="band" id="ablauf"><div class="wrap">
+ <h2 class="sec-h" style="--c:var(--nord13)">Vom Polizeirapport zum Urteil</h2>
+ <p class="intro">Oft stützt sich der Strafbefehl allein auf die Ermittlungen der Polizei. Entscheidend ist der letzte Schritt: die Frist von 10 Tagen.</p>
+ <div class="flow">
+  <div class="st"><b>Anzeige und Polizeirapport</b><span>Die Polizei ermittelt und meldet den Fall der Staatsanwaltschaft.</span></div>
+  <div class="st"><b>Prüfung</b><span>Ist der Fall klar, und genügt eine Strafe innerhalb der Grenzen?</span></div>
+  <div class="st"><b>Strafbefehl wird zugestellt</b><span>Mit Sachverhalt, Strafe, Kosten und Hinweis auf die Einsprache (Art. 353).</span></div>
+  <div class="st frist"><b>10 Tage Frist</b><span>Die Person entscheidet: akzeptieren oder Einsprache erheben.</span></div>
+ </div>
+ <div class="fork">
+  <div class="way ok">
+   <h3>✓ Keine Einsprache</h3>
+   <p style="margin:0">«Ohne gültige Einsprache wird der Strafbefehl zum rechtskräftigen Urteil» (Art. 354 Abs. 3 StPO). Die Strafe wird vollzogen und im Strafregister eingetragen. Andere Behörden sind daran gebunden, zum Beispiel das Strassenverkehrsamt beim Ausweisentzug.</p>
+  </div>
+  <div class="way ein">
+   <h3>! Einsprache innert 10 Tagen</h3>
+   <p style="margin:0">Schriftlich bei der Staatsanwaltschaft (Art. 354 Abs. 1 StPO). Die beschuldigte Person muss ihre Einsprache <strong>nicht begründen</strong> (Abs. 2). Die Staatsanwaltschaft nimmt die nötigen Beweise ab und entscheidet dann (Art. 355 Abs. 3 StPO):</p>
+   <div class="opts">
+    <div><b>Festhalten</b>Der Strafbefehl geht als Anklageschrift ans Gericht.</div>
+    <div><b>Einstellen</b>Das Verfahren wird beendet.</div>
+    <div><b>Neuer Strafbefehl</b>Zum Beispiel mit tieferer Strafe.</div>
+    <div><b>Anklage</b>Ordentliches Verfahren vor Gericht.</div>
+   </div>
+  </div>
+ </div>
+ <div class="diff">
+  <div>
+   <h3>Festhalten oder Anklage: Was ist der Unterschied?</h3>
+   <p>Beide Wege führen vor ein Gericht. Der Unterschied liegt darin, <strong>auf welchem Dokument</strong> das Gerichtsverfahren aufbaut.</p>
+   <p><strong>Festhalten:</strong> Die Staatsanwaltschaft hält ihren Strafbefehl weiterhin für richtig. «Der Strafbefehl gilt als Anklageschrift» (Art. 356 Abs. 1 StPO). Der Vorwurf bleibt gleich, nur entscheidet jetzt ein Gericht.</p>
+   <p><strong>Anklage:</strong> Der Fall sieht nach der Einsprache anders aus, zum Beispiel wegen neuer Beweise oder weil eine höhere Strafe nötig ist. Die Staatsanwaltschaft schreibt eine <strong>neue Anklageschrift</strong>.</p>
+  </div>
+  <div>
+   <table>
+    <thead><tr><th></th><th>Festhalten</th><th>Anklage</th></tr></thead>
+    <tbody>
+     <tr><td>Grundlage vor Gericht</td><td data-l="Festhalten">der bisherige Strafbefehl</td><td data-l="Anklage">eine neue Anklageschrift</td></tr>
+     <tr><td>Wann?</td><td data-l="Festhalten">Der Strafbefehl war richtig.</td><td data-l="Anklage">Der Fall hat sich verändert oder ist schwerer.</td></tr>
+     <tr><td>Vorwurf</td><td data-l="Festhalten">bleibt gleich</td><td data-l="Anklage">kann erweitert werden</td></tr>
+    </tbody>
+   </table>
+   <p class="warn"><strong>Achtung:</strong> Das Gericht ist nicht an die Strafe im Strafbefehl gebunden. Eine Einsprache kann also auch zu einer höheren Strafe führen. Wer unentschuldigt nicht zur Einvernahme oder zur Verhandlung erscheint, verliert die Einsprache, und der Strafbefehl wird rechtskräftig (Art. 355 Abs. 2, Art. 356 Abs. 4 StPO).</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="fall"><div class="wrap">
+ <h2 class="sec-h" style="--c:var(--nord15)">Fallbeispiel: Kopfhörer im Rucksack</h2>
+ <p class="small">Erfundenes Beispiel für den Unterricht.</p>
+ <div class="case">
+  <div class="akte">
+   <div class="az"><span>Staatsanwaltschaft</span><span>Fall M. B.</span></div>
+   <p>Marco B. (24) steckt in einem Elektronikgeschäft Kopfhörer im Wert von <span style="white-space:nowrap">Fr. 420.–</span> in seinen Rucksack und verlässt den Laden, ohne zu bezahlen. Ein Detektiv hält ihn an, das Video zeigt die Tat. Bei der Polizei gibt Marco alles zu. Er ist nicht vorbestraft.</p>
+   <p style="margin:0">Die Staatsanwaltschaft hält eine <strong>bedingte Geldstrafe von 40 Tagessätzen</strong> und eine Busse für angemessen.</p>
+  </div>
+  <div class="schema">
+   <div class="a"><h3>1 · Ist der Fall klar?</h3><p>Ja. Marco hat gestanden, und das Video zeigt die Tat.</p></div>
+   <div class="b"><h3>2 · Bleibt die Strafe in den Grenzen?</h3><p>Ja. 40 Tagessätze liegen deutlich unter 180, eine Busse darf immer dazukommen.</p></div>
+   <div class="c"><h3>3 · Ergebnis</h3><p>Ein Strafbefehl ist zulässig. Marco hat 10 Tage Zeit für eine Einsprache. Hielte die Staatsanwaltschaft 8 Monate Freiheitsstrafe für nötig, müsste sie Anklage erheben.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="kritik"><div class="wrap">
+ <h2 class="sec-h" style="--c:var(--nord11)">Schnell, aber umstritten</h2>
+ <p class="intro">Gerade weil der Strafbefehl so häufig ist, wird er kritisch beobachtet. Die wichtigsten Einwände:</p>
+ <div class="cards">
+  <div class="card" style="--c:var(--nord11)"><h3>Kein Gericht</h3><p>Viele Strafbefehle beruhen nur auf dem Polizeirapport. Die Staatsanwaltschaft hat die Person oft nie selbst angehört.</p></div>
+  <div class="card" style="--c:var(--nord11)"><h3>Alles in einer Hand</h3><p>Die Staatsanwaltschaft ermittelt und entscheidet selbst. Ein unabhängiges Gericht prüft den Fall nur nach einer Einsprache.</p></div>
+  <div class="card" style="--c:var(--nord11)"><h3>Nie erhalten</h3><p>Ein Strafbefehl kann rechtskräftig werden, obwohl die Person ihn nie gelesen hat, etwa wenn sie nicht erreichbar war.</p></div>
+  <div class="card" style="--c:var(--nord11)"><h3>Folgen unterschätzt</h3><p>Fachbegriffe und die kurze Frist überfordern viele. Strafregistereintrag oder Ausweisentzug merken sie erst später.</p></div>
+ </div>
+ <h2 class="sec-h" style="--c:var(--nord14);margin-top:40px">Was seit 2024 neu gilt</h2>
+ <div class="two">
+  <div>
+   <p>Seit dem 1. Januar 2024 gilt eine revidierte Strafprozessordnung. Für den Strafbefehl sind zwei Punkte wichtig:</p>
+   <p><strong>Einvernahmepflicht:</strong> Droht eine Freiheitsstrafe, die man wirklich absitzen muss (unbedingt), muss die Staatsanwaltschaft die Person vorher befragen. Früher war das nicht vorgeschrieben.</p>
+   <p><strong>Zivilforderungen:</strong> Die Staatsanwaltschaft kann im Strafbefehl auch über Schadenersatz bis Fr. 30'000.– entscheiden. Geschädigte müssen dafür nicht mehr in jedem Fall ein eigenes Zivilverfahren führen.</p>
+  </div>
+  <div style="display:grid;gap:14px">
+   <div class="law"><cite>Art. 352a StPO</cite><p>Ist zu erwarten, dass der Strafbefehl eine zu verbüssende Freiheitsstrafe zur Folge hat, so führt die Staatsanwaltschaft eine Einvernahme der beschuldigten Person durch.</p></div>
+   <div class="law"><cite>Art. 353 Abs. 2 StPO</cite><p>Die Staatsanwaltschaft kann im Strafbefehlsverfahren über Zivilforderungen entscheiden, soweit diese von der beschuldigten Person anerkannt sind oder sofern: a. deren Beurteilung ohne weitere Beweiserhebungen möglich ist; und b. der Streitwert 30 000 Franken nicht übersteigt.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="uebung"><div class="wrap">
+ <h2 class="sec-h" style="--c:var(--nord8)">Übung: Strafbefehl oder Gericht?</h2>
+ <div class="exwrap">
+  <p class="howto">Die Staatsanwaltschaft hält in jedem Fall die angegebene Strafe für angemessen, und der Sachverhalt ist geklärt. Darf sie einen Strafbefehl erlassen?</p>
+  <div class="list" id="ex"></div>
+  <div class="score"><span id="exs" aria-live="polite"></span><button type="button" class="reset" id="exr">Neu beginnen</button></div>
+ </div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+ <h2 class="sec-h" style="--c:var(--nord15)">Quiz</h2>
+ <p class="intro">Wählen Sie eine Antwort. Sie sehen sofort, ob sie stimmt, und warum.</p>
+ <div class="list" id="qz" style="max-width:880px"></div>
+ <div class="score"><span id="qzs" aria-live="polite"></span><button type="button" class="reset" id="qzr">Neu beginnen</button></div>
+</div></section>
+
+<footer class="band alt"><div class="wrap">
+ <h3 style="color:var(--text)">Quellen</h3>
+ <ul>
+  <li>Schweizerische Strafprozessordnung (SR 312.0), Art. 352–357: <a href="https://www.fedlex.admin.ch/eli/cc/2010/267/de#art_352">fedlex.admin.ch</a> (geprüft am 15.12.2026)</li>
+  <li>Beobachter: <a href="https://www.beobachter.ch/gesetze-recht/strafbefehle-machen-92-aller-schweizer-urteile-aus-staatsanwalte-verhangen-immer-mehr-freiheitsstrafen-553045">Strafbefehle machen 92 % aller Urteile aus</a></li>
+  <li>Staatsanwaltschaft Basel-Stadt: <a href="https://www.bs.ch/staatsanwaltschaft/publikationen-statistiken/jahresbericht-2025/die-strafbefehlsabteilung-im-jahr-2025">Jahresbericht 2025, Strafbefehlsabteilung</a></li>
+ </ul>
+ <p style="margin-top:14px"><a href="index.html">← Zur Übersicht</a> · <a href="strafarten.html">Strafen im StGB</a></p>
+</div></footer>
+
+<script>
+{
+document.getElementById('dots').innerHTML=Array.from({length:100},(_,i)=>i<92?'<i></i>':'<i class="g"></i>').join('');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function quiz(boxId,scoreId,resetId,Q,mkHead){
+ const box=document.getElementById(boxId),sc=document.getElementById(scoreId);let ok=0,done=0;
+ const upd=()=>sc.textContent=ok+' von '+Q.length+' richtig'+(done===Q.length?' – fertig!':'');
+ const render=()=>{ok=0;done=0;upd();
+  box.innerHTML=Q.map((x,i)=>`<div class="q">${mkHead(x,i)}<div class="ch">${x.a.map((t,j)=>`<button type="button" data-q="${i}" data-a="${j}">${esc(t)}</button>`).join('')}</div><div class="fb" id="${boxId}fb${i}" aria-live="polite"></div></div>`).join('');};
+ box.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;
+  const i=+b.dataset.q,j=+b.dataset.a,x=Q[i];
+  for(const o of box.querySelectorAll(`button[data-q="${i}"]`)){o.disabled=true;if(+o.dataset.a===x.k)o.classList.add('r')}
+  if(j!==x.k)b.classList.add('f');else ok++;done++;
+  document.getElementById(boxId+'fb'+i).innerHTML=(j===x.k?'<strong>✓ Richtig.</strong> ':'<strong>✗ Nicht ganz.</strong> ')+esc(x.w);
+  upd();});
+ document.getElementById(resetId).addEventListener('click',render);
+ render();
+}
+
+const AB=['Strafbefehl möglich','Anklage vor Gericht'];
+const EX=[
+ {f:'Lena fährt innerorts 25 km/h zu schnell.',p:'Geldstrafe von 20 Tagessätzen, bedingt, und Busse',k:0,w:'Die Geldstrafe liegt weit unter 180 Tagessätzen, eine Busse darf immer dazukommen. Ein typischer Strafbefehl.'},
+ {f:'Tim sprayt ein Graffiti an eine Schulhausmauer.',p:'Geldstrafe von 30 Tagessätzen, bedingt',k:0,w:'Sachbeschädigung mit einer Strafe deutlich unter der Grenze: Strafbefehl möglich.'},
+ {f:'Sara überfällt mit einem Messer eine Tankstelle.',p:'Freiheitsstrafe von 3 Jahren',k:1,w:'3 Jahre liegen weit über 6 Monaten. Raub gehört vor ein Gericht.'},
+ {f:'Ivo wird zum vierten Mal in einem Jahr beim Ladendiebstahl erwischt.',p:'Freiheitsstrafe von 5 Monaten, unbedingt',k:0,w:'5 Monate liegen unter 6 Monaten, ein Strafbefehl ist also möglich. Weil die Strafe unbedingt ist, muss die Staatsanwaltschaft Ivo aber zuerst einvernehmen (Art. 352a).'},
+ {f:'Nina verletzt bei einer Schlägerei einen Mann schwer.',p:'Freiheitsstrafe von 2 Jahren, bedingt',k:1,w:'Auch eine bedingte Strafe zählt: 2 Jahre liegen über 6 Monaten. Nur ein Gericht darf diese Strafe aussprechen.'},
+ {f:'Ben betrügt mehrere Personen online um insgesamt Fr. 8000.–.',p:'Geldstrafe von 240 Tagessätzen',k:1,w:'Die Grenze für die Geldstrafe liegt bei 180 Tagessätzen. 240 sind zu viel, die Staatsanwaltschaft muss Anklage erheben.'}
+];
+quiz('ex','exs','exr',EX.map(x=>({...x,a:AB})),(x,i)=>`<h3><span class="n">${i+1}</span>${esc(x.f)}</h3><span class="pen">Vorgesehene Strafe: ${esc(x.p)}</span>`);
+
+const Q=[
+ {q:'Wer erlässt den Strafbefehl?',a:['Das Bezirksgericht','Die Staatsanwaltschaft','Die Polizei','Das Obergericht'],k:1,w:'Die Staatsanwaltschaft (bei Übertretungen oft eine Übertretungsstrafbehörde). Ein Gericht kommt erst nach einer Einsprache ins Spiel.'},
+ {q:'Welche Freiheitsstrafe ist per Strafbefehl höchstens möglich?',a:['3 Monate','6 Monate','12 Monate','3 Jahre'],k:1,w:'Art. 352 Abs. 1 StPO: höchstens 6 Monate. Für eine höhere Strafe braucht es eine Anklage vor Gericht.'},
+ {q:'Was entscheidet, ob ein Strafbefehl möglich ist?',a:['Die Art des Delikts','Die Höchststrafe im Gesetz','Die konkret angemessene Strafe','Das Alter der beschuldigten Person'],k:2,w:'Nicht das Delikt zählt, sondern die Strafe im konkreten Fall. Ein leichter Diebstahl geht per Strafbefehl, obwohl das Gesetz bis zu 5 Jahre erlaubt.'},
+ {q:'Wie lange hat man Zeit für eine Einsprache?',a:['5 Tage','10 Tage','20 Tage','30 Tage'],k:1,w:'10 Tage, schriftlich bei der Staatsanwaltschaft (Art. 354 Abs. 1 StPO).'},
+ {q:'Was passiert, wenn niemand Einsprache erhebt?',a:['Ein Gericht prüft den Fall automatisch','Der Strafbefehl verfällt','Er wird zum rechtskräftigen Urteil','Die Polizei befragt die Person erneut'],k:2,w:'Ohne gültige Einsprache wird der Strafbefehl zum rechtskräftigen Urteil (Art. 354 Abs. 3 StPO), mit Eintrag im Strafregister.'},
+ {q:'Muss die beschuldigte Person ihre Einsprache begründen?',a:['Ja, immer mit Beweisen','Ja, aber nur kurz','Nein','Nur mit Anwalt'],k:2,w:'Andere Einsprachen sind zu begründen, die Einsprache der beschuldigten Person nicht (Art. 354 Abs. 2 StPO).'},
+ {q:'Die Staatsanwaltschaft hält nach der Einsprache am Strafbefehl fest. Was folgt?',a:['Der Strafbefehl wird sofort rechtskräftig','Der Strafbefehl geht als Anklageschrift ans Gericht','Das Verfahren ist beendet','Sie muss eine neue Anklageschrift schreiben'],k:1,w:'Art. 356 Abs. 1 StPO: Die Akten gehen ans erstinstanzliche Gericht, und der Strafbefehl gilt als Anklageschrift.'},
+ {q:'Was gilt seit der Revision 2024?',a:['Die Einsprachefrist beträgt 30 Tage','Bei drohender unbedingter Freiheitsstrafe muss eine Einvernahme stattfinden','Strafbefehle dürfen nur noch Gerichte erlassen','Geldstrafen bis 360 Tagessätze sind möglich'],k:1,w:'Art. 352a StPO: Ist eine zu verbüssende Freiheitsstrafe zu erwarten, muss die Staatsanwaltschaft die Person einvernehmen.'}
+];
+quiz('qz','qzs','qzr',Q,(x,i)=>`<h3><span class="n">${i+1}</span>${esc(x.q)}</h3>`);
+}
+</script>
+</body>
+</html>
